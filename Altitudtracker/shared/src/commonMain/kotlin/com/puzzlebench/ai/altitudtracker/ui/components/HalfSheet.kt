@@ -74,14 +74,14 @@ private val ShortSheet = 360.dp
  * Half sheet with a short form: its field and its [SheetButtons] go in [content]. The cross, Cancel, back
  * and dragging it down call [onClose]. It is part of the screen and not a dialog, because a text field
  * inside a dialog hangs the tests on the computer. Hide the screen below from screen readers with
- * [behindSheet].
+ * [behindSheet]. Without [text], the [content] must scroll what does not fit.
  */
 @Composable
 fun HalfSheet(
     visible: Boolean,
     icon: DrawableResource,
     title: String,
-    text: String,
+    text: String?,
     onClose: () -> Unit,
     subtitle: String? = null,
     closesOnTapOutside: Boolean = true,
@@ -139,7 +139,7 @@ private fun SheetLayout(
     icon: DrawableResource,
     title: String,
     subtitle: String?,
-    text: String,
+    text: String?,
     onClose: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -153,7 +153,7 @@ private fun SheetLayout(
         Box(Modifier.size(40.dp, 4.dp).background(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small))
         // With large text and the keyboard open, only this part scrolls: the field and the button stay.
         Column(
-            if (short) Modifier else Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+            if (short || text == null) Modifier else Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
@@ -177,7 +177,7 @@ private fun SheetLayout(
                 }
                 GlassIconButton(Res.drawable.ic_close, stringResource(Res.string.close), onClose)
             }
-            BodyText(text)
+            if (text != null) BodyText(text)
         }
         content()
     }

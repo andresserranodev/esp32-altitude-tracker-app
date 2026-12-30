@@ -4,13 +4,17 @@ import com.puzzlebench.ai.altitudtracker.data.Board
 import com.puzzlebench.ai.altitudtracker.data.LinkError
 import com.puzzlebench.ai.altitudtracker.data.LinkEvent
 import com.puzzlebench.ai.altitudtracker.data.LinkException
+import com.puzzlebench.ai.altitudtracker.data.AlertLevel
+import com.puzzlebench.ai.altitudtracker.data.Night
 import com.puzzlebench.ai.altitudtracker.data.SensorPacket
 import com.puzzlebench.ai.altitudtracker.ui.viewmodel.CodeStep
 import com.puzzlebench.ai.altitudtracker.ui.viewmodel.ConnectionStatus
 import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorState
 import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorViewModel
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.NightRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -27,13 +31,14 @@ import kotlin.time.TestTimeSource
 class MonitorViewModelTest {
 
     private val reading = SensorPacket.decode(ByteArray(20).also { it[0] = 1 })!!
+    private val scheduler = TestCoroutineScheduler()
     private val link = FakeAltitudeLink()
     private val time = TestTimeSource()
     private val store = FakeBoardStore(myBoard)
     private val viewModel by lazy { MonitorViewModel(store, link, time) }
 
     @BeforeTest
-    fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
+    fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher(scheduler))
 
     @AfterTest
     fun tearDown() = Dispatchers.resetMain()
@@ -183,6 +188,47 @@ class MonitorViewModelTest {
         link.events.trySend(LinkEvent.Reading(reading))
         link.events.trySend(LinkEvent.CodeNeeded(wrongCode = false))
         assertEquals(null, viewModel.state.value.reading)
+    }
+
+    @Test
+    fun waitsForTheAnswerOfTheBoardToRecordANight() {
+        val night = Night(1_767_092_400, 2560, 2612, 2541, AlertLevel.INFO, fromApp = true)
+        viewModel.connect()
+        link.events.trySend(LinkEvent.Reading(reading))
+        link.events.trySend(LinkEvent.History(emptyList()))
+        viewModel.recordNight()
+        viewModel.recordNight() // a second press waits for the answer
+        assertEquals(1, link.recordedNights)
+        assertEquals(NightRequest.SENDING, viewModel.state.value.nightRequest)
+        link.events.trySend(LinkEvent.History(listOf(night)))
+        assertEquals(null, viewModel.state.value.nightRequest)
+        assertEquals(listOf(night), viewModel.state.value.nights)
+
+        viewModel.deleteNight(night)
+        assertEquals(listOf(0), link.deletedNights)
+        link.events.trySend(LinkEvent.NightRejected)
+        link.events.trySend(LinkEvent.History(listOf(night))) // the board repeats the history
+        assertEquals(NightRequest.EDIT_FAILED, viewModel.state.value.nightRequest)
+        link.events.trySend(LinkEvent.History(emptyList())) // changed with the button
+        assertEquals(null, viewModel.state.value.nightRequest)
+        viewModel.deleteNight(night) // it is not there any more
+        assertEquals(listOf(0), link.deletedNights)
+    }
+
+    @Test
+    fun saysThatTheNightFailedWithoutAnAnswerOrAConnection() {
+        viewModel.connect()
+        link.events.trySend(LinkEvent.Reading(reading))
+        viewModel.recordNight()
+        scheduler.advanceTimeBy(11_000)
+        assertEquals(NightRequest.FAILED, viewModel.state.value.nightRequest)
+
+        link.nightError = LinkException(LinkError.FAILED)
+        viewModel.recordNight()
+        assertEquals(1, link.recordedNights)
+        assertEquals(NightRequest.FAILED, viewModel.state.value.nightRequest)
+        viewModel.disconnect()
+        assertEquals(MonitorState(board = myBoard), viewModel.state.value)
     }
 
     @Test

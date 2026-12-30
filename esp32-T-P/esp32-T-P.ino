@@ -12,6 +12,9 @@
 //   hold 3 seconds   -> "I slept here": do it every morning, before moving
 //   triple press     -> switch the display between Spanish and English
 //
+// The mobile app can record or delete a night too, and shows the recorded ones
+// (night_history.h).
+//
 // The mobile app can simulate days (demo_cases.h). The simulation ends from the
 // app, by holding BOOT, when the app disconnects, or after 2 minutes without
 // changing the case. Nothing is recorded.
@@ -27,6 +30,7 @@
 #include "alert_screen.h"
 #include "ble_server.h"
 #include "demo_cases.h"
+#include "night_history.h"
 #include "phone_link.h"
 #include "status_icon.h"
 #include "texts.h"
@@ -45,6 +49,7 @@ const uint32_t DEMO_HOLD_MS = 1000;              // ends the simulation
 const uint32_t DEMO_TIMEOUT_MS = 120000;
 const uint32_t LINK_TIMEOUT_MS = 90000;           // to type the code in the app
 const uint32_t DAY_MS = 24UL * 60 * 60 * 1000;
+const uint32_t NIGHT_MESSAGE_MS = 40;             // between nights sent to the app
 const int SAVE_STEP_M = 10;                      // fewer flash writes on the way up
 
 // Current sea-level pressure (QNH) in hPa. It changes with the weather: set it
@@ -61,6 +66,7 @@ MedianFilter altitudeFilter;
 AlertScreen alertScreen(display);
 BleLink bleLink;
 PhoneLink phoneLink;
+NightHistory nightHistory;
 
 float temperature = NAN;
 float altitude = NAN;
@@ -68,6 +74,8 @@ float pressure = NAN;
 Alert currentAlert = {LEVEL_OK, false, ADVICE_NONE};
 bool alertVisible = false;
 uint32_t lastNightAt = 0;
+uint32_t previousNightAt = 0;  // if the last night is deleted
+int nextNightToSend = -1;      // -1 when the app already has every night
 int32_t savedMaxAltitude = 0;
 int demoIndex = -1;  // simulated case on screen, -1 for the real readings
 uint32_t demoStartedAt = 0;
@@ -190,6 +198,12 @@ void loadTrip() {
     trip.state = saved;
     savedMaxAltitude = saved.maxAltitude;
   }
+  SavedNights nights;
+  if (preferences.getBytesLength("history") == sizeof(nights) &&
+      preferences.getBytes("history", &nights, sizeof(nights)) == sizeof(nights) &&
+      nights.count <= MAX_NIGHTS) {
+    nightHistory.saved = nights;
+  }
   setLanguage((Language)preferences.getUChar("language", SPANISH));
 
   LinkedPhones phones;
@@ -220,6 +234,14 @@ bool saveTrip() {
   savedMaxAltitude = trip.state.maxAltitude;
   return preferences.putBytes("trip", &trip.state, sizeof(trip.state)) == sizeof(trip.state);
 }
+
+bool saveNights() {
+  return preferences.putBytes("history", &nightHistory.saved, sizeof(nightHistory.saved)) ==
+         sizeof(nightHistory.saved);
+}
+
+// Seconds since the board started, from 1.
+uint32_t uptimeSeconds() { return esp_timer_get_time() / 1000000 + 1; }
 
 void showAlert() {
   alertVisible = true;
@@ -324,6 +346,86 @@ void handlePhoneLink() {
   if (code == codeBefore) return;
   if (codeBefore == 0) closeAlert();  // the code is more urgent than the details
   else showReadings();
+}
+
+// "I slept here": closes the day. Returns false if it could not be saved.
+bool storeNight(bool fromApp) {
+  nightHistory.record(trip, fromApp, uptimeSeconds());
+  previousNightAt = lastNightAt;
+  lastNightAt = millis();
+  return saveNightChange();
+}
+
+bool deleteNight(int index) {
+  if (index == nightHistory.saved.count - 1) lastNightAt = previousNightAt;
+  nightHistory.remove(index, trip);
+  return saveNightChange();
+}
+
+// Saves a night that was recorded or deleted, and shares it with the app.
+bool saveNightChange() {
+  const bool tripSaved = saveTrip();
+  const bool nightsSaved = saveNights();
+  updateAlert();
+  nextNightToSend = 0;
+  return tripSaved && nightsSaved;
+}
+
+bool canRecordFromApp() {
+  // A simulated night is never recorded.
+  return demoIndex < 0 && trip.ready() && !isnan(altitude) &&
+         !nightHistory.hasRecentNight(uptimeSeconds());
+}
+
+// Records, deletes or dates a night for the app, and sends it the history.
+void handleHistoryRequest() {
+  uint8_t request[DATE_REQUEST_SIZE];
+  if (!bleLink.takeHistoryRequest(request)) return;
+  if (nightHistory.setClock(requestTime(request), uptimeSeconds())) saveNights();
+
+  bool done = true;
+  if (request[0] == REQUEST_RECORD) {
+    done = canRecordFromApp();
+    if (done && !storeNight(true)) {
+      deleteNight(nightHistory.saved.count - 1);  // it would be lost with the next power cut
+      done = false;
+    }
+  } else if (request[0] == REQUEST_DELETE) {
+    const int index = nightHistory.find(request);
+    done = demoIndex < 0 && index >= 0 && deleteNight(index);
+  } else if (request[0] == REQUEST_DATE || request[0] == REQUEST_ANY_DATE) {
+    done = nightHistory.changeDate(request, uptimeSeconds()) && saveNights();
+  }
+  if (!done) {
+    const uint8_t answer[] = {HISTORY_REJECTED};
+    bleLink.sendHistory(answer, sizeof(answer));
+  } else if (request[0] == REQUEST_RECORD || request[0] == REQUEST_DELETE) {
+    Serial.printf("Night %s from the app\n", request[0] == REQUEST_RECORD ? "recorded" : "deleted");
+    sendToApp();
+    if (!alertVisible) showReadings();
+  }
+  nextNightToSend = 0;
+}
+
+// One night at a time: many messages at once could be lost.
+void sendNights() {
+  static uint32_t lastSentAt = 0;
+  if (nextNightToSend < 0 || millis() - lastSentAt < NIGHT_MESSAGE_MS) return;
+  if (!bleLink.phoneLinked()) {
+    nextNightToSend = -1;  // the app asks for them when it connects
+    return;
+  }
+  lastSentAt = millis();
+  if (nightHistory.saved.count == 0) {
+    const uint8_t answer[] = {HISTORY_EMPTY};
+    bleLink.sendHistory(answer, sizeof(answer));
+    nextNightToSend = -1;
+    return;
+  }
+  uint8_t message[NIGHT_MESSAGE_SIZE];
+  nightHistory.encodeNight(nextNightToSend, message);
+  bleLink.sendHistory(message, sizeof(message));
+  if (++nextNightToSend >= nightHistory.saved.count) nextNightToSend = -1;
 }
 
 void handleSimulationRequest() {
@@ -431,10 +533,7 @@ void recordNight() {
   if (!trip.ready() || isnan(altitude)) {
     showMessage(texts().noAltitude, texts().notRecorded, texts().checkSensor);
   } else {
-    trip.recordNight();
-    bool saved = saveTrip();
-    lastNightAt = millis();
-    updateAlert();
+    const bool saved = storeNight(false);
     char text[24];
     snprintf(text, sizeof(text), texts().sleptAtFormat, trip.currentAltitude());
     showMessage(saved ? texts().nightRecorded : texts().saveFailed, text, texts().newDay);
@@ -478,6 +577,8 @@ void loop() {
   handleButton();
   handlePhoneLink();
   handleSimulationRequest();
+  handleHistoryRequest();
+  sendNights();
   if (demoIndex >= 0 && millis() - demoStartedAt >= DEMO_TIMEOUT_MS) showDemoCase(DEMO_CASE_COUNT);
   if (millis() - lastRead >= REFRESH_MS) {
     lastRead = millis();

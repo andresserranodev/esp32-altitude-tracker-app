@@ -16,9 +16,10 @@ import com.puzzlebench.ai.altitudtracker.ui.theme.levelColors
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun AlertDetailsScreen(reading: SensorReading, connected: Boolean, onBack: () -> Unit) {
+fun AlertDetailsScreen(reading: SensorReading, connected: Boolean, onCloseNotice: (() -> Unit)?, onBack: () -> Unit) {
     AlertScaffold(
         scroll = rememberScrollState(),
+        onCloseNotice = onCloseNotice,
         header = {
             BackAndTitle(stringResource(Res.string.alert_details), onBack)
         },

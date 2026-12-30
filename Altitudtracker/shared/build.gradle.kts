@@ -77,3 +77,10 @@ kotlin {
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
+
+// Android Studio also writes these files when a text changes, but without the folder of the resources, and
+// then the app closes on iPhone because it does not find its font. Writing them again takes milliseconds.
+tasks.matching { it.name.startsWith("generateResourceAccessorsFor") }.configureEach {
+    outputs.upToDateWhen { false }
+    outputs.cacheIf { false }
+}

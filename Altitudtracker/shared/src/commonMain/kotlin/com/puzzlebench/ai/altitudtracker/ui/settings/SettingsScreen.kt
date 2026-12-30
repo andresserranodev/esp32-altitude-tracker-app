@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.Role
 import com.puzzlebench.ai.altitudtracker.ui.components.AlertScaffold
 import com.puzzlebench.ai.altitudtracker.ui.components.AppIcon
 import com.puzzlebench.ai.altitudtracker.ui.components.BackAndTitle
+import com.puzzlebench.ai.altitudtracker.ui.components.BodyText
 import com.puzzlebench.ai.altitudtracker.ui.components.ErrorCard
 import com.puzzlebench.ai.altitudtracker.ui.components.GlassSurface
 import com.puzzlebench.ai.altitudtracker.ui.components.VersionLabel
@@ -44,7 +45,7 @@ fun SettingsScreen(
     AlertScaffold(
         Modifier.behindSheet(renaming),
         scroll = rememberScrollState(),
-        showsAlert = false,
+        onCloseNotice = null, // the whole notice is part of this screen
         header = { BackAndTitle(stringResource(Res.string.settings), onBack) },
     ) {
         if (state.renameFailed) ErrorCard(stringResource(Res.string.rename_failed))
@@ -67,6 +68,7 @@ fun SettingsScreen(
             }
         }
         SwitchCard(stringResource(Res.string.settings_dark_theme), isDarkTheme) { onToggleTheme() }
+        BodyText(stringResource(Res.string.disclaimer))
         VersionLabel(onVersionTap)
         // Below the version, so that extra fast taps on it do not start the simulation.
         val case = state.reading?.simulatedCase

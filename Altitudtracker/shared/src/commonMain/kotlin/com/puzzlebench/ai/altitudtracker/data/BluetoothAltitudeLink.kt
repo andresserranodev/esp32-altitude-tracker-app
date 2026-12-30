@@ -14,13 +14,16 @@ import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
 
@@ -74,6 +77,16 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
 
     override suspend fun simulate(case: Int) = write(SIMULATION, byteArrayOf(case.toByte()))
 
+    override suspend fun recordNight() = write(HISTORY, HistoryProtocol.record(now()))
+
+    override suspend fun deleteNight(position: Int, night: Night) =
+        write(HISTORY, HistoryProtocol.delete(now(), position, night))
+
+    override suspend fun changeNightDate(position: Int, night: Night, recordedAt: Long, anyOrder: Boolean) =
+        write(HISTORY, HistoryProtocol.changeDate(now(), position, night, recordedAt, anyOrder))
+
+    private fun now(): Long = Clock.System.now().epochSeconds
+
     private suspend fun write(characteristic: Uuid, message: ByteArray) {
         try {
             val peripheral = current ?: throw LinkException(LinkError.FAILED)
@@ -97,6 +110,9 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
 
     private suspend fun ProducerScope<LinkEvent>.stayConnected(peripheral: Peripheral) {
         var codePending = false
+        // The board sends the history only to a phone that it accepted and that is listening.
+        val accepted = MutableStateFlow(false)
+        val listening = MutableStateFlow(false)
         val link = characteristicOf(SERVICE, LINK)
         // The observations survive reconnections, so they are started only once.
         launch {
@@ -106,6 +122,7 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
             }.collect { bytes ->
                 val answer = LinkProtocol.decodeAnswer(bytes) ?: throw LinkException(LinkError.INCOMPATIBLE)
                 codePending = answer.status != LinkAnswer.Status.READY
+                accepted.value = !codePending
                 send(
                     if (codePending) LinkEvent.CodeNeeded(answer.status == LinkAnswer.Status.WRONG_CODE)
                     else LinkEvent.Linked(answer.boardName),
@@ -117,6 +134,26 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
                 val reading = SensorPacket.decode(bytes) ?: throw LinkException(LinkError.INCOMPATIBLE)
                 send(LinkEvent.Reading(reading))
             }
+        }
+        launch {
+            val receiver = HistoryReceiver()
+            var retries = 0
+            peripheral.observe(characteristicOf(SERVICE, HISTORY)) { listening.value = true }.collect { bytes ->
+                when (val result = receiver.receive(bytes)) {
+                    HistoryReceiver.Result.Waiting -> Unit
+                    is HistoryReceiver.Result.Complete -> {
+                        retries = 0
+                        send(LinkEvent.History(result.nights))
+                    }
+                    HistoryReceiver.Result.Incomplete -> if (retries++ < HISTORY_RETRIES) requestHistory()
+                    HistoryReceiver.Result.Rejected -> send(LinkEvent.NightRejected)
+                    HistoryReceiver.Result.Unknown -> throw LinkException(LinkError.INCOMPATIBLE)
+                }
+            }
+        }
+        launch {
+            combine(accepted, listening) { isAccepted, isListening -> isAccepted && isListening }
+                .collect { ready -> if (ready) requestHistory() }
         }
 
         var wasConnected = false
@@ -131,10 +168,20 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
             } catch (e: Exception) {
                 if (!wasConnected) throw e
             }
+            accepted.value = false
+            listening.value = false
             // The board closes the connection if the code takes too long.
             if (codePending) throw LinkException(LinkError.NOT_LINKED)
             send(LinkEvent.Reconnecting)
             delay(RETRY_DELAY)
+        }
+    }
+
+    /** If the connection drops, the next one asks again. */
+    private suspend fun requestHistory() {
+        try {
+            write(HISTORY, HistoryProtocol.sync(now()))
+        } catch (_: LinkException) {
         }
     }
 
@@ -159,6 +206,8 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
         val READING = Uuid.parse("7a1e0002-8d2c-4b6f-9a35-1f0c5e2d7b90")
         val SIMULATION = Uuid.parse("7a1e0003-8d2c-4b6f-9a35-1f0c5e2d7b90")
         val LINK = Uuid.parse("7a1e0004-8d2c-4b6f-9a35-1f0c5e2d7b90")
+        val HISTORY = Uuid.parse("7a1e0005-8d2c-4b6f-9a35-1f0c5e2d7b90")
+        const val HISTORY_RETRIES = 3
         val SEARCH_TIMEOUT = 15.seconds
         val DISCONNECT_TIMEOUT = 5.seconds
         val WRITE_TIMEOUT = 5.seconds

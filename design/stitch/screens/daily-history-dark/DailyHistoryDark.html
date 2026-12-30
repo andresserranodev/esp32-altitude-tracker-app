@@ -1,0 +1,773 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily History — Altitud Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9d8483cc1e447d93===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alert-ok': '#15803D',
+        'on-alert-ok': '#FFFFFF',
+        'alert-info': '#0369A1',
+        'on-alert-info': '#FFFFFF',
+        'alert-caution': '#EAB308',
+        'on-alert-caution': '#1C1917',
+        'alert-high': '#C2410C',
+        'on-alert-high': '#FFFFFF',
+        'alert-critical': '#B91C1C',
+        'on-alert-critical': '#FFFFFF',
+        'light-primary': '#00465E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E7A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C616D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE6F4',
+        'light-on-secondary-container': '#1E333E',
+        'light-tertiary': '#5F3700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7B4E17',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EDF3F7',
+        'light-on-background': '#111619',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#D9E1E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F8',
+        'light-surface-container': '#E8EEF2',
+        'light-surface-container-high': '#DFE7EC',
+        'light-surface-container-highest': '#D5DFE6',
+        'light-on-surface': '#111619',
+        'light-surface-variant': '#DCE3E9',
+        'light-on-surface-variant': '#3D474D',
+        'light-outline': '#657178',
+        'light-outline-variant': '#C0C7CD',
+        'light-inverse-surface': '#1E2428',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#94CEEE',
+        'light-alert-ok-container': '#DCFCE7',
+        'light-on-alert-ok-container': '#14532D',
+        'light-alert-info-container': '#E0F2FE',
+        'light-on-alert-info-container': '#0C4A6E',
+        'light-alert-caution-container': '#FEF9C3',
+        'light-on-alert-caution-container': '#713F12',
+        'light-alert-high-container': '#FFEDD5',
+        'light-on-alert-high-container': '#7C2D12',
+        'light-alert-critical-container': '#FEE2E2',
+        'light-on-alert-critical-container': '#7F1D1D',
+        'dark-primary': '#94CEEE',
+        'dark-on-primary': '#003548',
+        'dark-primary-container': '#1B5E7A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4CAD8',
+        'dark-on-secondary': '#1E333E',
+        'dark-secondary-container': '#374C57',
+        'dark-on-secondary-container': '#E2F3FF',
+        'dark-tertiary': '#F8BA7A',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#7B4E17',
+        'dark-on-tertiary-container': '#FFEEE0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1116',
+        'dark-on-background': '#E8EEF2',
+        'dark-surface': '#0E151B',
+        'dark-surface-dim': '#0B1116',
+        'dark-surface-bright': '#2A353D',
+        'dark-surface-container-lowest': '#080D11',
+        'dark-surface-container-low': '#141D24',
+        'dark-surface-container': '#1A242C',
+        'dark-surface-container-high': '#222E38',
+        'dark-surface-container-highest': '#2B3945',
+        'dark-on-surface': '#EBF1F5',
+        'dark-surface-variant': '#35434D',
+        'dark-on-surface-variant': '#C2CDD4',
+        'dark-outline': '#8A97A0',
+        'dark-outline-variant': '#384650',
+        'dark-inverse-surface': '#E8EEF2',
+        'dark-inverse-on-surface': '#191C1E',
+        'dark-inverse-primary': '#00465E',
+        'dark-alert-ok-container': '#0F3822',
+        'dark-on-alert-ok-container': '#BBF7D0',
+        'dark-alert-info-container': '#0C354F',
+        'dark-on-alert-info-container': '#BAE6FD',
+        'dark-alert-caution-container': '#3F2E07',
+        'dark-on-alert-caution-container': '#FEF08A',
+        'dark-alert-high-container': '#4A1E08',
+        'dark-on-alert-high-container': '#FED7AA',
+        'dark-alert-critical-container': '#4C1014',
+        'dark-on-alert-critical-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+        'touch': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'state-transition': '200ms',
+        'ambient-glow': '500ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'state-transition': '0ms',
+        'ambient-glow': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'state-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+        'ambient-glow': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<style>@media print{.gr_no_print, :host(.gr_no_print), [data-grammarly-part]{display:none !important}}.f1l1o3bf{font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif, Arial;font-style:normal;font-weight:400}.f1l1o3bf button, .f1l1o3bf input, .f1l1o3bf textarea{font-family:inherit}.f1i95ii3{border-top:0.5px solid var(--origin-color-border-base-subdued)}.f1a8rywe{min-width:0}.f1mpvv25{min-width:100%;width:0}.fjz5tje{-moz-appearance:none;-webkit-appearance:none;appearance:none;background:none;border:none;color:var(--origin-color-text-base-default);cursor:pointer;font:inherit;letter-spacing:inherit;padding:0;text-decoration:underline;text-underline-position:from-font}.f1h70aqx{background-color:var(--origin-color-background-base-default);border:1px solid var(--origin-color-border-base-subdued);border-radius:20px;box-shadow:var(--origin-elevation-base-low);overflow:hidden;width:200px}.f1lwxb0v{aspect-ratio:176 / 132;background:var(--origin-color-background-base-subdued) url("chrome-extension://kbfnbcaeplbcioakkpcpgfkobkghlhen/src/images/573410b5b74f0e2b/inline-go-onboarding-welcoming-card.svg") center / contain no-repeat;border-radius:var(--origin-radius-3);width:100%}@keyframes f1xlrmat{0%,100%{fill:var(--origin-purple-40)}20%{fill:var(--origin-blue-40)}40%{fill:var(--origin-teal-40)}60%{fill:var(--origin-green-40)}80%{fill:var(--origin-orange-40)}}.f10wkw6u{display:inline-flex}.f1hl6kb5 svg[data-icon] path{animation:f1xlrmat 3s linear infinite}@media (prefers-reduced-motion: reduce){.f1hl6kb5 svg[data-icon] path{animation:none;fill:var(--origin-purple-40)}}.fmq2x1j{align-items:center;align-self:stretch;background-color:var(--origin-color-background-base-default);box-sizing:border-box;justify-content:flex-start;padding:8px 8px 8px 16px;transition:min-width 150ms cubic-bezier(0.05, 0.6, 0, 1), max-width 150ms cubic-bezier(0.05, 0.6, 0, 1), height 150ms cubic-bezier(0.05, 0.6, 0, 1)}.fmq2x1j .origin-text-field{min-width:60px !important}.fmq2x1j .origin-text-field-container{outline:unset !important}.f1l341kl{flex-grow:1;min-width:0;overflow:hidden;transition:width 0.2s ease, opacity 0.15s ease}.f16j9z5c{flex-shrink:0}.fqfe0y8{align-items:center;display:flex;flex-shrink:0;justify-content:center}.f6s1ra9{color:var(--origin-color-text-base-subdued);font-size:12px;line-height:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fsdve5q{border:unset !important;font-size:12px !important;height:30px !important;padding:0 !important}.f1y7tzm9{border-radius:50%;flex-shrink:0;height:30px;width:30px}.fkqitdh{font-size:12px;padding-right:16px;pointer-events:none;position:absolute;visibility:hidden;white-space:pre}.fa7ohrq{background:transparent;border:none;border-top-left-radius:20px;border-top-right-radius:20px;display:block;overflow:hidden;vertical-align:top}.f1lzxbh5{transform:none}.fj7suuy{display:inline-flex;position:relative}.f8jndik{opacity:0.4}.f3djv79{align-items:center;background-color:var(--origin-color-background-base-default);border:1px solid var(--origin-color-border-base-subdued);border-radius:12px;bottom:calc(100% + 4px);box-shadow:var(--origin-elevation-base-medium);display:flex;gap:8px;max-width:320px;padding:2px 2px 2px 12px;position:absolute;right:0;white-space:nowrap;z-index:2}.fwm91tt{min-width:0;overflow:hidden;text-overflow:ellipsis}.fagkbj4{background-color:var(--origin-color-border-base-subdued);flex-shrink:0;height:16px;width:1px}.f1pea6og{--inline-menu-pinned-separator-width:calc(1px + 2 * 8px)}.fluw3bg{background-color:var(--origin-color-border-base-subdued);border-radius:2px;height:16px;width:1px}.f2iyhnc{--ease-out:cubic-bezier(0, 0.8, 0.2, 1)}.f1c6kbrm{height:0;overflow:hidden;pointer-events:none;width:0}.f1yzv0i5{background-color:var(--origin-color-background-base-default);border:1px solid var(--origin-color-border-base-subdued);border-radius:20px;box-shadow:var(--origin-elevation-base-low);box-sizing:content-box;display:flex;flex-direction:column;min-width:calc(200px + var(--inline-menu-visible-pin-count, 0) * var(--origin-size-control-small, 0px) + var(--inline-menu-pinned-separator-width, 0px));transition:width 300ms cubic-bezier(0, 0.8, 0.2, 1), height 300ms cubic-bezier(0, 0.8, 0.2, 1)}.f1mgyl9u{position:relative}.fj4qm39{border-radius:20px;overflow:hidden}.fj4qm39 > iframe{min-width:calc(200px + var(--inline-menu-visible-pin-count, 0) * var(--origin-size-control-small, 0px) + var(--inline-menu-pinned-separator-width, 0px))}.f18hcxf6{border-bottom-left-radius:20px;border-bottom-right-radius:20px;overflow:hidden}.f1nwnqnn{background:transparent !important;border:none !important;border-radius:0 !important;border-top:0.5px solid var(--origin-color-border-base-subdued) !important;box-shadow:none !important;box-sizing:border-box;min-width:calc(200px + var(--inline-menu-visible-pin-count, 0) * var(--origin-size-control-small, 0px) + var(--inline-menu-pinned-separator-width, 0px));width:-moz-max-content;width:max-content}.f1js2vbe{align-items:center;display:flex;gap:8px;position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:1}.fddsvlq{align-items:center;display:flex}.fhbth78{background-color:var(--origin-color-background-base-default);border:1px solid var(--origin-color-border-base-subdued);border-radius:20px;box-shadow:var(--origin-elevation-base-low);overflow:hidden}.f15s28ju{box-sizing:border-box;max-height:calc(100vh - 200px);overflow-y:auto}.f15s28ju button[role="menuitem"]{flex-shrink:0}.fcym66q{min-width:100%;width:-moz-max-content;width:max-content}@keyframes fdtsqc5{to{opacity:0.6}}.fd2y4zu{display:inline-flex;position:absolute;right:4px;top:50%;transform:translateY(-50%);visibility:hidden}.fd2y4zu[data-pinned]{visibility:visible}.f5teku[data-pinned]{background-color:var(--origin-color-background-neutral-subdued)}.f5teku[aria-busy="true"]{animation:fdtsqc5 0s 300ms forwards}.fcj68y6{position:relative}.fcj68y6:hover .fd2y4zu, .fcj68y6:focus-within .fd2y4zu{visibility:visible}.fpgq9hd [role="menuitem"]:not([data-menu-pin]){padding-right:calc(var(--origin-size-control-small) + 4px + 8px)}.fpgq9hd:hover [role="menuitem"]:not([data-menu-pin]):not(:disabled), .fpgq9hd:focus-within [role="menuitem"]:not([data-menu-pin]){background:var(--origin-color-fill-hover-default)}@keyframes f1gwuh0p{from{opacity:0}to{opacity:1}}.fvrf9c6{animation:f1gwuh0p 0.2s cubic-bezier(0.1, 0.65, 0.2, 1) forwards;max-width:-moz-fit-content;max-width:fit-content;opacity:0}.f1xouhq2{background:transparent !important;cursor:default !important;max-width:100%;padding:0 !important;width:100%}.f1xouhq2 > span{display:flex;flex:1 1 auto}.f1xouhq2 > span > .gds-box{display:flex;flex:1 1 auto;padding-bottom:0 !important;padding-top:0 !important}.f1xouhq2 > span > .gds-box > .gds-flex{flex:1 1 auto}.f1xouhq2 button path{--origin-color-menu-icon-hover:currentColor !important}.f1xouhq2:focus .f1446dei{background:var(--origin-color-button-tertiary-fill-hover)}</style></head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20" data-new-gr-c-s-check-loaded="14.1356.0" data-gr-ext-installed data-gr-aaa-loaded="14.1356.0" data-gr-aaa-loaded-instance-id="check:69af5589-9618-4fd1-9de1-c8044a430e5d">
+  <div class="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-light-background via-light-surface-container-low to-light-secondary-container/40 dark:from-dark-background dark:via-dark-surface-container-low dark:to-dark-surface-container flex flex-col justify-between px-lg py-lg gap-md">
+
+    <!-- Soft Topographic Elevation & Route Contour Background -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full text-light-primary dark:text-dark-primary opacity-[0.09] dark:opacity-15" viewBox="0 0 390 884" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 700 C 90 660, 160 710, 250 670 C 315 642, 355 620, 390 635 L 390 884 L 0 884 Z" fill="currentColor" fill-opacity="0.35"></path>
+      <path d="M0 760 C 110 730, 195 775, 290 735 C 340 714, 368 705, 390 715 L 390 884 L 0 884 Z" fill="currentColor" fill-opacity="0.35"></path>
+      <path d="M230 -20 C 215 65, 265 135, 340 165 C 365 175, 382 182, 405 186" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      <path d="M185 -20 C 165 95, 235 185, 335 220 C 362 230, 382 236, 405 240" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="6 8"></path>
+      <path d="M-15 650 C 75 615, 155 660, 245 625 C 315 598, 355 578, 405 592" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+    </svg>
+
+    <!-- Soft Ambient Glow -->
+    <div id="ambient-glow" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-96 h-72 rounded-full bg-alert-caution/20 dark:bg-alert-caution/15 blur-3xl transition-colors duration-ambient-glow ease-ambient-glow" aria-hidden="true"></div>
+
+    <!-- Contextual Header -->
+    <header class="relative z-10 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <a href="../live-dashboard-dark/LiveDashboardDark.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to live dashboard" class="min-h-touch min-w-[56px] rounded-md bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-md border border-light-surface-bright/80 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shadow-sm transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.96]">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+          Daily history
+        </h1>
+      </div>
+
+      
+    </header>
+
+    <!-- Main History Content -->
+    <main class="relative z-10 flex flex-col gap-md">
+
+      <!-- 1. Focal Point: Daily Elevation & Sleep Profile -->
+      <section aria-label="7-day elevation and sleep profile" class="rounded-xl bg-light-surface/75 dark:bg-dark-surface/65 backdrop-blur-xl border border-light-surface-bright/90 dark:border-dark-outline-variant/40 p-lg shadow-md flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex flex-col gap-micro">
+            <span class="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+              7-day route profile
+            </span>
+            <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">
+              <span id="nights-over-count">1</span> night &gt; 2500 m
+            </p>
+          </div>
+
+          <span class="inline-flex items-center gap-micro px-sm py-xs rounded-full bg-light-alert-caution-container dark:bg-dark-alert-caution-container text-light-on-alert-caution-container dark:text-dark-on-alert-caution-container">
+            <span class="w-2 h-2 rounded-full bg-alert-caution shrink-0" aria-hidden="true"></span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">2500 m limit</span>
+          </span>
+        </div>
+
+        <!-- Daily Bar + Sleep Marker Chart -->
+        <div class="relative pt-xs">
+          <!-- 2500m Reference Line -->
+          <div class="pointer-events-none absolute left-0 right-0 top-10 border-t border-dashed border-alert-caution/70 flex justify-end" aria-hidden="true">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface/80 dark:bg-dark-surface/80 px-micro -mt-3 rounded-sm tabular-nums" data-design-text-token="label-md">2500 m</span>
+          </div>
+
+          <div id="chart-bars" class="grid grid-cols-7 gap-xs items-end h-36 pt-md" role="group" aria-label="Select a day to inspect">
+          <button type="button" onclick="selectDay(&#39;dec24&#39;)" aria-pressed="false" aria-label="Thu, Dec 24, peak 1420 m, sleep 1180 m" class="flex flex-col items-center justify-end h-full p-micro gap-micro rounded-md transition-colors duration-state-transition ease-state-transition">
+            <div class="relative w-full flex-1 flex items-end justify-center">
+              <div class="w-4 rounded-t-sm bg-light-primary/45 dark:bg-dark-primary/45" style="height: 47%"></div>
+              <span class="absolute w-3 h-3 rounded-full bg-alert-caution border-2 border-light-surface dark:border-dark-surface shadow-sm" style="bottom: calc(39% - 6px)"></span>
+            </div>
+            <span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">24</span>
+          </button>
+        
+          <button type="button" onclick="selectDay(&#39;dec25&#39;)" aria-pressed="false" aria-label="Fri, Dec 25, peak 1860 m, sleep 1520 m" class="flex flex-col items-center justify-end h-full p-micro gap-micro rounded-md transition-colors duration-state-transition ease-state-transition">
+            <div class="relative w-full flex-1 flex items-end justify-center">
+              <div class="w-4 rounded-t-sm bg-light-primary/45 dark:bg-dark-primary/45" style="height: 62%"></div>
+              <span class="absolute w-3 h-3 rounded-full bg-alert-caution border-2 border-light-surface dark:border-dark-surface shadow-sm" style="bottom: calc(51% - 6px)"></span>
+            </div>
+            <span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">25</span>
+          </button>
+        
+          <button type="button" onclick="selectDay(&#39;dec26&#39;)" aria-pressed="false" aria-label="Sat, Dec 26, peak 2290 m, sleep 1940 m" class="flex flex-col items-center justify-end h-full p-micro gap-micro rounded-md transition-colors duration-state-transition ease-state-transition">
+            <div class="relative w-full flex-1 flex items-end justify-center">
+              <div class="w-4 rounded-t-sm bg-light-primary/45 dark:bg-dark-primary/45" style="height: 76%"></div>
+              <span class="absolute w-3 h-3 rounded-full bg-alert-caution border-2 border-light-surface dark:border-dark-surface shadow-sm" style="bottom: calc(65% - 6px)"></span>
+            </div>
+            <span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">26</span>
+          </button>
+        
+          <button type="button" onclick="selectDay(&#39;dec27&#39;)" aria-pressed="false" aria-label="Sun, Dec 27, peak 2740 m, sleep 2560 m" class="flex flex-col items-center justify-end h-full p-micro gap-micro rounded-md transition-colors duration-state-transition ease-state-transition">
+            <div class="relative w-full flex-1 flex items-end justify-center">
+              <div class="w-4 rounded-t-sm bg-light-primary/45 dark:bg-dark-primary/45" style="height: 91%"></div>
+              <span class="absolute w-3 h-3 rounded-full bg-alert-caution border-2 border-light-surface dark:border-dark-surface shadow-sm" style="bottom: calc(85% - 6px)"></span>
+            </div>
+            <span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">27</span>
+          </button>
+        
+          <button type="button" onclick="selectDay(&#39;dec28&#39;)" aria-pressed="false" aria-label="Mon, Dec 28, peak 2680 m, sleep 2310 m" class="flex flex-col items-center justify-end h-full p-micro gap-micro rounded-md transition-colors duration-state-transition ease-state-transition">
+            <div class="relative w-full flex-1 flex items-end justify-center">
+              <div class="w-4 rounded-t-sm bg-light-primary/45 dark:bg-dark-primary/45" style="height: 89%"></div>
+              <span class="absolute w-3 h-3 rounded-full bg-alert-caution border-2 border-light-surface dark:border-dark-surface shadow-sm" style="bottom: calc(77% - 6px)"></span>
+            </div>
+            <span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">28</span>
+          </button>
+        
+          <button type="button" onclick="selectDay(&#39;dec29&#39;)" aria-pressed="false" aria-label="Tue, Dec 29, peak 2590 m, sleep 2180 m" class="flex flex-col items-center justify-end h-full p-micro gap-micro rounded-md transition-colors duration-state-transition ease-state-transition">
+            <div class="relative w-full flex-1 flex items-end justify-center">
+              <div class="w-4 rounded-t-sm bg-light-primary/45 dark:bg-dark-primary/45" style="height: 86%"></div>
+              <span class="absolute w-3 h-3 rounded-full bg-alert-caution border-2 border-light-surface dark:border-dark-surface shadow-sm" style="bottom: calc(73% - 6px)"></span>
+            </div>
+            <span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">29</span>
+          </button>
+        
+          <button type="button" onclick="selectDay(&#39;dec30&#39;)" aria-pressed="true" aria-label="Today, Dec 30, peak 2612 m" class="flex flex-col items-center justify-end h-full p-micro gap-micro ring-2 ring-light-primary/40 dark:ring-dark-primary/40 rounded-md bg-light-surface-container/60 dark:bg-dark-surface-container/60 transition-colors duration-state-transition ease-state-transition">
+            <div class="relative w-full flex-1 flex items-end justify-center">
+              <div class="w-4 rounded-t-sm bg-light-primary dark:bg-dark-primary" style="height: 87%"></div>
+              
+            </div>
+            <span class="font-label text-label-md tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="label-md">30</span>
+          </button>
+        </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex items-center justify-between gap-sm pt-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+          <div class="flex items-center gap-xs">
+            <span class="w-3 h-3 rounded-sm bg-light-primary/75 dark:bg-dark-primary/75" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Day peak</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="w-3 h-3 rounded-full bg-alert-caution border-2 border-light-surface dark:border-dark-surface" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sleep altitude</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Register Night Action Card (AT-Buddy Device button OR In-App) -->
+      <section aria-label="Register tonight&#39;s sleeping altitude" class="rounded-lg bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-lg border border-light-surface-bright/85 dark:border-dark-outline-variant/45 p-md shadow-sm flex flex-col gap-sm">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <div class="w-12 h-12 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">bedtime</span>
+            </div>
+            <div class="flex flex-col gap-micro">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                Register tonight&#39;s sleep
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Press the button on your AT-Buddy Device or log your current altitude from the app.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="night-status-banner" hidden class="rounded-md bg-light-alert-ok-container/90 dark:bg-dark-alert-ok-container/85 px-sm py-xs flex items-center justify-between gap-xs text-light-on-alert-ok-container dark:text-dark-on-alert-ok-container">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">
+              Tonight logged at 2544 m via App
+            </span>
+          </div>
+        </div>
+
+        <button id="log-night-btn" type="button" onclick="toggleLogNight()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-touch w-full rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg px-md shadow-sm flex items-center justify-center gap-xs transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98]">
+          <span id="log-night-icon" class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+          <span id="log-night-label" class="tabular-nums" data-design-text-token="label-lg">Log night at 2544 m</span>
+        </button>
+      </section>
+
+      <!-- 3. Day-by-Day Log -->
+      <section aria-label="Daily log" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between px-micro">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+            Daily log
+          </h2>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+            7 days recorded
+          </span>
+        </div>
+
+        <div id="daily-log-list" class="flex flex-col gap-sm">
+          <article onclick="selectDay(&#39;dec30&#39;)" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="cursor-pointer rounded-lg backdrop-blur-lg border border-light-primary/60 dark:border-dark-primary/60 bg-light-surface/90 dark:bg-dark-surface/85 shadow-md p-md flex flex-col gap-sm transition-colors duration-state-transition ease-state-transition">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                Today, Dec 30
+              </h3>
+              <span class="inline-flex items-center gap-micro px-xs py-micro rounded-full bg-light-alert-caution-container dark:bg-dark-alert-caution-container text-light-on-alert-caution-container dark:text-dark-on-alert-caution-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">warning</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Caution</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Peak</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">2612 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sleep</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">—</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ascent</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">+840 m</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-xs pt-xs border-t border-light-outline-variant/35 dark:border-dark-outline-variant/35 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Night not logged yet</span>
+            </div>
+          </article>
+        
+          <article onclick="selectDay(&#39;dec29&#39;)" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="cursor-pointer rounded-lg backdrop-blur-lg border border-light-surface-bright/80 dark:border-dark-outline-variant/40 bg-light-surface/75 dark:bg-dark-surface/65 shadow-sm p-md flex flex-col gap-sm transition-colors duration-state-transition ease-state-transition">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                Tue, Dec 29
+              </h3>
+              <span class="inline-flex items-center gap-micro px-xs py-micro rounded-full bg-light-alert-info-container dark:bg-dark-alert-info-container text-light-on-alert-info-container dark:text-dark-on-alert-info-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">info</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Info</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Peak</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">2590 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sleep</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">2180 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ascent</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">+610 m</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-xs pt-xs border-t border-light-outline-variant/35 dark:border-dark-outline-variant/35 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bluetooth_connected</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Logged via AT-Buddy Device button</span>
+            </div>
+          </article>
+        
+          <article onclick="selectDay(&#39;dec28&#39;)" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="cursor-pointer rounded-lg backdrop-blur-lg border border-light-surface-bright/80 dark:border-dark-outline-variant/40 bg-light-surface/75 dark:bg-dark-surface/65 shadow-sm p-md flex flex-col gap-sm transition-colors duration-state-transition ease-state-transition">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                Mon, Dec 28
+              </h3>
+              <span class="inline-flex items-center gap-micro px-xs py-micro rounded-full bg-light-alert-info-container dark:bg-dark-alert-info-container text-light-on-alert-info-container dark:text-dark-on-alert-info-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">info</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Info</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Peak</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">2680 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sleep</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">2310 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ascent</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">+520 m</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-xs pt-xs border-t border-light-outline-variant/35 dark:border-dark-outline-variant/35 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Logged via App</span>
+            </div>
+          </article>
+        
+          <article onclick="selectDay(&#39;dec27&#39;)" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="cursor-pointer rounded-lg backdrop-blur-lg border border-light-surface-bright/80 dark:border-dark-outline-variant/40 bg-light-surface/75 dark:bg-dark-surface/65 shadow-sm p-md flex flex-col gap-sm transition-colors duration-state-transition ease-state-transition">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                Sun, Dec 27
+              </h3>
+              <span class="inline-flex items-center gap-micro px-xs py-micro rounded-full bg-light-alert-caution-container dark:bg-dark-alert-caution-container text-light-on-alert-caution-container dark:text-dark-on-alert-caution-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">warning</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Caution</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Peak</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">2740 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sleep</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">2560 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ascent</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">+800 m</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-xs pt-xs border-t border-light-outline-variant/35 dark:border-dark-outline-variant/35 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bluetooth_connected</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Logged via AT-Buddy Device button</span>
+            </div>
+          </article>
+        
+          <article onclick="selectDay(&#39;dec26&#39;)" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="cursor-pointer rounded-lg backdrop-blur-lg border border-light-surface-bright/80 dark:border-dark-outline-variant/40 bg-light-surface/75 dark:bg-dark-surface/65 shadow-sm p-md flex flex-col gap-sm transition-colors duration-state-transition ease-state-transition">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                Sat, Dec 26
+              </h3>
+              <span class="inline-flex items-center gap-micro px-xs py-micro rounded-full bg-light-alert-info-container dark:bg-dark-alert-info-container text-light-on-alert-info-container dark:text-dark-on-alert-info-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">info</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Info</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Peak</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">2290 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sleep</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">1940 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ascent</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">+770 m</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-xs pt-xs border-t border-light-outline-variant/35 dark:border-dark-outline-variant/35 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bluetooth_connected</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Logged via AT-Buddy Device button</span>
+            </div>
+          </article>
+        
+          <article onclick="selectDay(&#39;dec25&#39;)" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="cursor-pointer rounded-lg backdrop-blur-lg border border-light-surface-bright/80 dark:border-dark-outline-variant/40 bg-light-surface/75 dark:bg-dark-surface/65 shadow-sm p-md flex flex-col gap-sm transition-colors duration-state-transition ease-state-transition">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                Fri, Dec 25
+              </h3>
+              <span class="inline-flex items-center gap-micro px-xs py-micro rounded-full bg-light-alert-ok-container dark:bg-dark-alert-ok-container text-light-on-alert-ok-container dark:text-dark-on-alert-ok-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">OK</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Peak</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">1860 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sleep</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">1520 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ascent</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">+680 m</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-xs pt-xs border-t border-light-outline-variant/35 dark:border-dark-outline-variant/35 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bluetooth_connected</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Logged via AT-Buddy Device button</span>
+            </div>
+          </article>
+        
+          <article onclick="selectDay(&#39;dec24&#39;)" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="cursor-pointer rounded-lg backdrop-blur-lg border border-light-surface-bright/80 dark:border-dark-outline-variant/40 bg-light-surface/75 dark:bg-dark-surface/65 shadow-sm p-md flex flex-col gap-sm transition-colors duration-state-transition ease-state-transition">
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                Thu, Dec 24
+              </h3>
+              <span class="inline-flex items-center gap-micro px-xs py-micro rounded-full bg-light-alert-ok-container dark:bg-dark-alert-ok-container text-light-on-alert-ok-container dark:text-dark-on-alert-ok-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">OK</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Peak</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">1420 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sleep</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">1180 m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ascent</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">+410 m</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-xs pt-xs border-t border-light-outline-variant/35 dark:border-dark-outline-variant/35 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bluetooth_connected</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Logged via AT-Buddy Device button</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Discreet Medical Disclaimer Footer -->
+    <footer class="relative z-10 pt-xs">
+      <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="label-md">
+        Notice: This tool is for information only and does not replace medical judgment. If you have severe symptoms (intense headache, nausea, confusion or shortness of breath at rest), descend immediately.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    function applyStoredTheme() {
+      try {
+        if (localStorage.getItem('altitud-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+          themeIcon.textContent = 'dark_mode';
+        }
+      } catch (e) {}
+    }
+    applyStoredTheme();
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('altitud-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    const days = [
+      { id: 'dec24', short: '24', label: 'Thu, Dec 24', peak: 1420, sleep: 1180, ascent: '+410 m', source: 'AT-Buddy Device', alert: 'ok' },
+      { id: 'dec25', short: '25', label: 'Fri, Dec 25', peak: 1860, sleep: 1520, ascent: '+680 m', source: 'AT-Buddy Device', alert: 'ok' },
+      { id: 'dec26', short: '26', label: 'Sat, Dec 26', peak: 2290, sleep: 1940, ascent: '+770 m', source: 'AT-Buddy Device', alert: 'info' },
+      { id: 'dec27', short: '27', label: 'Sun, Dec 27', peak: 2740, sleep: 2560, ascent: '+800 m', source: 'AT-Buddy Device', alert: 'caution' },
+      { id: 'dec28', short: '28', label: 'Mon, Dec 28', peak: 2680, sleep: 2310, ascent: '+520 m', source: 'App', alert: 'info' },
+      { id: 'dec29', short: '29', label: 'Tue, Dec 29', peak: 2590, sleep: 2180, ascent: '+610 m', source: 'AT-Buddy Device', alert: 'info' },
+      { id: 'dec30', short: '30', label: 'Today, Dec 30', peak: 2612, sleep: null, ascent: '+840 m', source: 'Pending', alert: 'caution' }
+    ];
+
+    let selectedId = 'dec30';
+    let tonightLogged = false;
+
+    function getAlertBadge(alert) {
+      if (alert === 'caution') {
+        return {
+          cls: 'bg-light-alert-caution-container dark:bg-dark-alert-caution-container text-light-on-alert-caution-container dark:text-dark-on-alert-caution-container',
+          icon: 'warning',
+          text: 'Caution'
+        };
+      }
+      if (alert === 'info') {
+        return {
+          cls: 'bg-light-alert-info-container dark:bg-dark-alert-info-container text-light-on-alert-info-container dark:text-dark-on-alert-info-container',
+          icon: 'info',
+          text: 'Info'
+        };
+      }
+      return {
+        cls: 'bg-light-alert-ok-container dark:bg-dark-alert-ok-container text-light-on-alert-ok-container dark:text-dark-on-alert-ok-container',
+        icon: 'check_circle',
+        text: 'OK'
+      };
+    }
+
+    function renderChart() {
+      const container = document.getElementById('chart-bars');
+      const maxAlt = 3000;
+      container.innerHTML = days.map(day => {
+        const peakPct = Math.max(18, Math.round((day.peak / maxAlt) * 100));
+        const sleepPct = day.sleep ? Math.max(12, Math.round((day.sleep / maxAlt) * 100)) : null;
+        const isSelected = day.id === selectedId;
+        const barColor = isSelected
+          ? 'bg-light-primary dark:bg-dark-primary'
+          : 'bg-light-primary/45 dark:bg-dark-primary/45';
+        const ringClass = isSelected
+          ? 'ring-2 ring-light-primary/40 dark:ring-dark-primary/40 rounded-md bg-light-surface-container/60 dark:bg-dark-surface-container/60'
+          : 'rounded-md';
+
+        return `
+          <button
+            type="button"
+            onclick="selectDay('${day.id}')"
+            aria-pressed="${isSelected}"
+            aria-label="${day.label}, peak ${day.peak} m${day.sleep ? ', sleep ' + day.sleep + ' m' : ''}"
+            class="flex flex-col items-center justify-end h-full p-micro gap-micro ${ringClass} transition-colors duration-state-transition ease-state-transition"
+          >
+            <div class="relative w-full flex-1 flex items-end justify-center">
+              <div class="w-4 rounded-t-sm ${barColor}" style="height: ${peakPct}%"></div>
+              ${sleepPct !== null ? `<span class="absolute w-3 h-3 rounded-full bg-alert-caution border-2 border-light-surface dark:border-dark-surface shadow-sm" style="bottom: calc(${sleepPct}% - 6px)"></span>` : ''}
+            </div>
+            <span class="font-label text-label-md tabular-nums ${isSelected ? 'text-light-primary dark:text-dark-primary' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}" data-design-text-token="label-md">${day.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      const nightsOver = days.filter(d => d.sleep !== null && d.sleep > 2500).length;
+      document.getElementById('nights-over-count').textContent = nightsOver;
+    }
+
+    function renderLog() {
+      const list = document.getElementById('daily-log-list');
+      const ordered = [...days].reverse();
+      list.innerHTML = ordered.map(day => {
+        const badge = getAlertBadge(day.alert);
+        const isSelected = day.id === selectedId;
+        const borderCls = isSelected
+          ? 'border-light-primary/60 dark:border-dark-primary/60 bg-light-surface/90 dark:bg-dark-surface/85 shadow-md'
+          : 'border-light-surface-bright/80 dark:border-dark-outline-variant/40 bg-light-surface/75 dark:bg-dark-surface/65 shadow-sm';
+        const sourceIcon = day.source === 'AT-Buddy Device'
+          ? 'bluetooth_connected'
+          : (day.source === 'App' ? 'smartphone' : 'schedule');
+        const sourceLabel = day.source === 'AT-Buddy Device'
+          ? 'Logged via AT-Buddy Device button'
+          : (day.source === 'App' ? 'Logged via App' : 'Night not logged yet');
+
+        return `
+          <article
+            onclick="selectDay('${day.id}')"
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="cursor-pointer rounded-lg backdrop-blur-lg border ${borderCls} p-md flex flex-col gap-sm transition-colors duration-state-transition ease-state-transition"
+          >
+            <div class="flex items-center justify-between gap-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+                ${day.label}
+              </h3>
+              <span class="inline-flex items-center gap-micro px-xs py-micro rounded-full ${badge.cls}">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">${badge.icon}</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">${badge.text}</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Peak</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">${day.peak} m</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sleep</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">${day.sleep !== null ? day.sleep + ' m' : '—'}</span>
+              </div>
+              <div class="flex flex-col gap-micro">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ascent</span>
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-lg">${day.ascent}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-xs pt-xs border-t border-light-outline-variant/35 dark:border-dark-outline-variant/35 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">${sourceIcon}</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">${sourceLabel}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectDay(id) {
+      selectedId = id;
+      renderChart();
+      renderLog();
+    }
+
+    function toggleLogNight() {
+      tonightLogged = !tonightLogged;
+      const today = days[days.length - 1];
+      const banner = document.getElementById('night-status-banner');
+      const btn = document.getElementById('log-night-btn');
+      const icon = document.getElementById('log-night-icon');
+      const label = document.getElementById('log-night-label');
+
+      if (tonightLogged) {
+        today.sleep = 2544;
+        today.source = 'App';
+        banner.hidden = false;
+        icon.textContent = 'edit';
+        label.textContent = 'Update night (2544 m)';
+        btn.className = 'min-h-touch w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg px-md shadow-sm flex items-center justify-center gap-xs transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98]';
+      } else {
+        today.sleep = null;
+        today.source = 'Pending';
+        banner.hidden = true;
+        icon.textContent = 'add_circle';
+        label.textContent = 'Log night at 2544 m';
+        btn.className = 'min-h-touch w-full rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg px-md shadow-sm flex items-center justify-center gap-xs transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98]';
+      }
+
+      selectedId = 'dec30';
+      renderChart();
+      renderLog();
+    }
+
+    renderChart();
+    renderLog();
+  </script>
+
+
+<grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration></body></html>

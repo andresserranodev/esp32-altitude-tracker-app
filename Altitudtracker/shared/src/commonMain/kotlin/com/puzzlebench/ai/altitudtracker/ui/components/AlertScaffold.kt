@@ -34,12 +34,12 @@ import org.jetbrains.compose.resources.stringResource
 /** Keeps lines short on tablets and in landscape. */
 val MaxContentWidth = 600.dp
 
-/** Header and content that scroll over the legal notice. It is hidden only if the screen shows no alert. */
+/** Header and content that scroll over the legal notice. Without [onCloseNotice] there is no notice. */
 @Composable
 fun AlertScaffold(
     modifier: Modifier = Modifier,
     scroll: ScrollState,
-    showsAlert: Boolean = true,
+    onCloseNotice: (() -> Unit)?,
     header: @Composable RowScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -62,7 +62,7 @@ fun AlertScaffold(
                 content()
             }
         }
-        if (showsAlert) Disclaimer() else Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.systemBars))
+        if (onCloseNotice != null) Disclaimer(onCloseNotice) else Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.systemBars))
     }
 }
 

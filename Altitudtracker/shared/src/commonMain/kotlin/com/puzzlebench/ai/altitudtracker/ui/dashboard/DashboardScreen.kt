@@ -25,13 +25,16 @@ fun DashboardScreen(
     reading: SensorReading,
     state: MonitorState,
     scroll: ScrollState,
+    onCloseNotice: (() -> Unit)?,
     onOpenAlert: () -> Unit,
+    onOpenHistory: () -> Unit,
     onOpenSettings: () -> Unit,
     onSimulate: (case: Int) -> Unit,
 ) {
     val connected = state.status == ConnectionStatus.CONNECTED
     AlertScaffold(
         scroll = scroll,
+        onCloseNotice = onCloseNotice,
         header = {
             ConnectionInfo(state.board?.name, connected, Modifier.weight(1f).padding(end = Spacing.sm))
             GlassIconButton(Res.drawable.ic_settings, stringResource(Res.string.settings), onOpenSettings)
@@ -53,6 +56,7 @@ fun DashboardScreen(
         }
         Conditions(reading)
         History(reading)
+        HistoryLink(onOpenHistory)
         if (reading.nightOverdue) ErrorCard(stringResource(Res.string.night_overdue))
     }
 }

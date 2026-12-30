@@ -9,7 +9,9 @@ import com.puzzlebench.ai.altitudtracker.data.BoardStore
 import com.puzzlebench.ai.altitudtracker.data.LinkError
 import com.puzzlebench.ai.altitudtracker.data.LinkEvent
 import com.puzzlebench.ai.altitudtracker.data.LinkException
+import com.puzzlebench.ai.altitudtracker.data.Night
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,6 +39,8 @@ class MonitorViewModel(
     private var connection: Job? = null
     private var simulation: Job? = null
     private var naming: Job? = null
+    private var nightChange: Job? = null
+    private var nightFailure = NightRequest.FAILED
 
     /** Connects to the board of this phone. The first time, searches so that the person can choose it. */
     fun connect() {
@@ -110,6 +114,38 @@ class MonitorViewModel(
         }
     }
 
+    /** Records that the user slept at the current altitude. The board decides if it is possible. */
+    fun recordNight() = changeNights(link::recordNight)
+
+    /** Deletes a night, and the board calculates the alerts again. */
+    fun deleteNight(night: Night) = editNight(night) { link.deleteNight(it, night) }
+
+    /** Adds or corrects when a night was recorded, in seconds since 1970. The debug mode accepts any order. */
+    fun changeNightDate(night: Night, recordedAt: Long) =
+        editNight(night) { link.changeNightDate(it, night, recordedAt, anyOrder = debugEnabled.value) }
+
+    private fun editNight(night: Night, request: suspend (position: Int) -> Unit) {
+        val position = _state.value.nights.orEmpty().indexOf(night)
+        if (position >= 0) changeNights({ request(position) }, NightRequest.EDIT_FAILED)
+    }
+
+    private fun changeNights(request: suspend () -> Unit, failure: NightRequest = NightRequest.FAILED) {
+        if (_state.value.nightRequest == NightRequest.SENDING) return
+        nightFailure = failure
+        _state.update { it.copy(nightRequest = NightRequest.SENDING) }
+        nightChange?.cancel()
+        nightChange = viewModelScope.launch {
+            try {
+                request()
+                delay(NIGHT_TIMEOUT) // the answer is an event of the board
+            } catch (_: LinkException) {
+            }
+            _state.update {
+                if (it.nightRequest == NightRequest.SENDING) it.copy(nightRequest = failure) else it
+            }
+        }
+    }
+
     /** Shows a simulated case, from 1, or the real readings with 0. */
     fun simulate(case: Int) {
         if (simulation?.isActive == true) return
@@ -140,6 +176,7 @@ class MonitorViewModel(
     fun disconnect() {
         simulation?.cancel()
         naming?.cancel()
+        nightChange?.cancel()
         connection?.cancel()
         connection = null
         _state.value = MonitorState(board = boardStore.board)
@@ -158,6 +195,8 @@ class MonitorViewModel(
             is LinkEvent.CodeNeeded -> state.copy(
                 status = ConnectionStatus.CONNECTED,
                 reading = null,
+                nights = null,
+                nightRequest = null,
                 codeStep = if (event.wrongCode) CodeStep.WRONG else CodeStep.NEEDED,
             )
             is LinkEvent.Linked -> state.copy(
@@ -167,11 +206,18 @@ class MonitorViewModel(
             )
             LinkEvent.Reconnecting -> state.copy(status = ConnectionStatus.RECONNECTING)
             is LinkEvent.Reading -> state.copy(status = ConnectionStatus.CONNECTED, reading = event.reading)
+            is LinkEvent.History -> state.copy(
+                nights = event.nights,
+                // After a rejection the same history comes again, and the explanation must stay.
+                nightRequest = state.nightRequest.takeIf { it != NightRequest.SENDING && event.nights == state.nights },
+            )
+            LinkEvent.NightRejected -> state.copy(nightRequest = nightFailure)
         }
     }
 
     private companion object {
         const val TAPS_TO_ENABLE_DEBUG = 7
+        val NIGHT_TIMEOUT = 10.seconds
         val EXTRA_TAPS_IGNORED = 1.seconds
     }
 }

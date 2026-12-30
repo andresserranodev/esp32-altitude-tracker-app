@@ -131,7 +131,7 @@ The altitude comes from the air pressure. To calibrate it, change `SEA_LEVEL_HPA
 | Press three times | Switches between Spanish and English |
 | Hold for 3 seconds | Records "I slept here" and starts a new day |
 
-**Record the night every morning, before you move.** The board has no clock, so each record counts as one night. If you forget, wait until the next morning instead of recording at a different altitude.
+**Record the night every morning, before you move.** You can also do it from the app, in **Daily history**. With BOOT, each record counts as one night. If you forget, wait until the next morning instead of recording at a different altitude.
 
 ### Language
 
@@ -152,6 +152,14 @@ To change the cases, edit `demo_cases.h`.
 ## Mobile app
 
 The [AT-Buddy app](Altitudtracker/README.md) (Android and iOS) connects over Bluetooth Low Energy and shows the readings, the risk level and the full details of the alerts. It follows the simulation too. If the connection drops, it keeps the last values, says that they are not live and reconnects by itself.
+
+### Daily history
+
+The card at the end of the readings opens the history: a chart of the last seven days, and the highest point, sleeping altitude, ascent and alert level of each recorded night. Today is only in the chart until you record its night. *Ascent* goes from where you slept to the highest point of the day.
+
+**Record night** does the same as holding BOOT. The app allows one night every 12 hours, and **Undo record** deletes the last one if it was a mistake. Do it in the morning: recording starts a new day, so doing it before sleeping would lower the alert of that same night.
+
+The board keeps the last 30 nights and shares them with any linked phone. It takes the date from the phone. A night recorded with BOOT shows an unknown date if the board was turned off before connecting to the app: press **Add date** to choose it in a calendar. The pencil of a night corrects its date or deletes it, after a confirmation. Without a deleted night, the board calculates the alerts again with the others, so the level can change. Tap the level of a day, such as **Info**, to read what it means.
 
 ### Several boards
 
@@ -221,6 +229,7 @@ c++ -std=c++17 tests/altitude_alert_test.cpp -o /tmp/alert_test && /tmp/alert_te
 | `esp32-T-P/demo_cases.h` | Simulated days |
 | `esp32-T-P/ble_packet.h` | Format of the Bluetooth message |
 | `esp32-T-P/phone_link.h` | Code that links a phone, and name of the board |
+| `esp32-T-P/night_history.h` | History of nights and its Bluetooth messages |
 | `esp32-T-P/ble_server.h` | Bluetooth service |
 | `Altitudtracker/` | Mobile app (Kotlin Multiplatform) |
 | `tests/altitude_alert_test.cpp` | Tests of the rules, run on a computer |

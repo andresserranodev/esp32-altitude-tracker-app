@@ -5,6 +5,7 @@
 #include "../esp32-T-P/altitude_alert.h"
 #include "../esp32-T-P/ble_packet.h"
 #include "../esp32-T-P/demo_cases.h"
+#include "../esp32-T-P/night_history.h"
 #include "../esp32-T-P/phone_link.h"
 
 static int failures = 0;
@@ -93,8 +94,140 @@ static void testPhoneLink() {
   CHECK(hello(link, 8) == LINK_READY && hello(link, 7) == LINK_CODE_NEEDED && !link.linked());
 }
 
+// Recorded nights. HistoryProtocolTest.kt in the app checks these same bytes.
+static void testNightHistory() {
+  const uint32_t NOW = 1767092400;  // 2025-12-30 11:00 UTC
+  TripTracker trip;
+  NightHistory history;
+  trip.state = {true, 2541, 2541, 1, 0};
+  trip.update(2612); trip.update(2560);
+
+  // Recorded with the button before the board knew the time.
+  history.record(trip, false, 100);
+  CHECK(trip.state.originAltitude == 2560 && trip.state.nightsAbove2500 == 2);
+  CHECK(history.saved.count == 1 && history.saved.nights[0].date == 0);
+  CHECK(!history.hasRecentNight(150));
+  CHECK(!history.setClock(5, 150));  // a phone without a valid time
+  CHECK(history.setClock(NOW + 200, 300) && history.saved.nights[0].date == NOW);
+  CHECK(!history.setClock(NOW + 200, 300));
+  CHECK(history.hasRecentNight(300));
+
+  uint8_t message[NIGHT_MESSAGE_SIZE];
+  history.encodeNight(0, message);
+  const uint8_t expected[NIGHT_MESSAGE_SIZE] = {0x01, 0x01, 0x00, 0x01, 0x02, 0x00, 0x0A, 0x34, 0x0A,
+                                                0xED, 0x09, 0xB0, 0xB0, 0x53, 0x69};
+  for (size_t i = 0; i < NIGHT_MESSAGE_SIZE; i++) CHECK(message[i] == expected[i]);
+  const uint8_t request[HISTORY_REQUEST_SIZE] = {REQUEST_RECORD, 0xB0, 0xB0, 0x53, 0x69};
+  CHECK(requestTime(request) == NOW);
+
+  // Deleting the last night goes back to the same day and keeps what was climbed since.
+  trip.update(2700);
+  history.remove(0, trip);
+  CHECK(trip.state.originAltitude == 2541 && trip.state.maxAltitude == 2700);
+  CHECK(trip.state.nightsAbove2500 == 1 && history.saved.count == 0);
+
+  // The first night has no origin, and it is recent for 12 hours.
+  TripTracker first;
+  NightHistory nights;
+  nights.setClock(NOW, 1);
+  first.update(100);
+  nights.record(first, true, 1);
+  CHECK(nights.saved.nights[0].flags == NIGHT_FROM_APP && nights.saved.nights[0].date == NOW);
+  CHECK(nights.hasRecentNight(NIGHT_GAP_S) && !nights.hasRecentNight(NIGHT_GAP_S + 1));
+
+  // Without a night, everything is as if it had never been recorded: the trip, and
+  // the day, origin and level of the other nights. Also after forgetting the oldest.
+  const int slept[] = {2400, 2600, 3200, 2700, 2750, 2800, 3300, 3900, 3950, 2600, 2650, 2700, 2720};
+  const int COUNT = sizeof(slept) / sizeof(slept[0]);
+  for (int skipped = 0; skipped < COUNT; skipped++) {
+    for (int nightsBefore : {0, MAX_NIGHTS - 6}) {
+      TripTracker with, without;
+      NightHistory all, expectedNights;
+      auto day = [](NightHistory &history, TripTracker &trip, int altitude, bool recorded) {
+        for (int i = 0; i < 2; i++) { trip.update(altitude + 200); trip.update(altitude); }
+        if (recorded) history.record(trip, false, 1);
+      };
+      for (int i = 0; i < nightsBefore; i++) {
+        day(all, with, 2550, true);
+        day(expectedNights, without, 2550, true);
+      }
+      for (int i = 0; i < COUNT; i++) {
+        day(all, with, slept[i], true);
+        day(expectedNights, without, slept[i], i != skipped);
+      }
+      all.remove(all.saved.count - COUNT + skipped, with);
+      CHECK(with.state.originAltitude == without.state.originAltitude);
+      CHECK(with.state.nightsAbove2500 == without.state.nightsAbove2500);
+      CHECK(with.state.accumulatedAscent == without.state.accumulatedAscent);
+      CHECK(with.state.maxAltitude == without.state.maxAltitude);
+      for (int i = 1; i <= all.saved.count; i++) {
+        const NightRecord &a = all.saved.nights[all.saved.count - i];
+        const NightRecord &b = expectedNights.saved.nights[expectedNights.saved.count - i];
+        CHECK(a.sleepAltitude == b.sleepAltitude && a.maxAltitude == b.maxAltitude);
+        CHECK(a.originAltitude == b.originAltitude && a.flags == b.flags && a.level == b.level);
+      }
+    }
+  }
+
+  // A night from before a power cut never gets a wrong date.
+  NightHistory restarted;
+  NightHistory undated;
+  undated.record(first, false, 50);
+  restarted.saved = undated.saved;
+  CHECK(!restarted.setClock(NOW, 10) && restarted.saved.nights[0].date == 0);
+
+  // The app adds the unknown date, without breaking the order of the nights.
+  const uint8_t dating[DATE_REQUEST_SIZE] = {REQUEST_DATE, 0xB0, 0xB0, 0x53, 0x69, 0x00, 0x00, 0x0A,
+                                             0x00, 0x00, 0x00, 0x00, 0x00, 0x5F, 0x52, 0x69};
+  CHECK(validRequestSize(REQUEST_DELETE, 12) && !validRequestSize(REQUEST_DELETE, 5));
+  CHECK(validRequestSize(REQUEST_DATE, 16) && !validRequestSize(REQUEST_DATE, 5) && validRequestSize(REQUEST_SYNC, 5));
+  NightHistory dated;
+  dated.saved.count = 2;
+  dated.saved.nights[0] = {NOW - 200000, 2310, 2680, 2560, 2, 0};
+  dated.saved.nights[1] = {0, 2560, 2612, 2541, 2, 0};
+  CHECK(!dated.changeDate(dating, 10));  // before knowing the time
+  dated.setClock(requestTime(dating), 10);
+  CHECK(dated.find(dating) == 1);
+  uint8_t wrong[DATE_REQUEST_SIZE];
+  for (int byte : {5, 6, 8, 15}) {  // another position, altitude or date, and a date in the future
+    memcpy(wrong, dating, sizeof(wrong));
+    wrong[byte]++;
+    CHECK(!dated.changeDate(wrong, 10));
+  }
+  dated.saved.nights[0].date = NOW - 1000;
+  CHECK(!dated.changeDate(dating, 10));  // older than the night before
+  dated.saved.nights[0].date = NOW - 200000;
+  CHECK(dated.changeDate(dating, 10) && dated.saved.nights[1].date == 1767005952);
+  CHECK(!dated.changeDate(dating, 10));  // it already has another date
+  // The debug mode can leave them out of order, but not in the future.
+  dated.saved.nights[1].date = 0;
+  dated.saved.nights[0].date = 1767005952 + 1;
+  CHECK(!dated.changeDate(dating, 10));
+  uint8_t anyDate[DATE_REQUEST_SIZE];
+  memcpy(anyDate, dating, sizeof(dating));
+  anyDate[0] = REQUEST_ANY_DATE;
+  CHECK(validRequestSize(REQUEST_ANY_DATE, 16) && !validRequestSize(REQUEST_ANY_DATE, 5));
+  anyDate[15] = 0x7F;
+  CHECK(!dated.changeDate(anyDate, 10));
+  anyDate[15] = dating[15];
+  CHECK(dated.changeDate(anyDate, 10) && dated.saved.nights[1].date == 1767005952);
+  CHECK(dated.find(dating) == -1);
+
+  // The oldest nights make room for the new ones, also for their dates.
+  NightHistory full;
+  for (int night = 0; night < MAX_NIGHTS + 5; night++) {
+    first.update(1000 + night * 100);
+    full.record(first, false, 1000 + night);
+  }
+  CHECK(full.saved.count == MAX_NIGHTS && full.saved.nights[0].sleepAltitude == 1500);
+  full.setClock(NOW, 2000);
+  CHECK(full.saved.nights[0].date == NOW - 2000 + 1005);
+  CHECK(full.saved.nights[MAX_NIGHTS - 1].date == NOW - 2000 + 1034);
+}
+
 int main() {
   testPhoneLink();
+  testNightHistory();
   // Acceptance cases.
   CHECK(level(0, 2600, 2600) == 2);
   CHECK(level(2800, 4900, 2800) == 3);

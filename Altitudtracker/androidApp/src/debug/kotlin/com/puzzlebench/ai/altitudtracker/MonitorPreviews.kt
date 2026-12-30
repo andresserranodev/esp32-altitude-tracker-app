@@ -4,17 +4,24 @@ import androidx.compose.runtime.Composable
 import com.puzzlebench.ai.altitudtracker.data.AlertLevel
 import com.puzzlebench.ai.altitudtracker.data.Board
 import com.puzzlebench.ai.altitudtracker.data.LinkError
+import com.puzzlebench.ai.altitudtracker.data.Night
 import com.puzzlebench.ai.altitudtracker.data.SeaLevelAdvice
 import com.puzzlebench.ai.altitudtracker.data.SensorReading
 import com.puzzlebench.ai.altitudtracker.ui.MonitorScreen
 import com.puzzlebench.ai.altitudtracker.ui.Page
+import com.puzzlebench.ai.altitudtracker.platform.utcOffset
 import com.puzzlebench.ai.altitudtracker.ui.connect.BuddyScene
+import com.puzzlebench.ai.altitudtracker.ui.history.DeleteNightAlert
+import com.puzzlebench.ai.altitudtracker.ui.history.LevelSheet
+import com.puzzlebench.ai.altitudtracker.ui.history.NightDates
+import com.puzzlebench.ai.altitudtracker.ui.history.NightSheet
 import com.puzzlebench.ai.altitudtracker.ui.settings.DisconnectAlert
 import com.puzzlebench.ai.altitudtracker.ui.settings.NameSheet
 import com.puzzlebench.ai.altitudtracker.ui.theme.AppTheme
 import com.puzzlebench.ai.altitudtracker.ui.viewmodel.CodeStep
 import com.puzzlebench.ai.altitudtracker.ui.viewmodel.ConnectionStatus
 import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorState
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.NightRequest
 
 private val home = SensorReading(
     temperatureCelsius = 24.9f, altitude = 2544, pressureHpa = 748.4f, level = AlertLevel.INFO,
@@ -37,7 +44,7 @@ private val board = Board("1", "AT-Buddy-F2A")
 @Composable
 private fun Screen(state: MonitorState, debugEnabled: Boolean = false, page: Page = Page.READINGS) = AppTheme {
     MonitorScreen(
-        state, debugEnabled, onConnect = {}, onSearch = {}, onChoose = {}, onSendCode = {}, onRename = {}, onDisconnect = {}, onSimulate = {}, onVersionTap = {}, onToggleTheme = {},
+        state, debugEnabled, onConnect = {}, onSearch = {}, onChoose = {}, onSendCode = {}, onRename = {}, onDisconnect = {}, onSimulate = {}, onRecordNight = {}, onDeleteNight = {}, onChangeNightDate = { _, _ -> }, onVersionTap = {}, onToggleTheme = {},
         startPage = page,
     )
 }
@@ -115,6 +122,91 @@ fun CampDetailsPreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, camp,
 fun SeaLevelTripDetailsPreview() = Screen(
     MonitorState(ConnectionStatus.CONNECTED, vetas.copy(simulatedCase = null), board = board), page = Page.ALERT,
 )
+
+// History
+
+private fun nightsAgo(days: Int, peak: Int, sleep: Int, origin: Int, level: AlertLevel, fromApp: Boolean = false) =
+    Night(System.currentTimeMillis() / 1000 - days * 86_400L, sleep, peak, origin, level, fromApp)
+
+private val trip = listOf(
+    nightsAgo(1, 2590, 2541, 2310, AlertLevel.INFO),
+    nightsAgo(2, 2680, 2310, 2560, AlertLevel.INFO, fromApp = true),
+    nightsAgo(3, 2740, 2560, 1940, AlertLevel.INFO),
+    nightsAgo(4, 2290, 1940, 1520, AlertLevel.OK),
+    nightsAgo(5, 1860, 1520, 1180, AlertLevel.OK),
+    nightsAgo(6, 1420, 1180, 1010, AlertLevel.OK).copy(recordedAt = null),
+)
+
+@ScreenPreviews
+@WholeContentPreviews
+@Composable
+fun HistoryPreview() =
+    Screen(MonitorState(ConnectionStatus.CONNECTED, home, board = board, nights = trip), page = Page.HISTORY)
+
+@WholeContentPreviews
+@Composable
+fun HistoryRecordedPreview() = Screen(
+    MonitorState(
+        ConnectionStatus.CONNECTED, home, board = board,
+        nights = listOf(nightsAgo(0, 2612, 2541, 2541, AlertLevel.INFO, fromApp = true)) + trip,
+    ),
+    page = Page.HISTORY,
+)
+
+@WholeContentPreviews
+@Composable
+fun HistoryCampFailedPreview() = Screen(
+    MonitorState(
+        ConnectionStatus.CONNECTED, camp, board = board, nightRequest = NightRequest.FAILED,
+        nights = listOf(nightsAgo(1, 3650, 2800, 2541, AlertLevel.CAUTION)) + trip,
+    ),
+    page = Page.HISTORY,
+)
+
+@WholeContentPreviews
+@Composable
+fun HistoryMissingDatePreview() = Screen(
+    MonitorState(ConnectionStatus.CONNECTED, home, board = board, nights = trip.takeLast(1)), page = Page.HISTORY,
+)
+
+@ThemePreviews
+@Composable
+fun HistoryEmptyPreview() =
+    Screen(MonitorState(ConnectionStatus.CONNECTED, home, board = board, nights = emptyList()), page = Page.HISTORY)
+
+@ScreenPreviews
+@Composable
+fun LevelPreview() {
+    HistoryPreview()
+    AppTheme { LevelSheet(open = true, AlertLevel.INFO, onClose = {}) }
+}
+
+@Composable
+private fun NightSheetSample(position: Int) {
+    HistoryPreview()
+    val dates = NightDates(System.currentTimeMillis() / 1000, ::utcOffset)
+    AppTheme {
+        NightSheet(
+            open = true, trip[position], dates.choices(trip, position), dates, canSave = true, canDelete = true,
+            onSave = {}, onDelete = {}, onClose = {},
+        )
+    }
+}
+
+@ScreenPreviews
+@Composable
+fun NightDatePreview() = NightSheetSample(trip.lastIndex)
+
+@ScreenPreviews
+@Composable
+fun NightEditPreview() = NightSheetSample(0)
+
+@ScreenPreviews
+@Composable
+fun NightDeletePreview() {
+    HistoryPreview()
+    AppTheme { DeleteNightAlert(trip.first(), canDelete = true, onDelete = {}, onCancel = {}) }
+}
 
 // Settings
 

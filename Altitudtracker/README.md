@@ -31,7 +31,7 @@ Then turn on the ESP32, press **Connect**, allow Bluetooth and choose your board
 
 Tap the alert card to see its details, the emergency signs and, on a trip from sea level, the travel advice.
 
-**Debug mode:** tap the version seven times, in **Settings**, to turn it on, and once more to turn it off. It is off every time the app starts. With it, the **Simulate cases** switch, in **Settings**, shows sample days on the phone and on the ESP32 display, to see every alert level without travelling. Change the case with **Previous** and **Next** in the readings. The cases are in `esp32-T-P/demo_cases.h`. The simulation ends with the switch or **Back to real readings**, after the last case, when the app disconnects, or after 2 minutes without changing the case.
+**Debug mode:** tap the version seven times, in **Settings**, to turn it on, and once more to turn it off. It is off every time the app starts. With it, the **Simulate cases** switch, in **Settings**, shows sample days on the phone and on the ESP32 display, to see every alert level without travelling. It also lets you give a recorded night any date of the last year, even an older one than the nights recorded before it. The history shows the nights by date. Change the case with **Previous** and **Next** in the readings. The cases are in `esp32-T-P/demo_cases.h`. The simulation ends with the switch or **Back to real readings**, after the last case, when the app disconnects, or after 2 minutes without changing the case.
 
 On Android 11 and earlier, the system requires the location permission and location turned on to search for Bluetooth devices. The app does not use your location.
 
@@ -41,13 +41,15 @@ On Android 11 and earlier, the system requires the location permission and locat
 |---|---|
 | `data/SensorPacket.kt` | Decodes the 20-byte message described in `esp32-T-P/ble_packet.h` |
 | `data/LinkProtocol.kt` | Messages that link the phone and rename the board, described in `esp32-T-P/phone_link.h` |
+| `data/HistoryProtocol.kt` | Messages of the recorded nights, described in `esp32-T-P/night_history.h` |
 | `data/BluetoothAltitudeLink.kt` | Search, connection and reconnection, with [Kable](https://github.com/JuulLabs/kable) |
 | `data/Board.kt`, `data/BoardStore.kt` | The chosen ESP32 and how the phone remembers it |
-| `platform/` | What Android and iOS do differently: Bluetooth permission and app version |
-| `ui/MonitorScreen.kt` | Chooses the screen: connection, live values or alert details |
+| `platform/` | What Android and iOS do differently: Bluetooth permission, app version and dates |
+| `ui/MonitorScreen.kt` | Chooses the screen: connection, live values, alert details, history or settings |
 | `ui/viewmodel/` | Screen state and the view model that changes it |
 | `ui/connect/` | Connection screen, sheet for the 4-digit code and the Buddy animation |
 | `ui/dashboard/` | Live values |
+| `ui/history/` | Daily history: chart, night record and list of days |
 | `ui/settings/` | Settings: name of the board, disconnecting, theme, version and simulation |
 | `ui/alert/` | Alert details and the texts of each level |
 | `ui/components/` | Parts shared by the screens: buttons, cards, glass surfaces, background |

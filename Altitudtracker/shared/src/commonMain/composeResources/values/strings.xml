@@ -37,7 +37,7 @@
     <string name="sleep_gain">Change from last night</string>
     <string name="nights">Nights in a row &gt; 2,500 m</string>
     <string name="accumulated">Ascent above 3,000 m</string>
-    <string name="night_overdue">No night recorded in more than 24 hours. Tomorrow morning, before you move, hold BOOT for 3 seconds.</string>
+    <string name="night_overdue">No night recorded in more than 24 hours. Tomorrow morning, before you move, hold BOOT for 3 seconds or record it in the daily history.</string>
     <string name="advice_title">Trip from sea level</string>
     <string name="advice_expect_title">What to expect</string>
     <string name="advice_stages_title">Climb in stages</string>
@@ -54,6 +54,7 @@
     <string name="advice_food">Drink water and eat light meals. Avoid alcohol and tobacco for the first two days.</string>
     <string name="advice_clothes">Wear layers, with thermal and waterproof clothing.</string>
     <string name="advice_doctor">If you have heart disease, severe lung disease or anemia, see a doctor first.</string>
+    <string name="notice_close">Close notice</string>
     <string name="disclaimer">Notice: This tool is for information only and does not replace medical judgment. If you have severe symptoms (intense headache, nausea, confusion or shortness of breath at rest), descend immediately.</string>
     <string name="simulate">Simulate cases</string>
     <string name="simulate_text">Shows sample days, not real readings. Go back to the readings to change the case.</string>
@@ -130,5 +131,52 @@
     <plurals name="nights_count">
         <item quantity="one">%1$d night</item>
         <item quantity="other">%1$d nights</item>
+    </plurals>
+    <string name="open_history">Daily history and night record</string>
+    <string name="history_title">Daily history</string>
+    <string name="history_loading">Reading the nights of your AT‑Buddy…</string>
+    <string name="history_empty">No nights recorded yet. To record where you slept, press “Record night” in the morning, before you move.</string>
+    <string name="route_profile">Profile of the last days</string>
+    <string name="night_limit">2,500 m limit</string>
+    <string name="day_peak">Day peak</string>
+    <string name="sleep_altitude">Sleep altitude</string>
+    <string name="record_title">Record where you slept</string>
+    <string name="record_text">Do it in the morning, before you move: hold BOOT for 3 seconds on your AT‑Buddy or record your current altitude from the app.</string>
+    <string name="record">Record night</string>
+    <string name="record_at">Record night (%1$d m)</string>
+    <string name="record_undo">Undo record</string>
+    <string name="record_sending">Sending…</string>
+    <string name="record_failed">Your AT‑Buddy did not confirm the change. Check that it shows the altitude and that you have not recorded another night in the last 12 hours, and try again.</string>
+    <string name="record_simulated">End the simulation to record a night.</string>
+    <string name="recorded_at">Night recorded at %1$d m</string>
+    <string name="daily_log">Daily log</string>
+    <string name="today">Today, %1$s</string>
+    <string name="date_unknown">Unknown date</string>
+    <string name="understood">Got it</string>
+    <string name="date_add">Add date</string>
+    <string name="date_text">On what day did the night you slept at %1$d m begin? Choose a date in the calendar.</string>
+    <string name="edit_failed">The change could not be saved on your AT‑Buddy. Try again.</string>
+    <string name="date_missing">The date of this night is missing. Your AT‑Buddy did not know what day it was: add it to complete your history.</string>
+    <string name="date_save">Save date</string>
+    <string name="month_previous">Previous month</string>
+    <string name="month_next">Next month</string>
+    <string name="night_edit">Edit night</string>
+    <string name="night_edit_of">Edit or delete the night: %1$s</string>
+    <string name="night_delete">Delete record</string>
+    <string name="delete">Delete</string>
+    <string name="delete_title">Delete this night?</string>
+    <string name="delete_text">%1$s, slept at %2$d m.\n\nIt will be deleted from your AT‑Buddy and cannot be recovered. The alerts will be calculated again with the nights that remain.</string>
+    <string name="log_peak">Peak</string>
+    <string name="log_sleep">Slept</string>
+    <string name="log_ascent">Ascent</string>
+    <string name="recorded_from_app">Recorded from the app</string>
+    <string name="recorded_from_board">Recorded with the button of your AT‑Buddy</string>
+    <plurals name="nights_above">
+        <item quantity="one">%1$d night in a row &gt; 2,500 m</item>
+        <item quantity="other">%1$d nights in a row &gt; 2,500 m</item>
+    </plurals>
+    <plurals name="nights_recorded">
+        <item quantity="one">%1$d night recorded</item>
+        <item quantity="other">%1$d nights recorded</item>
     </plurals>
 </resources>

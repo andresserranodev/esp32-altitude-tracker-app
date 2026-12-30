@@ -5,6 +5,7 @@ import com.puzzlebench.ai.altitudtracker.data.Board
 import com.puzzlebench.ai.altitudtracker.data.BoardStore
 import com.puzzlebench.ai.altitudtracker.data.LinkEvent
 import com.puzzlebench.ai.altitudtracker.data.LinkException
+import com.puzzlebench.ai.altitudtracker.data.Night
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.consumeAsFlow
@@ -23,6 +24,15 @@ class FakeAltitudeLink : AltitudeLink {
     val codes = mutableListOf<Int>()
     var renameError: LinkException? = null
     var simulationError: LinkException? = null
+    var recordedNights = 0
+
+    /** Positions of the deleted nights. */
+    val deletedNights = mutableListOf<Int>()
+
+    /** Position of each night and its new time. */
+    val newDates = mutableListOf<Pair<Int, Long>>()
+    var datesInAnyOrder = false
+    var nightError: LinkException? = null
 
     override fun search(): Flow<Board> {
         searches++
@@ -50,6 +60,22 @@ class FakeAltitudeLink : AltitudeLink {
     override suspend fun simulate(case: Int) {
         simulationError?.let { throw it }
         simulated += case
+    }
+
+    override suspend fun recordNight() {
+        nightError?.let { throw it }
+        recordedNights++
+    }
+
+    override suspend fun deleteNight(position: Int, night: Night) {
+        nightError?.let { throw it }
+        deletedNights += position
+    }
+
+    override suspend fun changeNightDate(position: Int, night: Night, recordedAt: Long, anyOrder: Boolean) {
+        nightError?.let { throw it }
+        newDates += position to recordedAt
+        datesInAnyOrder = anyOrder
     }
 }
 

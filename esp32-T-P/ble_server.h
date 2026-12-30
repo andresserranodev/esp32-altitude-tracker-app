@@ -1,6 +1,6 @@
 // Bluetooth Low Energy: sends the readings and the alert to the mobile app and
-// receives from it the case to simulate. One phone at a time, and only after it
-// is linked (phone_link.h).
+// receives from it the case to simulate and the nights to record. One phone at a
+// time, and only after it is linked (phone_link.h).
 #pragma once
 
 #include <BLE2902.h>
@@ -8,6 +8,7 @@
 #include <BLEServer.h>
 
 #include "ble_packet.h"
+#include "night_history.h"
 #include "phone_link.h"
 
 const char *const BLE_NAME_PREFIX = "AT-Buddy";
@@ -15,6 +16,7 @@ const char *const BLE_SERVICE_UUID = "7a1e0001-8d2c-4b6f-9a35-1f0c5e2d7b90";
 const char *const BLE_READING_UUID = "7a1e0002-8d2c-4b6f-9a35-1f0c5e2d7b90";
 const char *const BLE_SIMULATION_UUID = "7a1e0003-8d2c-4b6f-9a35-1f0c5e2d7b90";
 const char *const BLE_LINK_UUID = "7a1e0004-8d2c-4b6f-9a35-1f0c5e2d7b90";
+const char *const BLE_HISTORY_UUID = "7a1e0005-8d2c-4b6f-9a35-1f0c5e2d7b90";
 
 // Name of a board until the app changes it: "AT-Buddy-F2A". The code is
 // the end of the address that the chip has from the factory. Three digits, because
@@ -39,13 +41,17 @@ class BleLink : public BLEServerCallbacks, public BLECharacteristicCallbacks {
     reading = service->createCharacteristic(BLE_READING_UUID, BLECharacteristic::PROPERTY_NOTIFY);
     link = service->createCharacteristic(
         BLE_LINK_UUID, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_NOTIFY);
+    history = service->createCharacteristic(
+        BLE_HISTORY_UUID, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_NOTIFY);
 #if defined(CONFIG_BLUEDROID_ENABLED)
     reading->addDescriptor(new BLE2902());  // NimBLE boards add it by themselves
     link->addDescriptor(new BLE2902());
+    history->addDescriptor(new BLE2902());
 #endif
     simulation = service->createCharacteristic(BLE_SIMULATION_UUID, BLECharacteristic::PROPERTY_WRITE);
     link->setCallbacks(this);
     simulation->setCallbacks(this);
+    history->setCallbacks(this);
     service->start();
     advertise();
   }
@@ -86,7 +92,22 @@ class BleLink : public BLEServerCallbacks, public BLECharacteristicCallbacks {
     if (connected) link->notify();
   }
 
+  // Copies the next request about the nights. Returns false if there is none.
+  bool takeHistoryRequest(uint8_t (&out)[DATE_REQUEST_SIZE]) {
+    if (!historyRequested || !phoneLinked()) return false;
+    memcpy(out, historyInbox, sizeof(historyInbox));
+    historyRequested = false;
+    return true;
+  }
+
+  void sendHistory(const uint8_t *message, size_t size) {
+    if (!phoneLinked()) return;
+    history->setValue(message, size);
+    history->notify();
+  }
+
   bool isConnected() const { return connected; }
+  bool phoneLinked() const { return connected && linkedSession != 0 && linkedSession == session; }
   void disconnectPhone() {
     if (connected) server->disconnect(server->getConnId());
   }
@@ -103,6 +124,11 @@ class BleLink : public BLEServerCallbacks, public BLECharacteristicCallbacks {
     const size_t size = characteristic->getLength();
     if (characteristic == simulation) {
       if (size == 1 && phoneLinked()) simulationRequest = characteristic->getData()[0];
+    } else if (characteristic == history) {
+      if (size == 0 || historyRequested || !phoneLinked()) return;
+      if (!validRequestSize(characteristic->getData()[0], size)) return;
+      memcpy(historyInbox, characteristic->getData(), size);
+      historyRequested = true;  // handled by the main loop
     } else if (size > 0 && size <= sizeof(inbox) && inboxSize == 0) {
       memcpy(inbox, characteristic->getData(), size);
       inboxSize = size;  // handled by the main loop
@@ -111,6 +137,7 @@ class BleLink : public BLEServerCallbacks, public BLECharacteristicCallbacks {
 
   void onConnect(BLEServer *) override {
     inboxSize = 0;
+    historyRequested = false;
     session = session + 1;
     connected = true;
     Serial.println("Bluetooth: app connected");
@@ -130,6 +157,7 @@ class BleLink : public BLEServerCallbacks, public BLECharacteristicCallbacks {
   BLECharacteristic *reading = nullptr;
   BLECharacteristic *link = nullptr;
   BLECharacteristic *simulation = nullptr;
+  BLECharacteristic *history = nullptr;
   volatile bool connected = false;
   volatile bool restartAdvertising = false;
   volatile int simulationRequest = -1;
@@ -141,8 +169,8 @@ class BleLink : public BLEServerCallbacks, public BLECharacteristicCallbacks {
   uint32_t handledSession = 0;
   uint8_t inbox[LINK_MESSAGE_SIZE];
   volatile size_t inboxSize = 0;
-
-  bool phoneLinked() const { return connected && linkedSession != 0 && linkedSession == session; }
+  uint8_t historyInbox[DATE_REQUEST_SIZE];
+  volatile bool historyRequested = false;
 
   void advertise() {
     BLEAdvertising *advertising = BLEDevice::getAdvertising();

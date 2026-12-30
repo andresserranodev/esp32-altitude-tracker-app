@@ -13,6 +13,12 @@ sealed interface LinkEvent {
     data class Linked(val boardName: String) : LinkEvent
     data object Reconnecting : LinkEvent
     data class Reading(val reading: SensorReading) : LinkEvent
+
+    /** Every night that the board remembers, the newest first. It comes after each connection and each change. */
+    data class History(val nights: List<Night>) : LinkEvent
+
+    /** The board did not record, delete or date the night. */
+    data object NightRejected : LinkEvent
 }
 
 enum class LinkError { PERMISSION_DENIED, BLUETOOTH_OFF, LOCATION_OFF, NOT_FOUND, INCOMPATIBLE, NOT_LINKED, FAILED }
@@ -45,4 +51,22 @@ interface AltitudeLink {
      * to the real readings. Fails with [LinkException].
      */
     suspend fun simulate(case: Int)
+
+    /**
+     * Records that the user slept at the current altitude, like the button of the board. The answer is
+     * [LinkEvent.History] or [LinkEvent.NightRejected]. Fails with [LinkException].
+     */
+    suspend fun recordNight()
+
+    /**
+     * Deletes the [night], and the board calculates the alerts without it. Its [position] is 0 for the
+     * newest one. Answers like [recordNight].
+     */
+    suspend fun deleteNight(position: Int, night: Night)
+
+    /**
+     * Changes when the [night] was recorded, in seconds since 1970. The board rejects a date that leaves
+     * the nights out of order, unless [anyOrder]. Answers like [recordNight].
+     */
+    suspend fun changeNightDate(position: Int, night: Night, recordedAt: Long, anyOrder: Boolean)
 }

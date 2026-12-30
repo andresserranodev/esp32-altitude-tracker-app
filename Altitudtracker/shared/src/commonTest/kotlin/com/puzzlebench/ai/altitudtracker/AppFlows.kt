@@ -1,8 +1,12 @@
 package com.puzzlebench.ai.altitudtracker
 
 import altitudtracker.shared.generated.resources.*
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
@@ -16,6 +20,10 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isEnabled
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -30,6 +38,7 @@ import com.puzzlebench.ai.altitudtracker.data.Board
 import com.puzzlebench.ai.altitudtracker.data.LinkError
 import com.puzzlebench.ai.altitudtracker.data.LinkEvent
 import com.puzzlebench.ai.altitudtracker.data.LinkException
+import com.puzzlebench.ai.altitudtracker.data.Night
 import com.puzzlebench.ai.altitudtracker.data.SeaLevelAdvice
 import com.puzzlebench.ai.altitudtracker.data.SensorReading
 import com.puzzlebench.ai.altitudtracker.ui.theme.ThemeStore
@@ -38,7 +47,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TestTimeSource
 
@@ -51,6 +62,7 @@ abstract class AppFlows {
     private val link = FakeAltitudeLink()
     private val boardStore = FakeBoardStore(myBoard)
     private val time = TestTimeSource()
+    private var noticeComesBack = false
     private val themeStore = object : ThemeStore {
         override var darkTheme: Boolean? = false
         override fun isPhoneDark() = false
@@ -242,6 +254,27 @@ abstract class AppFlows {
     }
 
     @Test
+    fun theNoticeStaysClosedUntilItComesBack() = app {
+        showReading()
+        tapDescription(Res.string.notice_close)
+        text(Res.string.disclaimer).assertDoesNotExist()
+        send(LinkEvent.Reading(reading.copy(altitude = 2600)))
+        tap(Res.string.open_history)
+        text(Res.string.disclaimer).assertDoesNotExist()
+        goBack()
+        openSettings() // it is always here
+        text(Res.string.disclaimer).performScrollTo().assertIsDisplayed()
+        goBack()
+        text(Res.string.disclaimer).assertDoesNotExist()
+
+        noticeComesBack = true
+        tap(Res.string.open_history)
+        text(Res.string.disclaimer).assertIsDisplayed()
+        tapDescription(Res.string.notice_close)
+        text(Res.string.disclaimer).assertDoesNotExist()
+    }
+
+    @Test
     fun showsTheNoticeWithEveryAlertAndItsDetails() = app {
         val messages = mapOf(
             AlertLevel.OK to Res.string.level_1_message,
@@ -362,6 +395,183 @@ abstract class AppFlows {
     }
 
     @Test
+    fun recordsTheNightAndUndoesIt() = app {
+        val before = night(hoursAgo = 24, sleep = 2310).copy(fromApp = false)
+        showReading()
+        tap(Res.string.open_history)
+        text(Res.string.history_loading).performScrollTo().assertIsDisplayed()
+        text(getString(Res.string.record_at, 2544)).assertIsNotEnabled()
+        send(LinkEvent.History(listOf(before)))
+        text("2310 m").performScrollTo().assertIsDisplayed()
+        // Only the recorded night has a card. Today is in the chart.
+        onAllNodesWithText(getString(Res.string.log_sleep)).assertCountEquals(1)
+        text(Res.string.day_peak).assertExists()
+        text(Res.string.disclaimer).assertIsDisplayed()
+
+        tap(getString(Res.string.record_at, 2544))
+        assertEquals(1, link.recordedNights)
+        text(Res.string.record_sending).assertIsNotEnabled()
+        send(LinkEvent.History(listOf(night(hoursAgo = 0, sleep = 2543), before)))
+        text(getString(Res.string.recorded_at, 2543)).performScrollTo().assertIsDisplayed()
+        text(Res.string.recorded_from_app).performScrollTo().assertIsDisplayed()
+        // The same night cannot be recorded twice.
+        text(getString(Res.string.record_at, 2544)).assertDoesNotExist()
+
+        tap(Res.string.record_undo)
+        assertEquals(emptyList(), link.deletedNights)
+        tap(Res.string.delete)
+        assertEquals(listOf(0), link.deletedNights)
+        send(LinkEvent.History(listOf(before)))
+        text(getString(Res.string.record_at, 2544)).performScrollTo().assertIsEnabled()
+        goBack()
+        text("2544").assertIsDisplayed()
+    }
+
+    @Test
+    fun explainsWhyTheNightWasNotRecorded() = app {
+        showReading()
+        tap(Res.string.open_history)
+        send(LinkEvent.History(emptyList()))
+        text(Res.string.history_empty).performScrollTo().assertIsDisplayed()
+        text(Res.string.day_peak).assertDoesNotExist()
+        text(Res.string.log_sleep).assertDoesNotExist()
+        tap(getString(Res.string.record_at, 2544))
+        send(LinkEvent.NightRejected)
+        text(Res.string.record_failed).performScrollTo().assertIsDisplayed()
+
+        send(LinkEvent.Reading(reading.copy(altitude = null, level = null)))
+        text(Res.string.record).assertIsNotEnabled()
+        send(LinkEvent.Reading(reading.copy(simulatedCase = 1)))
+        text(Res.string.record).assertIsNotEnabled()
+        text(Res.string.record_simulated).performScrollTo().assertIsDisplayed()
+        send(LinkEvent.Reading(reading))
+        send(LinkEvent.Reconnecting)
+        text(getString(Res.string.record_at, 2544)).assertIsNotEnabled()
+        text(Res.string.old_data).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun showsTheNightsWithoutADate() = app {
+        showReading()
+        tap(Res.string.open_history)
+        send(LinkEvent.History(listOf(night(hoursAgo = 0, sleep = 2310).copy(recordedAt = null, fromApp = false))))
+        text(Res.string.date_unknown).performScrollTo().assertIsDisplayed()
+        text(Res.string.recorded_from_board).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun addsTheMissingDateOfANight() = app {
+        val undated = night(hoursAgo = 0, sleep = 2310).copy(recordedAt = null)
+        showReading()
+        tap(Res.string.open_history)
+        send(LinkEvent.History(listOf(night(hoursAgo = 24, sleep = 2560), undated)))
+        text(Res.string.date_missing).performScrollTo().assertIsDisplayed()
+        tap(Res.string.date_add)
+        text(getString(Res.string.date_text, 2310)).assertIsDisplayed()
+        text(Res.string.date_save).assertIsNotEnabled()
+        onAllNodes(isSelectable() and isEnabled() and hasAnyAncestor(isSelectableGroup())).onFirst().performClick()
+        tap(Res.string.date_save)
+        val (position, recordedAt) = link.newDates.single()
+        assertEquals(1, position)
+        text(getString(Res.string.date_text, 2310)).assertDoesNotExist()
+
+        send(LinkEvent.NightRejected)
+        text(Res.string.edit_failed).performScrollTo().assertIsDisplayed()
+        text(Res.string.record_failed).assertDoesNotExist()
+        send(LinkEvent.History(listOf(night(hoursAgo = 24, sleep = 2560), undated.copy(recordedAt = recordedAt))))
+        text(Res.string.edit_failed).assertDoesNotExist()
+        text(Res.string.date_unknown).assertDoesNotExist()
+        text(Res.string.date_add).assertDoesNotExist()
+    }
+
+    @Test
+    fun deletesANightOnlyAfterConfirming() = app {
+        val nights = listOf(night(hoursAgo = 24, sleep = 2560), night(hoursAgo = 48, sleep = 2310))
+        showReading()
+        tap(Res.string.open_history)
+        send(LinkEvent.History(nights))
+        openSecondNight()
+        text(Res.string.night_edit).assertIsDisplayed()
+        tap(Res.string.night_delete)
+        text(Res.string.delete_title).assertIsDisplayed()
+        tap(Res.string.cancel)
+        text(Res.string.delete_title).assertDoesNotExist()
+        assertEquals(emptyList(), link.deletedNights)
+
+        openSecondNight()
+        tap(Res.string.night_delete)
+        tap(Res.string.delete)
+        assertEquals(listOf(1), link.deletedNights)
+        send(LinkEvent.History(nights.take(1)))
+        text("2310 m").assertDoesNotExist()
+    }
+
+    @Test
+    fun aSimulationAllowsToChangeADateButNotToDelete() = app {
+        showReading()
+        tap(Res.string.open_history)
+        send(LinkEvent.History(listOf(night(hoursAgo = 24, sleep = 2560), night(hoursAgo = 48, sleep = 2310))))
+        send(LinkEvent.Reading(reading.copy(simulatedCase = 1)))
+        openSecondNight()
+        text(Res.string.night_delete).assertIsNotEnabled()
+        // Any date of the month before is older than both nights.
+        tapDescription(Res.string.month_previous)
+        onAllNodes(isSelectable() and isEnabled() and hasAnyAncestor(isSelectableGroup())).onFirst().performClick()
+        tap(Res.string.date_save)
+        val (position, recordedAt) = link.newDates.single()
+        assertEquals(1, position)
+        assertTrue(recordedAt < Clock.System.now().epochSeconds - 48 * 3600L)
+        assertFalse(link.datesInAnyOrder)
+    }
+
+    @Test
+    fun theDebugModeAllowsAnyPastDate() = app {
+        showReading()
+        openSettings()
+        repeat(7) { version().performClick() }
+        goBack()
+        tap(Res.string.open_history)
+        // Both nights are from today, so without the debug mode the newest one could only be from today.
+        send(LinkEvent.History(listOf(night(hoursAgo = 0, sleep = 2560), night(hoursAgo = 0, sleep = 2310))))
+        onAllNodesWithContentDescription(getString(Res.string.night_edit_of, ""), substring = true).onFirst()
+            .performScrollTo().performClick()
+        waitForIdle()
+        tapDescription(Res.string.month_previous)
+        onAllNodes(isSelectable() and isEnabled() and hasAnyAncestor(isSelectableGroup())).onFirst().performClick()
+        tap(Res.string.date_save)
+        assertEquals(0, link.newDates.single().first)
+        assertTrue(link.datesInAnyOrder)
+    }
+
+    private suspend fun ComposeUiTest.tapDescription(name: StringResource) {
+        onNodeWithContentDescription(getString(name)).performClick()
+        waitForIdle()
+    }
+
+    private suspend fun ComposeUiTest.openSecondNight() {
+        onAllNodesWithContentDescription(getString(Res.string.night_edit_of, ""), substring = true)[1]
+            .performScrollTo().performClick()
+        waitForIdle()
+    }
+
+    @Test
+    fun theLevelOfADayExplainsItself() = app {
+        showReading()
+        tap(Res.string.open_history)
+        send(LinkEvent.History(listOf(night(hoursAgo = 24, sleep = 3600).copy(level = AlertLevel.CAUTION))))
+        tap(Res.string.level_3_title)
+        text(Res.string.level_3_message).assertIsDisplayed()
+        tap(Res.string.understood)
+        text(Res.string.level_3_message).assertDoesNotExist()
+        text(Res.string.daily_log).performScrollTo().assertIsDisplayed()
+    }
+
+    private fun night(hoursAgo: Int, sleep: Int) = Night(
+        recordedAt = Clock.System.now().epochSeconds - hoursAgo * 3600L, sleepAltitude = sleep, maxAltitude = 2612,
+        originAltitude = 2180, level = AlertLevel.INFO, fromApp = true,
+    )
+
+    @Test
     fun changesTheThemeFromTheSettings() = app {
         showReading()
         openSettings()
@@ -380,7 +590,7 @@ abstract class AppFlows {
     }
 
     protected fun app(steps: suspend ComposeUiTest.() -> Unit) = runComposeUiTest {
-        setContent { App(MonitorViewModel(boardStore, link, time), themeStore, systemBars = { _, _ -> }) }
+        setContent { App(MonitorViewModel(boardStore, link, time), themeStore, { noticeComesBack }, systemBars = { _, _ -> }) }
         steps()
     }
 
@@ -389,6 +599,8 @@ abstract class AppFlows {
         send(LinkEvent.Connected)
         send(LinkEvent.Reading(first))
     }
+
+    private fun isSelectableGroup() = SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup)
 
     private fun ComposeUiTest.send(event: LinkEvent) {
         link.events.trySend(event)

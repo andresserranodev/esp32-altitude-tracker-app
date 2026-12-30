@@ -64,9 +64,4 @@ object SensorPacket {
             simulatedCase = bytes.unsigned(19).takeIf { it > 0 },
         )
     }
-
-    private fun ByteArray.unsigned(index: Int): Int = this[index].toInt() and 0xFF
-
-    private fun ByteArray.int16(index: Int): Int =
-        (unsigned(index) or (unsigned(index + 1) shl 8)).toShort().toInt()
 }

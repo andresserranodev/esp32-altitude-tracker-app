@@ -11,6 +11,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.puzzlebench.ai.altitudtracker.data.rememberBoardStore
 import com.puzzlebench.ai.altitudtracker.platform.rememberBluetoothPermissionRequest
 import com.puzzlebench.ai.altitudtracker.ui.MonitorScreen
+import com.puzzlebench.ai.altitudtracker.ui.randomNotice
 import com.puzzlebench.ai.altitudtracker.ui.theme.AppTheme
 import com.puzzlebench.ai.altitudtracker.ui.theme.SystemBarsTheme
 import com.puzzlebench.ai.altitudtracker.ui.theme.ThemeStore
@@ -22,6 +23,7 @@ import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorViewModel
 fun App(
     viewModel: MonitorViewModel = rememberMonitorViewModel(),
     themeStore: ThemeStore = rememberThemeStore(),
+    showsNoticeAgain: () -> Boolean = ::randomNotice,
     // The iOS tests replace it: they have no application window.
     systemBars: @Composable (choice: Boolean?, darkTheme: Boolean) -> Unit = { choice, dark -> SystemBarsTheme(choice, dark) },
 ) {
@@ -48,7 +50,11 @@ fun App(
             onRename = viewModel::rename,
             onDisconnect = viewModel::disconnect,
             onSimulate = viewModel::simulate,
+            onRecordNight = viewModel::recordNight,
+            onDeleteNight = viewModel::deleteNight,
+            onChangeNightDate = viewModel::changeNightDate,
             onVersionTap = viewModel::onVersionTap,
+            showsNoticeAgain = showsNoticeAgain,
             onToggleTheme = {
                 themeChoice = nextThemeChoice(darkTheme, themeStore.isPhoneDark())
                 themeStore.darkTheme = themeChoice

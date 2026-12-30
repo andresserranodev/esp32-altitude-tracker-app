@@ -154,24 +154,31 @@ class TripTracker {
   // the alert answers "what if I sleep here?".
   DayInput today() const {
     return {(int)state.originAltitude, (int)state.maxAltitude, steady,
-            state.hasOrigin ? accumulatedAt(steady) : 0, (int)state.nightsAbove2500};
+            state.hasOrigin ? accumulatedAt(state, steady) : 0, (int)state.nightsAbove2500};
   }
 
   // "I slept here": closes the day and starts the next one.
   void recordNight() {
     if (!hasAltitude) return;
+    state = afterNight(state, measured);
+    steady = measured;
+  }
+
+  // State after sleeping at that altitude. The history uses it too, to calculate
+  // the trip again without a deleted night.
+  static TripState afterNight(TripState state, int altitude) {
     if (!state.hasOrigin) {
       state.accumulatedAscent = 0;
     } else {
-      const int change = measured - (int)state.originAltitude;
+      const int change = altitude - (int)state.originAltitude;
       const bool sameAltitude = change <= SAME_NIGHT_MARGIN && change >= -SAME_NIGHT_MARGIN;
-      state.accumulatedAscent = sameAltitude ? 0 : accumulatedAt(measured);
+      state.accumulatedAscent = sameAltitude ? 0 : accumulatedAt(state, altitude);
     }
-    state.nightsAbove2500 = measured > 2500 ? state.nightsAbove2500 + 1 : 0;
+    state.nightsAbove2500 = altitude > 2500 ? state.nightsAbove2500 + 1 : 0;
     state.hasOrigin = true;
-    state.originAltitude = measured;
-    state.maxAltitude = measured;
-    steady = measured;
+    state.originAltitude = altitude;
+    state.maxAltitude = altitude;
+    return state;
   }
 
  private:
@@ -182,7 +189,7 @@ class TripTracker {
   static int above3000(int altitude) { return altitude > 3000 ? altitude - 3000 : 0; }
 
   // Net gain: going down to sleep subtracts, down to 0.
-  int accumulatedAt(int altitude) const {
+  static int accumulatedAt(const TripState &state, int altitude) {
     const int total = (int)state.accumulatedAscent + above3000(altitude) -
                       above3000((int)state.originAltitude);
     return total > 0 ? total : 0;
