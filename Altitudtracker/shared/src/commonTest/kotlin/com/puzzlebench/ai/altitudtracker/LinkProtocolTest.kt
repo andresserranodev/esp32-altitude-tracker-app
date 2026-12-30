@@ -20,7 +20,7 @@ class LinkProtocolTest {
 
     @Test
     fun decodesTheAnswerWithTheName() {
-        val name = "Altitud Tracker-F2A"
+        val name = "AT-Buddy-F2A"
         assertEquals(
             LinkAnswer(LinkAnswer.Status.READY, name),
             LinkProtocol.decodeAnswer(byteArrayOf(2) + name.encodeToByteArray()),

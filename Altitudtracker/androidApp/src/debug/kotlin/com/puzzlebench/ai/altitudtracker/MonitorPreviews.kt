@@ -50,7 +50,7 @@ fun SearchingDarkPreview() = Screen(MonitorState(ConnectionStatus.SEARCHING), da
 fun ChoosePreview() = Screen(
     MonitorState(
         ConnectionStatus.SEARCHING,
-        foundBoards = listOf(Board("1", "Altitud Tracker-F2A"), Board("2", "Altitud Tracker-1C4")),
+        foundBoards = listOf(Board("1", "AT-Buddy-F2A"), Board("2", "AT-Buddy-1C4")),
     ),
 )
 

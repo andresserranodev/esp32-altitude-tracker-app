@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Altitud Tracker</string>
+    <string name="app_title">AT-Buddy</string>
     <string name="connect">Conectar</string>
     <string name="disconnect">Desconectar</string>
     <string name="cancel">Cancelar</string>

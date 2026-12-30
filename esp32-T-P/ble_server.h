@@ -10,13 +10,13 @@
 #include "ble_packet.h"
 #include "phone_link.h"
 
-const char *const BLE_NAME_PREFIX = "Altitud Tracker";
+const char *const BLE_NAME_PREFIX = "AT-Buddy";
 const char *const BLE_SERVICE_UUID = "7a1e0001-8d2c-4b6f-9a35-1f0c5e2d7b90";
 const char *const BLE_READING_UUID = "7a1e0002-8d2c-4b6f-9a35-1f0c5e2d7b90";
 const char *const BLE_SIMULATION_UUID = "7a1e0003-8d2c-4b6f-9a35-1f0c5e2d7b90";
 const char *const BLE_LINK_UUID = "7a1e0004-8d2c-4b6f-9a35-1f0c5e2d7b90";
 
-// Name of a board until the app changes it: "Altitud Tracker-F2A". The code is
+// Name of a board until the app changes it: "AT-Buddy-F2A". The code is
 // the end of the address that the chip has from the factory. Three digits, because
 // the whole name must fit in MAX_NAME_BYTES.
 inline void defaultBoardName(char *name, size_t size) {

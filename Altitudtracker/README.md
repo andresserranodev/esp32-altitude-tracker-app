@@ -1,4 +1,4 @@
-# AltitudTracker app
+# AT-Buddy app
 
 Kotlin Multiplatform app for Android and iOS. It connects to the [ESP32 altitude monitor](../README.md) over Bluetooth Low Energy and shows the temperature, altitude, pressure, risk level and alert details. The interface is shared with Compose Multiplatform and follows the phone's language (Spanish or English).
 

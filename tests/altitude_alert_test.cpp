@@ -46,7 +46,7 @@ static LinkStatus rename(PhoneLink &link, const char *name) {
 
 static void testPhoneLink() {
   PhoneLink link;
-  strcpy(link.name, "Altitud Tracker-F2A");
+  strcpy(link.name, "AT-Buddy-F2A Andrea");  // the longest name: 19 bytes
   link.startSession();
   CHECK(!link.linked() && link.shownCode() == 0);
   CHECK(typeCode(link, 0) == LINK_CODE_NEEDED && !link.linked());  // before saying hello
@@ -60,7 +60,7 @@ static void testPhoneLink() {
   CHECK(link.linked() && link.shownCode() == 0 && link.phonesChanged && link.phones.count == 1);
 
   uint8_t answer[LINK_MESSAGE_SIZE];
-  CHECK(link.encodeAnswer(LINK_READY, answer) == 20 && answer[0] == 2 && answer[1] == 'A' && answer[19] == 'A');
+  CHECK(link.encodeAnswer(LINK_READY, answer) == 20 && answer[0] == 2 && answer[1] == 'A' && answer[19] == 'a');
   CHECK(rename(link, "Mi sensor") == LINK_READY && link.nameChanged && !strcmp(link.name, "Mi sensor"));
   for (const char *bad : {"", "12345678901234567890", "two\nlines"}) {
     rename(link, bad);

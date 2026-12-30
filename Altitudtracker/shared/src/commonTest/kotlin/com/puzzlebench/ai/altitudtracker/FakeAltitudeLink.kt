@@ -57,5 +57,5 @@ class FakeBoardStore(override var board: Board? = null) : BoardStore {
     override val phoneKey = Uuid.random()
 }
 
-val myBoard = Board("id-1", "Altitud Tracker-F2A")
-val otherBoard = Board("id-2", "Altitud Tracker-1C4")
+val myBoard = Board("id-1", "AT-Buddy-F2A")
+val otherBoard = Board("id-2", "AT-Buddy-1C4")

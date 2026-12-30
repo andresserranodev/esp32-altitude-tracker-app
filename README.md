@@ -127,11 +127,11 @@ To change the cases, edit `demo_cases.h`.
 
 ## Mobile app
 
-The [AltitudTracker app](Altitudtracker/README.md) (Android and iOS) connects over Bluetooth Low Energy and shows the readings, the risk level and the full details of the alerts. It follows the simulation too. If the connection drops, it keeps the last values, says that they are not live and reconnects by itself.
+The [AT-Buddy app](Altitudtracker/README.md) (Android and iOS) connects over Bluetooth Low Energy and shows the readings, the risk level and the full details of the alerts. It follows the simulation too. If the connection drops, it keeps the last values, says that they are not live and reconnects by itself.
 
 ### Several boards
 
-Each board has its own name, such as `Altitud Tracker-F2A`. It shows it on the display for a moment when it turns on, and **Change name** in the app changes it (up to 19 characters, fewer with accents).
+Each board has its own name, such as `AT-Buddy-F2A`. It shows it on the display for a moment when it turns on, and **Change name** in the app changes it (up to 19 characters, fewer with accents).
 
 The first time, the app lists the boards nearby. After you choose one, its display shows a random 4-digit code: type it in the app within 90 seconds. The phone needs it only once per board. After that the app connects only to that board, even if others are on. To change it, press **Disconnect** and then **Choose another sensor**.
 
