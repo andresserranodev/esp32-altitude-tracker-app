@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect (Dark) — Altitud Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9d8483cc1e447d93===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alert-ok': '#15803D',
+        'on-alert-ok': '#FFFFFF',
+        'alert-info': '#0369A1',
+        'on-alert-info': '#FFFFFF',
+        'alert-caution': '#EAB308',
+        'on-alert-caution': '#1C1917',
+        'alert-high': '#C2410C',
+        'on-alert-high': '#FFFFFF',
+        'alert-critical': '#B91C1C',
+        'on-alert-critical': '#FFFFFF',
+        'light-primary': '#00465E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E7A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C616D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE6F4',
+        'light-on-secondary-container': '#1E333E',
+        'light-tertiary': '#5F3700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7B4E17',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EDF3F7',
+        'light-on-background': '#111619',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#D9E1E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F8',
+        'light-surface-container': '#E8EEF2',
+        'light-surface-container-high': '#DFE7EC',
+        'light-surface-container-highest': '#D5DFE6',
+        'light-on-surface': '#111619',
+        'light-surface-variant': '#DCE3E9',
+        'light-on-surface-variant': '#3D474D',
+        'light-outline': '#657178',
+        'light-outline-variant': '#C0C7CD',
+        'light-inverse-surface': '#1E2428',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#94CEEE',
+        'light-alert-ok-container': '#DCFCE7',
+        'light-on-alert-ok-container': '#14532D',
+        'light-alert-info-container': '#E0F2FE',
+        'light-on-alert-info-container': '#0C4A6E',
+        'light-alert-caution-container': '#FEF9C3',
+        'light-on-alert-caution-container': '#713F12',
+        'light-alert-high-container': '#FFEDD5',
+        'light-on-alert-high-container': '#7C2D12',
+        'light-alert-critical-container': '#FEE2E2',
+        'light-on-alert-critical-container': '#7F1D1D',
+        'dark-primary': '#94CEEE',
+        'dark-on-primary': '#003548',
+        'dark-primary-container': '#1B5E7A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4CAD8',
+        'dark-on-secondary': '#1E333E',
+        'dark-secondary-container': '#374C57',
+        'dark-on-secondary-container': '#E2F3FF',
+        'dark-tertiary': '#F8BA7A',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#7B4E17',
+        'dark-on-tertiary-container': '#FFEEE0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1116',
+        'dark-on-background': '#E8EEF2',
+        'dark-surface': '#0E151B',
+        'dark-surface-dim': '#0B1116',
+        'dark-surface-bright': '#2A353D',
+        'dark-surface-container-lowest': '#080D11',
+        'dark-surface-container-low': '#141D24',
+        'dark-surface-container': '#1A242C',
+        'dark-surface-container-high': '#222E38',
+        'dark-surface-container-highest': '#2B3945',
+        'dark-on-surface': '#EBF1F5',
+        'dark-surface-variant': '#35434D',
+        'dark-on-surface-variant': '#C2CDD4',
+        'dark-outline': '#8A97A0',
+        'dark-outline-variant': '#384650',
+        'dark-inverse-surface': '#E8EEF2',
+        'dark-inverse-on-surface': '#191C1E',
+        'dark-inverse-primary': '#00465E',
+        'dark-alert-ok-container': '#0F3822',
+        'dark-on-alert-ok-container': '#BBF7D0',
+        'dark-alert-info-container': '#0C354F',
+        'dark-on-alert-info-container': '#BAE6FD',
+        'dark-alert-caution-container': '#3F2E07',
+        'dark-on-alert-caution-container': '#FEF08A',
+        'dark-alert-high-container': '#4A1E08',
+        'dark-on-alert-high-container': '#FED7AA',
+        'dark-alert-critical-container': '#4C1014',
+        'dark-on-alert-critical-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+        'touch': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'state-transition': '200ms',
+        'ambient-glow': '500ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'state-transition': '0ms',
+        'ambient-glow': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'state-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+        'ambient-glow': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20">
+  <div class="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-light-background via-light-surface-container-low to-light-secondary-container/40 dark:from-dark-background dark:via-dark-surface-container-low dark:to-dark-surface-container flex flex-col justify-between px-lg py-lg">
+
+    <!-- Faint Elevation Profile & Route Contour Background -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25 dark:opacity-20 text-light-primary dark:text-dark-primary" viewBox="0 0 390 884" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 680 C 60 660, 110 580, 175 560 C 240 540, 290 470, 410 420" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"></path>
+      <path d="M-20 730 C 70 710, 135 640, 200 615 C 265 590, 320 530, 410 490" stroke="currentColor" stroke-width="1"></path>
+      <path d="M-20 780 C 80 760, 150 700, 225 680 C 300 660, 340 610, 410 580" stroke="currentColor" stroke-width="0.75"></path>
+    </svg>
+
+    <!-- Ambient Light Glow -->
+    <div id="ambient-glow" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-light-primary/20 dark:bg-dark-primary/20 blur-3xl transition-colors duration-ambient-glow ease-ambient-glow" aria-hidden="true"></div>
+
+    <!-- Top Bar -->
+    <header class="relative z-10 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-xs">
+        <div class="w-10 h-10 rounded-md bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-md border border-light-surface-bright/80 dark:border-dark-outline-variant/40 flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">terrain</span>
+        </div>
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Altitud Tracker</span>
+      </div>
+      <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark mode" class="min-h-touch min-w-[56px] rounded-md bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-md border border-light-surface-bright/80 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shadow-sm transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.96]">
+        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+      </button>
+    </header>
+
+    <!-- Main Connection Focal Point -->
+    <main class="relative z-10 flex flex-col gap-lg my-auto py-xl">
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-md">
+          Pair your ESP32 sensor
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+          Live altitude, temperature, pressure, and preventive acclimatization alerts for the road or trail ahead.
+        </p>
+      </div>
+
+      <!-- Frosted Glass Connection Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-xl border border-light-surface-bright/80 dark:border-dark-outline-variant/40 p-lg shadow-md flex flex-col gap-lg">
+        <!-- State: Ready -->
+        <div id="state-ready" class="flex flex-col gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-14 h-14 rounded-md bg-light-secondary-container/80 dark:bg-dark-secondary-container/80 text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bluetooth</span>
+            </div>
+            <div class="flex flex-col gap-micro">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Ready to connect</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Keep your ESP32 barometric unit powered on nearby.</p>
+            </div>
+          </div>
+
+          <a href="../live-dashboard-dark/LiveDashboardDark.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full min-h-touch px-lg rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm shadow-md transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98]">
+            <span class="material-symbols-outlined" aria-hidden="true">bluetooth_searching</span>
+            <span data-design-text-token="label-lg">Connect</span>
+          </a>
+        </div>
+
+        <!-- State: Searching -->
+        <div id="state-searching" class="flex flex-col gap-md" hidden>
+          <div class="flex items-center gap-md">
+            <div class="w-14 h-14 rounded-md bg-light-alert-info-container dark:bg-dark-alert-info-container text-light-on-alert-info-container dark:text-dark-on-alert-info-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md animate-spin" aria-hidden="true">sync</span>
+            </div>
+            <div class="flex flex-col gap-micro">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Searching for sensor…</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Scanning Bluetooth Low Energy for ESP32-ALT.</p>
+            </div>
+          </div>
+
+          <button type="button" disabled data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" class="w-full min-h-touch px-lg rounded-md bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg inline-flex items-center justify-center gap-sm opacity-75 cursor-not-allowed">
+            <span class="material-symbols-outlined" aria-hidden="true">bluetooth_searching</span>
+            <span data-design-text-token="label-lg">Searching…</span>
+          </button>
+        </div>
+
+        <!-- State: Sensor not found -->
+        <div id="state-not-found" class="flex flex-col gap-md" hidden>
+          <div class="flex items-center gap-md">
+            <div class="w-14 h-14 rounded-md bg-light-alert-caution-container dark:bg-dark-alert-caution-container text-light-on-alert-caution-container dark:text-dark-on-alert-caution-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sensors_off</span>
+            </div>
+            <div class="flex flex-col gap-micro">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sensor not found</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Check that the ESP32 battery is charged and within 5 meters.</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="setConnectionState(&#39;searching&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full min-h-touch px-lg rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm shadow-md transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98]">
+            <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg">Connect</span>
+          </button>
+        </div>
+
+        <!-- State: Bluetooth off -->
+        <div id="state-bt-off" class="flex flex-col gap-md" hidden>
+          <div class="flex items-center gap-md">
+            <div class="w-14 h-14 rounded-md bg-light-alert-high-container dark:bg-dark-alert-high-container text-light-on-alert-high-container dark:text-dark-on-alert-high-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bluetooth_disabled</span>
+            </div>
+            <div class="flex flex-col gap-micro">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Bluetooth is off</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Turn on Bluetooth in your phone settings to pair the sensor.</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="setConnectionState(&#39;ready&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full min-h-touch px-lg rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm shadow-md transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.98]">
+            <span class="material-symbols-outlined" aria-hidden="true">bluetooth</span>
+            <span data-design-text-token="label-lg">Connect</span>
+          </button>
+        </div>
+
+        <!-- State Preview Switcher -->
+        <div class="pt-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Preview connection state</span>
+          <div class="grid grid-cols-2 gap-xs">
+            <button type="button" onclick="setConnectionState(&#39;ready&#39;)" data-state-btn="ready" class="min-h-touch px-sm rounded-sm bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-label text-label-md">
+              <span data-design-text-token="label-md">Ready</span>
+            </button>
+            <button type="button" onclick="setConnectionState(&#39;searching&#39;)" data-state-btn="searching" class="min-h-touch px-sm rounded-sm bg-light-surface-container/80 dark:bg-dark-surface-container/80 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+              <span data-design-text-token="label-md">Searching</span>
+            </button>
+            <button type="button" onclick="setConnectionState(&#39;not-found&#39;)" data-state-btn="not-found" class="min-h-touch px-sm rounded-sm bg-light-surface-container/80 dark:bg-dark-surface-container/80 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+              <span data-design-text-token="label-md">Not found</span>
+            </button>
+            <button type="button" onclick="setConnectionState(&#39;bt-off&#39;)" data-state-btn="bt-off" class="min-h-touch px-sm rounded-sm bg-light-surface-container/80 dark:bg-dark-surface-container/80 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+              <span data-design-text-token="label-md">Bluetooth off</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Bottom Version Label -->
+    <footer class="relative z-10 flex items-center justify-center pt-md">
+      <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">
+        Version 1.4.2 • ESP32 BLE
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    function setConnectionState(target) {
+      const states = ['ready', 'searching', 'not-found', 'bt-off'];
+      states.forEach((s) => {
+        const panel = document.getElementById('state-' + s);
+        if (panel) panel.hidden = (s !== target);
+        const btn = document.querySelector('[data-state-btn="' + s + '"]');
+        if (btn) {
+          if (s === target) {
+            btn.className = 'min-h-touch px-sm rounded-sm bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-label text-label-md';
+          } else {
+            btn.className = 'min-h-touch px-sm rounded-sm bg-light-surface-container/80 dark:bg-dark-surface-container/80 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md';
+          }
+        }
+      });
+    }
+
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    function applyStoredTheme() {
+      try {
+        if (localStorage.getItem('altitud-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          themeIcon.textContent = 'light_mode';
+        }
+      } catch (e) {}
+    }
+    applyStoredTheme();
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('altitud-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  </script>
+
+
+</body></html>

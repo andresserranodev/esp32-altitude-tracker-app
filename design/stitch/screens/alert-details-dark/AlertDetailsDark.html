@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alert Details (Dark) — Altitud Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9d8483cc1e447d93===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alert-ok': '#15803D',
+        'on-alert-ok': '#FFFFFF',
+        'alert-info': '#0369A1',
+        'on-alert-info': '#FFFFFF',
+        'alert-caution': '#EAB308',
+        'on-alert-caution': '#1C1917',
+        'alert-high': '#C2410C',
+        'on-alert-high': '#FFFFFF',
+        'alert-critical': '#B91C1C',
+        'on-alert-critical': '#FFFFFF',
+        'light-primary': '#00465E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E7A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C616D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE6F4',
+        'light-on-secondary-container': '#1E333E',
+        'light-tertiary': '#5F3700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7B4E17',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EDF3F7',
+        'light-on-background': '#111619',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#D9E1E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F8',
+        'light-surface-container': '#E8EEF2',
+        'light-surface-container-high': '#DFE7EC',
+        'light-surface-container-highest': '#D5DFE6',
+        'light-on-surface': '#111619',
+        'light-surface-variant': '#DCE3E9',
+        'light-on-surface-variant': '#3D474D',
+        'light-outline': '#657178',
+        'light-outline-variant': '#C0C7CD',
+        'light-inverse-surface': '#1E2428',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#94CEEE',
+        'light-alert-ok-container': '#DCFCE7',
+        'light-on-alert-ok-container': '#14532D',
+        'light-alert-info-container': '#E0F2FE',
+        'light-on-alert-info-container': '#0C4A6E',
+        'light-alert-caution-container': '#FEF9C3',
+        'light-on-alert-caution-container': '#713F12',
+        'light-alert-high-container': '#FFEDD5',
+        'light-on-alert-high-container': '#7C2D12',
+        'light-alert-critical-container': '#FEE2E2',
+        'light-on-alert-critical-container': '#7F1D1D',
+        'dark-primary': '#94CEEE',
+        'dark-on-primary': '#003548',
+        'dark-primary-container': '#1B5E7A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4CAD8',
+        'dark-on-secondary': '#1E333E',
+        'dark-secondary-container': '#374C57',
+        'dark-on-secondary-container': '#E2F3FF',
+        'dark-tertiary': '#F8BA7A',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#7B4E17',
+        'dark-on-tertiary-container': '#FFEEE0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1116',
+        'dark-on-background': '#E8EEF2',
+        'dark-surface': '#0E151B',
+        'dark-surface-dim': '#0B1116',
+        'dark-surface-bright': '#2A353D',
+        'dark-surface-container-lowest': '#080D11',
+        'dark-surface-container-low': '#141D24',
+        'dark-surface-container': '#1A242C',
+        'dark-surface-container-high': '#222E38',
+        'dark-surface-container-highest': '#2B3945',
+        'dark-on-surface': '#EBF1F5',
+        'dark-surface-variant': '#35434D',
+        'dark-on-surface-variant': '#C2CDD4',
+        'dark-outline': '#8A97A0',
+        'dark-outline-variant': '#384650',
+        'dark-inverse-surface': '#E8EEF2',
+        'dark-inverse-on-surface': '#191C1E',
+        'dark-inverse-primary': '#00465E',
+        'dark-alert-ok-container': '#0F3822',
+        'dark-on-alert-ok-container': '#BBF7D0',
+        'dark-alert-info-container': '#0C354F',
+        'dark-on-alert-info-container': '#BAE6FD',
+        'dark-alert-caution-container': '#3F2E07',
+        'dark-on-alert-caution-container': '#FEF08A',
+        'dark-alert-high-container': '#4A1E08',
+        'dark-on-alert-high-container': '#FED7AA',
+        'dark-alert-critical-container': '#4C1014',
+        'dark-on-alert-critical-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'micro': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'xxl': '48px',
+        'touch': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '100ms',
+        'state-transition': '200ms',
+        'ambient-glow': '500ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'state-transition': '0ms',
+        'ambient-glow': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'state-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+        'ambient-glow': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20">
+  <div class="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-light-background via-light-surface-container-low to-light-secondary-container/40 dark:from-dark-background dark:via-dark-surface-container-low dark:to-dark-surface-container flex flex-col justify-between px-lg py-lg gap-md">
+
+    <!-- Faint Elevation Profile & Route Contour Background -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-20 dark:opacity-15 text-light-primary dark:text-dark-primary" viewBox="0 0 390 884" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 220 C 60 200, 120 150, 200 140 C 280 130, 330 90, 410 70" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"></path>
+      <path d="M-20 720 C 70 690, 150 640, 230 630 C 300 620, 345 585, 410 560" stroke="currentColor" stroke-width="1"></path>
+    </svg>
+
+    <!-- Dynamic Ambient Glow matching current alert level -->
+    <div id="ambient-glow" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-96 h-72 rounded-full bg-alert-caution/25 dark:bg-alert-caution/20 blur-3xl transition-colors duration-ambient-glow ease-ambient-glow" aria-hidden="true"></div>
+
+    <!-- Contextual Header -->
+    <header class="relative z-10 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <a href="../live-dashboard-dark/LiveDashboardDark.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to live dashboard" class="min-h-touch min-w-[56px] rounded-md bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-md border border-light-surface-bright/80 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shadow-sm transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.96]">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">
+          Alert details
+        </h1>
+      </div>
+
+      <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark mode" class="min-h-touch min-w-[56px] rounded-md bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-md border border-light-surface-bright/80 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center shadow-sm transition-transform duration-tap-feedback ease-tap-feedback active:scale-[0.96]">
+        <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+      </button>
+    </header>
+
+    <!-- Main Alert Details Content -->
+    <main class="relative z-10 flex flex-col gap-md">
+
+      <!-- Active Alert Banner -->
+      <section id="alert-banner" role="alert" data-component-id="alert-caution" data-component-type="alert" data-component-variant="warning" class="rounded-lg bg-light-alert-caution-container/90 dark:bg-dark-alert-caution-container/85 backdrop-blur-xl border border-alert-caution/50 p-md shadow-md flex items-center gap-md text-light-on-alert-caution-container dark:text-dark-on-alert-caution-container">
+        <div id="alert-icon-box" class="w-14 h-14 rounded-md bg-alert-caution text-on-alert-caution flex items-center justify-center shrink-0 shadow-sm">
+          <span id="alert-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">warning</span>
+        </div>
+        <div class="flex flex-col gap-micro">
+          <span id="alert-level-label" class="font-label text-label-md uppercase tracking-wide tabular-nums" data-design-text-token="label-md">
+            Level 3 • Caution • 2544 m
+          </span>
+          <h2 id="alert-headline" class="font-title text-title-md text-balance" data-design-text-token="title-md">
+            Rapid ascent above 2500 m
+          </h2>
+        </div>
+      </section>
+
+      <!-- Level Preview Switcher (1-5) -->
+      <div class="grid grid-cols-5 gap-xs" role="group" aria-label="Preview alert levels 1 to 5">
+        <button type="button" onclick="setAlertLevel(1)" data-lvl="1" class="min-h-touch rounded-sm bg-light-surface/70 dark:bg-dark-surface/60 backdrop-blur-md border border-light-surface-bright/80 dark:border-dark-outline-variant/40 font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums flex flex-col items-center justify-center">
+          <span class="w-2 h-2 rounded-full bg-alert-ok mb-micro" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">1 OK</span>
+        </button>
+        <button type="button" onclick="setAlertLevel(2)" data-lvl="2" class="min-h-touch rounded-sm bg-light-surface/70 dark:bg-dark-surface/60 backdrop-blur-md border border-light-surface-bright/80 dark:border-dark-outline-variant/40 font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums flex flex-col items-center justify-center">
+          <span class="w-2 h-2 rounded-full bg-alert-info mb-micro" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">2 Info</span>
+        </button>
+        <button type="button" onclick="setAlertLevel(3)" data-lvl="3" class="min-h-touch rounded-sm bg-light-alert-caution-container dark:bg-dark-alert-caution-container border border-alert-caution font-label text-label-md text-light-on-alert-caution-container dark:text-dark-on-alert-caution-container tabular-nums flex flex-col items-center justify-center">
+          <span class="w-2 h-2 rounded-full bg-alert-caution mb-micro" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">3 Caut</span>
+        </button>
+        <button type="button" onclick="setAlertLevel(4)" data-lvl="4" class="min-h-touch rounded-sm bg-light-surface/70 dark:bg-dark-surface/60 backdrop-blur-md border border-light-surface-bright/80 dark:border-dark-outline-variant/40 font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums flex flex-col items-center justify-center">
+          <span class="w-2 h-2 rounded-full bg-alert-high mb-micro" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">4 High</span>
+        </button>
+        <button type="button" onclick="setAlertLevel(5)" data-lvl="5" class="min-h-touch rounded-sm bg-light-surface/70 dark:bg-dark-surface/60 backdrop-blur-md border border-light-surface-bright/80 dark:border-dark-outline-variant/40 font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums flex flex-col items-center justify-center">
+          <span class="w-2 h-2 rounded-full bg-alert-critical mb-micro" aria-hidden="true"></span>
+          <span data-design-text-token="label-md">5 Crit</span>
+        </button>
+      </div>
+
+      <!-- 1. Full Message -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-lg border border-light-surface-bright/80 dark:border-dark-outline-variant/40 p-md shadow-sm flex flex-col gap-xs">
+        <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Full message</h3>
+        <p id="detail-message" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          You have climbed +840 m today and crossed 2500 m. Your body needs extra time to adjust to lower oxygen availability before sleeping higher.
+        </p>
+      </article>
+
+      <!-- 2. What to expect -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-lg border border-light-surface-bright/80 dark:border-dark-outline-variant/40 p-md shadow-sm flex flex-col gap-xs">
+        <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">What to expect</h3>
+        <p id="detail-expect" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Mildly faster breathing, light fatigue on steep sections, or a dull headache are common during the first 12 to 24 hours at this altitude.
+        </p>
+      </article>
+
+      <!-- 3. Travel tips -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface/80 dark:bg-dark-surface/70 backdrop-blur-lg border border-light-surface-bright/80 dark:border-dark-outline-variant/40 p-md shadow-sm flex flex-col gap-xs">
+        <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Travel tips</h3>
+        <ul id="detail-tips" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant flex flex-col gap-xs list-disc pl-md">
+          <li data-design-text-token="body-lg">Drink water regularly and eat light, carbohydrate-rich meals.</li>
+          <li data-design-text-token="body-lg">Avoid alcohol and sedatives tonight.</li>
+          <li data-design-text-token="body-lg">Keep tonight’s camp or lodging near or below 2500 m.</li>
+        </ul>
+      </article>
+
+      <!-- 4. Emergency signs -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-alert-critical-container/60 dark:bg-dark-alert-critical-container/55 backdrop-blur-lg border border-alert-critical/35 p-md shadow-sm flex flex-col gap-xs text-light-on-alert-critical-container dark:text-dark-on-alert-critical-container">
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-alert-critical" aria-hidden="true">emergency_home</span>
+          <h3 class="font-title text-title-md" data-design-text-token="title-md">Emergency signs</h3>
+        </div>
+        <p id="detail-emergency" class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+          Stop ascending and descend immediately if you or a riding partner experience severe headache, persistent nausea, dizziness, confusion, or shortness of breath while resting.
+        </p>
+      </article>
+    </main>
+
+    <!-- Discreet Medical Disclaimer Footer -->
+    <footer class="relative z-10 pt-xs">
+      <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="label-md">
+        Notice: This tool is for information only and does not replace medical judgment. If you have severe symptoms (intense headache, nausea, confusion or shortness of breath at rest), descend immediately.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const levels = {
+      1: {
+        label: 'Level 1 • OK • 1420 m',
+        headline: 'Normal elevation zone',
+        icon: 'check_circle',
+        glow: 'bg-alert-ok/20 dark:bg-alert-ok/20',
+        banner: 'bg-light-alert-ok-container/90 dark:bg-dark-alert-ok-container/85 border-alert-ok/40 text-light-on-alert-ok-container dark:text-dark-on-alert-ok-container',
+        iconBox: 'bg-alert-ok text-on-alert-ok',
+        message: 'You are below 2000 m with steady barometric pressure. No altitude acclimatization stress is expected.',
+        expect: 'Normal breathing, sleep, and physical endurance along your route.',
+        tips: ['Keep normal hydration habits.', 'Use this baseline before climbing high mountain passes.', 'Log your sleeping elevation if you plan to camp higher tomorrow.'],
+        emergency: 'Altitude illness is rare here, though if anyone feels unwell with confusion or breathlessness at rest, stop and seek medical care.'
+      },
+      2: {
+        label: 'Level 2 • Info • 2280 m',
+        headline: 'Moderate altitude zone',
+        icon: 'info',
+        glow: 'bg-alert-info/20 dark:bg-alert-info/20',
+        banner: 'bg-light-alert-info-container/90 dark:bg-dark-alert-info-container/85 border-alert-info/40 text-light-on-alert-info-container dark:text-dark-on-alert-info-container',
+        iconBox: 'bg-alert-info text-on-alert-info',
+        message: 'You are between 2000 m and 2500 m. Most travelers adapt smoothly, but mild symptoms can appear if you climbed quickly.',
+        expect: 'Slightly deeper breathing during effort and cooler nighttime temperatures.',
+        tips: ['Sip water throughout the day.', 'Take a short break at high passes before pushing on.', 'Plan your overnight stop below 2800 m.'],
+        emergency: 'Descend if a persistent headache, nausea, loss of balance, or shortness of breath at rest develops.'
+      },
+      3: {
+        label: 'Level 3 • Caution • 2544 m',
+        headline: 'Rapid ascent above 2500 m',
+        icon: 'warning',
+        glow: 'bg-alert-caution/25 dark:bg-alert-caution/20',
+        banner: 'bg-light-alert-caution-container/90 dark:bg-dark-alert-caution-container/85 border-alert-caution/50 text-light-on-alert-caution-container dark:text-dark-on-alert-caution-container',
+        iconBox: 'bg-alert-caution text-on-alert-caution',
+        message: 'You have climbed +840 m today and crossed 2500 m. Your body needs extra time to adjust to lower oxygen availability before sleeping higher.',
+        expect: 'Mildly faster breathing, light fatigue on steep sections, or a dull headache are common during the first 12 to 24 hours at this altitude.',
+        tips: ['Drink water regularly and eat light, carbohydrate-rich meals.', 'Avoid alcohol and sedatives tonight.', 'Keep tonight’s camp or lodging near or below 2500 m.'],
+        emergency: 'Stop ascending and descend immediately if you or a riding partner experience severe headache, persistent nausea, dizziness, confusion, or shortness of breath while resting.'
+      },
+      4: {
+        label: 'Level 4 • High risk • 3480 m',
+        headline: 'High altitude exposure',
+        icon: 'error',
+        glow: 'bg-alert-high/25 dark:bg-alert-high/25',
+        banner: 'bg-light-alert-high-container/90 dark:bg-dark-alert-high-container/85 border-alert-high/50 text-light-on-alert-high-container dark:text-dark-on-alert-high-container',
+        iconBox: 'bg-alert-high text-on-alert-high',
+        message: 'Significant altitude gain above 3000 m. Sleeping here without prior acclimatization carries a high risk of acute mountain sickness.',
+        expect: 'Noticeable shortness of breath on exertion, restless sleep, and possible headache or loss of appetite.',
+        tips: ['Do not sleep higher than your current elevation tonight.', 'Rest and monitor everyone in your group.', 'Consider descending 300–500 m to sleep if symptoms appear.'],
+        emergency: 'Descend immediately if symptoms worsen, especially intense headache, vomiting, clumsiness, confusion, or breathlessness at rest.'
+      },
+      5: {
+        label: 'Level 5 • Critical • 4350 m',
+        headline: 'Extreme altitude alert',
+        icon: 'emergency_home',
+        glow: 'bg-alert-critical/30 dark:bg-alert-critical/30',
+        banner: 'bg-light-alert-critical-container/90 dark:bg-dark-alert-critical-container/85 border-alert-critical/60 text-light-on-alert-critical-container dark:text-dark-on-alert-critical-container',
+        iconBox: 'bg-alert-critical text-on-alert-critical',
+        message: 'Critical elevation reached after rapid ascent. Oxygen levels are roughly 60% of sea level; prolonged stay risks severe altitude illness.',
+        expect: 'Rapid heart rate at rest, heavy breathing, strong fatigue, and impaired judgment or coordination.',
+        tips: ['Begin descending to a lower pass or valley now.', 'Keep warm and travel with a partner—never descend alone if unwell.', 'Do not continue climbing under any circumstances.'],
+        emergency: 'Immediate descent is required for confusion, stumbling, coughing pink froth, severe headache, nausea, or shortness of breath at rest.'
+      }
+    };
+
+    function setAlertLevel(lvl) {
+      const data = levels[lvl];
+      if (!data) return;
+      document.getElementById('ambient-glow').className = 'pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-96 h-72 rounded-full blur-3xl transition-colors duration-ambient-glow ease-ambient-glow ' + data.glow;
+      document.getElementById('alert-banner').className = 'rounded-lg backdrop-blur-xl border p-md shadow-md flex items-center gap-md ' + data.banner;
+      document.getElementById('alert-icon-box').className = 'w-14 h-14 rounded-md flex items-center justify-center shrink-0 shadow-sm ' + data.iconBox;
+      document.getElementById('alert-icon').textContent = data.icon;
+      document.getElementById('alert-level-label').textContent = data.label;
+      document.getElementById('alert-headline').textContent = data.headline;
+      document.getElementById('detail-message').textContent = data.message;
+      document.getElementById('detail-expect').textContent = data.expect;
+      document.getElementById('detail-emergency').textContent = data.emergency;
+      const tipsEl = document.getElementById('detail-tips');
+      tipsEl.innerHTML = data.tips.map(t => `<li data-design-text-token="body-lg">${t}</li>`).join('');
+    }
+
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    function applyStoredTheme() {
+      try {
+        if (localStorage.getItem('altitud-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          themeIcon.textContent = 'light_mode';
+        }
+      } catch (e) {}
+    }
+    applyStoredTheme();
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('altitud-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  </script>
+
+
+</body></html>

@@ -21,17 +21,17 @@ iOS: open `iosApp/iosApp.xcodeproj` in Xcode (set signing team) and run on a rea
 
 - `shared/` holds nearly everything (data, state, UI) in `commonMain`; `androidApp/` is a thin shell (`MainActivity`, plus Compose previews in `src/debug`); `iosApp/` is a SwiftUI host embedding `MainViewController` from `shared/src/iosMain`. The iOS framework is a static framework named `Shared`.
 - Layering in `shared/src/commonMain/.../altitudtracker`:
-  - `data/AltitudeLink` is the transport interface: `search(): Flow<Board>` lists the boards nearby and `connect(board): Flow<LinkEvent>` uses only that one (Searching/Connecting/Connected/Reconnecting/Reading). It reconnects internally, and cancelling the collection disconnects. Failures are thrown as `LinkException(LinkError)`.
+  - `data/AltitudeLink` is the transport interface: `connect(): Flow<LinkEvent>` (Searching/Connecting/Connected/Reconnecting/Reading). It reconnects internally, and cancelling the collection disconnects. Failures are thrown as `LinkException(LinkError)`.
   - `data/BluetoothAltitudeLink` is the real implementation using Kable; `data/SensorPacket.kt` decodes the 20-byte BLE packet.
   - `ui/MonitorViewModel` maps `LinkEvent`s to `MonitorState` (status, last reading, error). It takes an `AltitudeLink` so tests can inject a fake. On drop it keeps the last reading and shows it as not live.
   - `ui/MonitorScreen` chooses between `ConnectScreen`, `DashboardScreen` and `AlertDetailsScreen`. `ui/AppTheme` holds the design tokens, `ui/Glass` the background and translucent surfaces, `ui/Components` the shared parts. The design source is `../design/stitch/screens` (Stitch HTML); its sample medical texts and "Preview" switches are not used in the app.
   - The legal notice (`Disclaimer`) must stay visible on every screen that shows an alert.
-- Platform differences are `expect/actual` (`androidMain`, `iosMain`): `rememberBluetoothPermissionRequest` in `ui/BluetoothPermission*.kt`, the remembered board in `ui/BoardStore*.kt`, the app version lookup in `ui/AppVersion*.kt`, and the saved theme and system bars in `ui/ThemeChoice*.kt`.
+- Platform differences are `expect/actual` (`androidMain`, `iosMain`): `rememberBluetoothPermissionRequest` in `ui/BluetoothPermission*.kt`, the app version lookup in `ui/AppVersion*.kt`, and the saved theme and system bars in `ui/ThemeChoice*.kt`.
 - Strings are Compose resources in `shared/src/commonMain/composeResources/values/` and `values-es/`. Add new text to both locales.
 
 ## Cross-project contract
 
-The 20-byte packet format is defined by the ESP32 side in `esp32-T-P/ble_packet.h`. `SensorPacketTest` and the firmware tests check the same sample message, so change the format on both sides together. Linking and renaming work the same way: `esp32-T-P/phone_link.h` and `data/LinkProtocol.kt`, tested with the same bytes. Risk level is computed only on the ESP32. The app must display it and not recompute it.
+The 20-byte packet format is defined by the ESP32 side in `esp32-T-P/ble_packet.h`. `SensorPacketTest` and the firmware tests check the same sample message, so change the format on both sides together. Risk level is computed only on the ESP32. The app must display it and not recompute it.
 
 ## UI tests
 
@@ -41,4 +41,4 @@ The 20-byte packet format is defined by the ESP32 side in `esp32-T-P/ble_packet.
 
 - Dependencies and versions are in `gradle/libs.versions.toml`. The shared module uses the `com.android.kotlin.multiplatform.library` plugin (`android { }` block inside `kotlin { }`), not `com.android.library`.
 - Configuration cache and build cache are enabled in `gradle.properties`.
-- This folder is the git repository `andresserranodev/esp32-altitude-tracker-app` (public). `../check.sh`, `../design` and `../esp32-T-P` are outside it, so the README must not link to them. `.kotlin/`, `.gradle/`, `build/`, `.idea/` are generated.
+- Not a git repository at the moment. `.kotlin/`, `.gradle/`, `build/`, `.idea/` are generated.

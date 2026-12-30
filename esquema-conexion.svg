@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610" font-family="Helvetica, Arial, sans-serif"><rect width="960" height="610" fill="#fff"/>
+<text x="40" y="40" font-size="22" font-weight="700" text-anchor="start" fill="#1f2933">Conexión: ESP32 + OLED 0.96" + AHT20/BMP280</text>
+<rect x="40" y="100" width="220" height="280" rx="10" fill="#e8eef5" stroke="#52606d" stroke-width="2"/>
+<rect x="620" y="70" width="300" height="180" rx="10" fill="#e8eef5" stroke="#52606d" stroke-width="2"/>
+<rect x="620" y="340" width="300" height="180" rx="10" fill="#e8eef5" stroke="#52606d" stroke-width="2"/>
+<line x1="360" y1="150" x2="360" y2="370" stroke="#d62828" stroke-width="4" stroke-linecap="round"/>
+<line x1="360" y1="370" x2="620" y2="370" stroke="#d62828" stroke-width="4" stroke-linecap="round"/>
+<line x1="260" y1="150" x2="360" y2="150" stroke="#d62828" stroke-width="4" stroke-linecap="round"/>
+<line x1="360" y1="150" x2="360" y2="140" stroke="#d62828" stroke-width="4" stroke-linecap="round"/>
+<line x1="360" y1="140" x2="620" y2="140" stroke="#d62828" stroke-width="4" stroke-linecap="round"/>
+<circle cx="360" cy="150" r="6" fill="#d62828"/>
+<text x="248" y="155" font-size="16" font-weight="700" text-anchor="end" fill="#1f2933">3V3</text>
+<text x="634" y="145" font-size="16" font-weight="700" text-anchor="start" fill="#1f2933">VCC</text>
+<text x="634" y="375" font-size="16" font-weight="700" text-anchor="start" fill="#1f2933">VIN / VCC</text>
+<line x1="410" y1="210" x2="410" y2="410" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+<line x1="410" y1="410" x2="620" y2="410" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+<line x1="260" y1="210" x2="410" y2="210" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+<line x1="410" y1="210" x2="410" y2="100" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+<line x1="410" y1="100" x2="620" y2="100" stroke="#222222" stroke-width="4" stroke-linecap="round"/>
+<circle cx="410" cy="210" r="6" fill="#222222"/>
+<text x="248" y="215" font-size="16" font-weight="700" text-anchor="end" fill="#1f2933">GND</text>
+<text x="634" y="105" font-size="16" font-weight="700" text-anchor="start" fill="#1f2933">GND</text>
+<text x="634" y="415" font-size="16" font-weight="700" text-anchor="start" fill="#1f2933">GND</text>
+<line x1="460" y1="270" x2="460" y2="490" stroke="#1d6fd1" stroke-width="4" stroke-linecap="round"/>
+<line x1="460" y1="490" x2="620" y2="490" stroke="#1d6fd1" stroke-width="4" stroke-linecap="round"/>
+<line x1="260" y1="270" x2="460" y2="270" stroke="#1d6fd1" stroke-width="4" stroke-linecap="round"/>
+<line x1="460" y1="270" x2="460" y2="220" stroke="#1d6fd1" stroke-width="4" stroke-linecap="round"/>
+<line x1="460" y1="220" x2="620" y2="220" stroke="#1d6fd1" stroke-width="4" stroke-linecap="round"/>
+<circle cx="460" cy="270" r="6" fill="#1d6fd1"/>
+<text x="248" y="275" font-size="16" font-weight="700" text-anchor="end" fill="#1f2933">D21</text>
+<text x="634" y="225" font-size="16" font-weight="700" text-anchor="start" fill="#1f2933">SDA</text>
+<text x="634" y="495" font-size="16" font-weight="700" text-anchor="start" fill="#1f2933">SDA</text>
+<line x1="510" y1="330" x2="510" y2="450" stroke="#d98200" stroke-width="4" stroke-linecap="round"/>
+<line x1="510" y1="450" x2="620" y2="450" stroke="#d98200" stroke-width="4" stroke-linecap="round"/>
+<line x1="260" y1="330" x2="510" y2="330" stroke="#d98200" stroke-width="4" stroke-linecap="round"/>
+<line x1="510" y1="330" x2="510" y2="180" stroke="#d98200" stroke-width="4" stroke-linecap="round"/>
+<line x1="510" y1="180" x2="620" y2="180" stroke="#d98200" stroke-width="4" stroke-linecap="round"/>
+<circle cx="510" cy="330" r="6" fill="#d98200"/>
+<text x="248" y="335" font-size="16" font-weight="700" text-anchor="end" fill="#1f2933">D22</text>
+<text x="634" y="185" font-size="16" font-weight="700" text-anchor="start" fill="#1f2933">SCL</text>
+<text x="634" y="455" font-size="16" font-weight="700" text-anchor="start" fill="#1f2933">SCL</text>
+<text x="56" y="235" font-size="22" font-weight="700" text-anchor="start" fill="#1f2933">ESP32</text>
+<text x="56" y="258" font-size="15" font-weight="400" text-anchor="start" fill="#1f2933">DevKit V1</text>
+<text x="905" y="145" font-size="19" font-weight="700" text-anchor="end" fill="#1f2933">OLED 0.96"</text>
+<text x="905" y="169" font-size="14" font-weight="400" text-anchor="end" fill="#1f2933">SSD1306 · I2C · 0x3C</text>
+<text x="905" y="415" font-size="19" font-weight="700" text-anchor="end" fill="#1f2933">AHT20 + BMP280</text>
+<text x="905" y="439" font-size="14" font-weight="400" text-anchor="end" fill="#1f2933">0x38 y 0x77 (o 0x76)</text>
+<text x="40" y="565" font-size="15" font-weight="400" text-anchor="start" fill="#1f2933">Un punto une cables; un cruce sin punto no. Sigue los nombres impresos: el orden de los pines varía.</text>
+</svg>
