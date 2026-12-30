@@ -8,15 +8,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.puzzlebench.ai.altitudtracker.ui.AppTheme
+import com.puzzlebench.ai.altitudtracker.data.rememberBoardStore
+import com.puzzlebench.ai.altitudtracker.platform.rememberBluetoothPermissionRequest
 import com.puzzlebench.ai.altitudtracker.ui.MonitorScreen
-import com.puzzlebench.ai.altitudtracker.ui.MonitorViewModel
-import com.puzzlebench.ai.altitudtracker.ui.SystemBarsTheme
-import com.puzzlebench.ai.altitudtracker.ui.ThemeStore
-import com.puzzlebench.ai.altitudtracker.ui.nextThemeChoice
-import com.puzzlebench.ai.altitudtracker.ui.rememberBluetoothPermissionRequest
-import com.puzzlebench.ai.altitudtracker.ui.rememberBoardStore
-import com.puzzlebench.ai.altitudtracker.ui.rememberThemeStore
+import com.puzzlebench.ai.altitudtracker.ui.theme.AppTheme
+import com.puzzlebench.ai.altitudtracker.ui.theme.SystemBarsTheme
+import com.puzzlebench.ai.altitudtracker.ui.theme.ThemeStore
+import com.puzzlebench.ai.altitudtracker.ui.theme.nextThemeChoice
+import com.puzzlebench.ai.altitudtracker.ui.theme.rememberThemeStore
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorViewModel
 
 @Composable
 fun App(

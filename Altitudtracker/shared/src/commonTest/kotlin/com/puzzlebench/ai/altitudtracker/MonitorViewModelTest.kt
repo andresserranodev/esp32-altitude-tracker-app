@@ -5,10 +5,10 @@ import com.puzzlebench.ai.altitudtracker.data.LinkError
 import com.puzzlebench.ai.altitudtracker.data.LinkEvent
 import com.puzzlebench.ai.altitudtracker.data.LinkException
 import com.puzzlebench.ai.altitudtracker.data.SensorPacket
-import com.puzzlebench.ai.altitudtracker.ui.CodeStep
-import com.puzzlebench.ai.altitudtracker.ui.ConnectionStatus
-import com.puzzlebench.ai.altitudtracker.ui.MonitorState
-import com.puzzlebench.ai.altitudtracker.ui.MonitorViewModel
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.CodeStep
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.ConnectionStatus
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorState
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher

@@ -5,7 +5,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>AT-Buddy</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Connects to your ESP32 to show its temperature, altitude and alerts.</string>
+	<string>Connects to your AT-Buddy device to show its temperature, altitude and alerts.</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>

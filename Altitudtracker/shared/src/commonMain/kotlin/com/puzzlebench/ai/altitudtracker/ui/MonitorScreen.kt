@@ -1,24 +1,15 @@
 package com.puzzlebench.ai.altitudtracker.ui
 
-import altitudtracker.shared.generated.resources.*
-import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -35,11 +26,24 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.puzzlebench.ai.altitudtracker.data.Board
-import org.jetbrains.compose.resources.stringResource
-import kotlin.math.abs
-import kotlin.math.roundToInt
+import com.puzzlebench.ai.altitudtracker.ui.alert.AlertDetailsScreen
+import com.puzzlebench.ai.altitudtracker.ui.components.AmbientBackground
+import com.puzzlebench.ai.altitudtracker.ui.connect.ConnectScreen
+import com.puzzlebench.ai.altitudtracker.ui.dashboard.DashboardScreen
+import com.puzzlebench.ai.altitudtracker.ui.settings.SettingsScreen
+import com.puzzlebench.ai.altitudtracker.ui.theme.levelColors
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.ConnectionStatus
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorState
 
-/** Chooses the screen: connection, live values, or the details of the alert. */
+private const val PAGE_CHANGE_MS = 300
+
+/** Screens that open over the readings. */
+enum class Page { READINGS, ALERT, SETTINGS }
+
+/** What is on the screen. While it leaves, it keeps its last [state]. A null [page] is the connection. */
+private data class Shown(val page: Page?, val state: MonitorState)
+
+/** Chooses the screen: connection, live values, the details of the alert or the settings. */
 @Composable
 fun MonitorScreen(
     state: MonitorState,
@@ -53,85 +57,61 @@ fun MonitorScreen(
     onSimulate: (case: Int) -> Unit,
     onVersionTap: () -> Unit,
     onToggleTheme: () -> Unit,
-    startInDetails: Boolean = false,
+    startPage: Page = Page.READINGS,
 ) {
-    val reading = state.reading
+    val hasReading = state.reading != null
     val snackbar = remember { SnackbarHostState() }
     val dashboardScroll = rememberScrollState()
-    var detailsOpen by rememberSaveable { mutableStateOf(startInDetails) }
-    val showDetails = detailsOpen && reading != null
-    val disconnect = {
-        detailsOpen = false
-        onDisconnect()
-    }
+    var page by rememberSaveable { mutableStateOf(startPage) }
+    val shownPage = page.takeIf { hasReading }
+    val goBack = { page = Page.READINGS }
+    // The next connection starts with the readings.
+    LaunchedEffect(hasReading) { if (!hasReading) goBack() }
     DebugMessage(debugEnabled, snackbar)
+    // The message must not cover the legal notice of the next screen.
+    LaunchedEffect(shownPage) { snackbar.currentSnackbarData?.dismiss() }
     NavigationBackHandler(
         rememberNavigationEventState(NavigationEventInfo.None),
-        isBackEnabled = showDetails,
-        onBackCompleted = { detailsOpen = false },
+        isBackEnabled = hasReading && page != Page.READINGS,
+        onBackCompleted = goBack,
     )
 
-    AmbientBackground(if (reading == null) MaterialTheme.colorScheme.primary else levelColors(reading.level).strong) {
-        when {
-            reading == null -> ConnectScreen(state, onConnect, onSearch, onChoose, onSendCode, disconnect, onVersionTap, onToggleTheme)
-            showDetails -> AlertDetailsScreen(
-                reading,
-                connected = state.status == ConnectionStatus.CONNECTED,
-                onBack = { detailsOpen = false },
-                onToggleTheme = onToggleTheme,
-            )
-            else -> DashboardScreen(
-                reading, state, debugEnabled, dashboardScroll, disconnect,
-                onOpenAlert = { detailsOpen = true }, onSimulate, onRename, onVersionTap, onToggleTheme,
-            )
-        }
-        SnackbarHost(snackbar, Modifier.align(Alignment.TopCenter).safeDrawingPadding())
-    }
-}
-
-/** Header and content that scroll over the legal notice, which is always visible. */
-@Composable
-fun AlertScaffold(
-    scroll: ScrollState,
-    header: @Composable RowScope.() -> Unit,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Column(Modifier.fillMaxSize()) {
-        Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll)
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Column(
-                Modifier.widthIn(max = MaxContentWidth).padding(horizontal = Spacing.md, vertical = Spacing.md),
-                verticalArrangement = Arrangement.spacedBy(Spacing.md),
-            ) {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                    content = header,
+    AmbientBackground(state.reading?.let { levelColors(it.level).strong } ?: MaterialTheme.colorScheme.primary) {
+        AnimatedContent(
+            Shown(shownPage, state),
+            transitionSpec = { pageChange(initialState.page, targetState.page) },
+            contentKey = { it.page },
+        ) { shown ->
+            val reading = shown.state.reading
+            when {
+                shown.page == null || reading == null -> ConnectScreen(
+                    shown.state, onConnect, onSearch, onChoose, onSendCode, onDisconnect,
                 )
-                content()
+                shown.page == Page.ALERT -> AlertDetailsScreen(
+                    reading,
+                    connected = shown.state.status == ConnectionStatus.CONNECTED,
+                    onBack = goBack,
+                )
+                shown.page == Page.SETTINGS -> SettingsScreen(
+                    shown.state, debugEnabled, goBack, onRename, onDisconnect, onSimulate, onToggleTheme, onVersionTap,
+                )
+                else -> DashboardScreen(
+                    reading, shown.state, dashboardScroll,
+                    onOpenAlert = { page = Page.ALERT },
+                    onOpenSettings = { page = Page.SETTINGS },
+                    onSimulate,
+                )
             }
         }
-        Disclaimer()
+        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
     }
 }
 
-/** Tells that the debug mode changed. */
-@Composable
-private fun DebugMessage(debugEnabled: Boolean, snackbar: SnackbarHostState) {
-    var announced by remember { mutableStateOf(debugEnabled) }
-    val message = stringResource(if (debugEnabled) Res.string.debug_on else Res.string.debug_off)
-    LaunchedEffect(debugEnabled) {
-        if (announced == debugEnabled) return@LaunchedEffect
-        announced = debugEnabled
-        snackbar.showSnackbar(message)
-    }
-}
-
-internal fun Float.oneDecimal(): String {
-    val tenths = (this * 10).roundToInt()
-    return (if (tenths < 0) "-" else "") + "${abs(tenths) / 10}.${abs(tenths) % 10}"
+/** A page comes in from the end and leaves the same way. Connecting and disconnecting only fade. */
+private fun AnimatedContentTransitionScope<Shown>.pageChange(from: Page?, to: Page?): ContentTransform {
+    val fade = fadeIn(tween(PAGE_CHANGE_MS)) togetherWith fadeOut(tween(PAGE_CHANGE_MS))
+    if (from == null || to == null) return fade
+    val side = if (to == Page.READINGS) SlideDirection.End else SlideDirection.Start
+    return (slideIntoContainer(side, tween(PAGE_CHANGE_MS)) + fadeIn(tween(PAGE_CHANGE_MS))) togetherWith
+        (slideOutOfContainer(side, tween(PAGE_CHANGE_MS)) + fadeOut(tween(PAGE_CHANGE_MS)))
 }

@@ -23,10 +23,10 @@ iOS: open `iosApp/iosApp.xcodeproj` in Xcode (set signing team) and run on a rea
 - Layering in `shared/src/commonMain/.../altitudtracker`:
   - `data/AltitudeLink` is the transport interface: `search(): Flow<Board>` lists the boards nearby and `connect(board): Flow<LinkEvent>` uses only that one (Searching/Connecting/Connected/Reconnecting/Reading). It reconnects internally, and cancelling the collection disconnects. Failures are thrown as `LinkException(LinkError)`.
   - `data/BluetoothAltitudeLink` is the real implementation using Kable; `data/SensorPacket.kt` decodes the 20-byte BLE packet.
-  - `ui/MonitorViewModel` maps `LinkEvent`s to `MonitorState` (status, last reading, error). It takes an `AltitudeLink` so tests can inject a fake. On drop it keeps the last reading and shows it as not live.
-  - `ui/MonitorScreen` chooses between `ConnectScreen`, `DashboardScreen` and `AlertDetailsScreen`. `ui/AppTheme` holds the design tokens, `ui/Glass` the background and translucent surfaces, `ui/Components` the shared parts. The design source is `../design/stitch/screens` (Stitch HTML); its sample medical texts and "Preview" switches are not used in the app.
+  - `ui/viewmodel/MonitorViewModel` maps `LinkEvent`s to `MonitorState` (status, last reading, error). It takes an `AltitudeLink` so tests can inject a fake. On drop it keeps the last reading and shows it as not live.
+  - `ui/MonitorScreen` chooses between `ConnectScreen`, `DashboardScreen`, `AlertDetailsScreen` and `SettingsScreen`, and animates the change. Each screen has its package (`ui/connect`, `ui/dashboard`, `ui/alert`, `ui/settings`) with the parts only it uses, one file per part. Parts used by more than one go in `ui/components`, and the design tokens are in `ui/theme`. Short forms open in `ui/components/HalfSheet` (`ui/connect/CodeSheet`, `ui/settings/NameSheet`); it is part of the screen because a text field inside a dialog hangs the Robolectric tests. The design source is `../design/stitch/screens` (Stitch HTML); its sample medical texts and "Preview" switches are not used in the app.
   - The legal notice (`Disclaimer`) must stay visible on every screen that shows an alert.
-- Platform differences are `expect/actual` (`androidMain`, `iosMain`): `rememberBluetoothPermissionRequest` in `ui/BluetoothPermission*.kt`, the remembered board in `ui/BoardStore*.kt`, the app version lookup in `ui/AppVersion*.kt`, and the saved theme and system bars in `ui/ThemeChoice*.kt`.
+- Platform differences are `expect/actual` (`androidMain`, `iosMain`): `rememberBluetoothPermissionRequest` in `platform/BluetoothPermission*.kt`, the remembered board in `data/BoardStore*.kt`, the app version lookup in `platform/AppVersion*.kt`, and the saved theme and system bars in `ui/theme/ThemeChoice*.kt`.
 - Strings are Compose resources in `shared/src/commonMain/composeResources/values/` and `values-es/`. Add new text to both locales.
 
 ## Cross-project contract
@@ -36,6 +36,10 @@ The 20-byte packet format is defined by the ESP32 side in `esp32-T-P/ble_packet.
 ## UI tests
 
 `commonTest/AppFlows.kt` drives the whole `App()` with `FakeAltitudeLink` in place of Bluetooth. `AndroidAppFlowsTest` runs it with Robolectric and `IosAppFlowsTest` on the iOS simulator. Add new flows to `AppFlows`. Do not check screens by hand when a flow can check them.
+
+## Previews
+
+`androidApp/src/debug/.../MonitorPreviews.kt` has every screen and state with sample data. Annotate new ones with the variants of `PreviewVariants.kt`: `@ScreenPreviews` (themes, sizes, densities and largest text), `@ThemePreviews` or `@WholeContentPreviews`. To draw them without Android Studio: `android preview render --fqn=com.puzzlebench.ai.altitudtracker.MonitorPreviewsKt.CodePreview --output=<folder> :androidApp`.
 
 ## Build notes
 

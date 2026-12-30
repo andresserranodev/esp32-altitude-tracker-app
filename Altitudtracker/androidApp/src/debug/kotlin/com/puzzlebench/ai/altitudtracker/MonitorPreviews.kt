@@ -1,17 +1,20 @@
 package com.puzzlebench.ai.altitudtracker
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
 import com.puzzlebench.ai.altitudtracker.data.AlertLevel
 import com.puzzlebench.ai.altitudtracker.data.Board
 import com.puzzlebench.ai.altitudtracker.data.LinkError
 import com.puzzlebench.ai.altitudtracker.data.SeaLevelAdvice
 import com.puzzlebench.ai.altitudtracker.data.SensorReading
-import com.puzzlebench.ai.altitudtracker.ui.AppTheme
-import com.puzzlebench.ai.altitudtracker.ui.CodeStep
-import com.puzzlebench.ai.altitudtracker.ui.ConnectionStatus
 import com.puzzlebench.ai.altitudtracker.ui.MonitorScreen
-import com.puzzlebench.ai.altitudtracker.ui.MonitorState
+import com.puzzlebench.ai.altitudtracker.ui.Page
+import com.puzzlebench.ai.altitudtracker.ui.connect.BuddyScene
+import com.puzzlebench.ai.altitudtracker.ui.settings.DisconnectAlert
+import com.puzzlebench.ai.altitudtracker.ui.settings.NameSheet
+import com.puzzlebench.ai.altitudtracker.ui.theme.AppTheme
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.CodeStep
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.ConnectionStatus
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorState
 
 private val home = SensorReading(
     temperatureCelsius = 24.9f, altitude = 2544, pressureHpa = 748.4f, level = AlertLevel.INFO,
@@ -28,61 +31,117 @@ private val camp = home.copy(
     suggestRestNight = true, originAltitude = 2800, maxAltitude = 4900, sleepAltitude = 4900, accumulatedAscent = 1900,
 )
 
-@Composable
-private fun Screen(state: MonitorState, debugEnabled: Boolean = false, details: Boolean = false, dark: Boolean = false) =
-    AppTheme(dark) {
-        MonitorScreen(
-            state, debugEnabled, onConnect = {}, onSearch = {}, onChoose = {}, onSendCode = {}, onRename = {}, onDisconnect = {}, onSimulate = {}, onVersionTap = {}, onToggleTheme = {},
-            startInDetails = details,
-        )
-    }
+private val board = Board("1", "AT-Buddy-F2A")
 
-@Preview(locale = "es")
+/** The theme follows the one of each preview. */
+@Composable
+private fun Screen(state: MonitorState, debugEnabled: Boolean = false, page: Page = Page.READINGS) = AppTheme {
+    MonitorScreen(
+        state, debugEnabled, onConnect = {}, onSearch = {}, onChoose = {}, onSendCode = {}, onRename = {}, onDisconnect = {}, onSimulate = {}, onVersionTap = {}, onToggleTheme = {},
+        startPage = page,
+    )
+}
+
+// Connection
+
+@ScreenPreviews
 @Composable
 fun ConnectPreview() = Screen(MonitorState())
 
-@Preview
+@ThemePreviews
 @Composable
-fun SearchingDarkPreview() = Screen(MonitorState(ConnectionStatus.SEARCHING), dark = true)
+fun ConnectKnownBoardPreview() = Screen(MonitorState(board = board))
 
-@Preview(locale = "es")
+@ThemePreviews
+@Composable
+fun SearchingPreview() = Screen(MonitorState(ConnectionStatus.SEARCHING))
+
+@ThemePreviews
 @Composable
 fun ChoosePreview() = Screen(
-    MonitorState(
-        ConnectionStatus.SEARCHING,
-        foundBoards = listOf(Board("1", "AT-Buddy-F2A"), Board("2", "AT-Buddy-1C4")),
-    ),
+    MonitorState(ConnectionStatus.SEARCHING, foundBoards = listOf(board, Board("2", "AT-Buddy-1C4"))),
 )
 
-@Preview(locale = "es")
+@ThemePreviews
 @Composable
-fun CodePreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, codeStep = CodeStep.WRONG))
+fun NotFoundPreview() = Screen(MonitorState(error = LinkError.NOT_FOUND, board = board))
 
-@Preview(locale = "es")
+@ThemePreviews
 @Composable
-fun NotFoundPreview() = Screen(MonitorState(error = LinkError.NOT_FOUND))
+fun BuddyScenePreview() = AppTheme { BuddyScene(playing = true) }
 
-@Preview(locale = "es")
-@Composable
-fun HomePreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, home))
+// Code
 
-@Preview
+@ScreenPreviews
 @Composable
-fun CautionDarkPreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, vetas.copy(simulatedCase = null)), dark = true)
+fun CodePreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, board = board, codeStep = CodeStep.NEEDED))
 
-@Preview(locale = "es", heightDp = 1100)
+@ScreenPreviews
 @Composable
-fun DebugPreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, vetas), debugEnabled = true)
+fun WrongCodePreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, board = board, codeStep = CodeStep.WRONG))
 
-@Preview(locale = "es", heightDp = 1500)
+@ThemePreviews
 @Composable
-fun SeaLevelTripDetailsPreview() =
-    Screen(MonitorState(ConnectionStatus.CONNECTED, vetas.copy(simulatedCase = null)), details = true)
+fun CheckingCodePreview() =
+    Screen(MonitorState(ConnectionStatus.CONNECTED, board = board, codeStep = CodeStep.CHECKING))
 
-@Preview(heightDp = 1000)
-@Composable
-fun CampReconnectingPreview() = Screen(MonitorState(ConnectionStatus.RECONNECTING, camp), dark = true)
+// Readings
 
-@Preview
+@ScreenPreviews
 @Composable
-fun CampDetailsPreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, camp), details = true, dark = true)
+fun HomePreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, home, board = board))
+
+@ThemePreviews
+@Composable
+fun CautionPreview() =
+    Screen(MonitorState(ConnectionStatus.CONNECTED, vetas.copy(simulatedCase = null), board = board))
+
+@WholeContentPreviews
+@Composable
+fun DebugPreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, vetas, board = board), debugEnabled = true)
+
+@WholeContentPreviews
+@Composable
+fun CampReconnectingPreview() = Screen(MonitorState(ConnectionStatus.RECONNECTING, camp, board = board))
+
+// Alert details
+
+@ScreenPreviews
+@Composable
+fun CampDetailsPreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, camp, board = board), page = Page.ALERT)
+
+@WholeContentPreviews
+@Composable
+fun SeaLevelTripDetailsPreview() = Screen(
+    MonitorState(ConnectionStatus.CONNECTED, vetas.copy(simulatedCase = null), board = board), page = Page.ALERT,
+)
+
+// Settings
+
+@ScreenPreviews
+@Composable
+fun SettingsPreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, home, board = board), page = Page.SETTINGS)
+
+@ThemePreviews
+@Composable
+fun SettingsReconnectingPreview() =
+    Screen(MonitorState(ConnectionStatus.RECONNECTING, home, board = board), page = Page.SETTINGS)
+
+@ScreenPreviews
+@Composable
+fun SettingsDebugPreview() =
+    Screen(MonitorState(ConnectionStatus.CONNECTED, vetas, board = board), debugEnabled = true, page = Page.SETTINGS)
+
+@ScreenPreviews
+@Composable
+fun NamePreview() {
+    SettingsPreview()
+    AppTheme { NameSheet(open = true, board.name, connected = true, onRename = {}, onClose = {}) }
+}
+
+@ScreenPreviews
+@Composable
+fun DisconnectPreview() {
+    SettingsPreview()
+    AppTheme { DisconnectAlert(onDisconnect = {}, onCancel = {}) }
+}

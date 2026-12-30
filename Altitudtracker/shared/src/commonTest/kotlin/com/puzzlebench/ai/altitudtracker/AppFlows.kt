@@ -4,14 +4,27 @@ import altitudtracker.shared.generated.resources.*
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
+import androidx.compose.ui.unit.width
 import com.puzzlebench.ai.altitudtracker.data.AlertLevel
 import com.puzzlebench.ai.altitudtracker.data.Board
 import com.puzzlebench.ai.altitudtracker.data.LinkError
@@ -19,12 +32,13 @@ import com.puzzlebench.ai.altitudtracker.data.LinkEvent
 import com.puzzlebench.ai.altitudtracker.data.LinkException
 import com.puzzlebench.ai.altitudtracker.data.SeaLevelAdvice
 import com.puzzlebench.ai.altitudtracker.data.SensorReading
-import com.puzzlebench.ai.altitudtracker.ui.MonitorViewModel
-import com.puzzlebench.ai.altitudtracker.ui.ThemeStore
+import com.puzzlebench.ai.altitudtracker.ui.theme.ThemeStore
+import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorViewModel
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TestTimeSource
 
@@ -66,9 +80,26 @@ abstract class AppFlows {
         send(LinkEvent.Reading(reading.copy(altitude = 2600)))
         text("2600").performScrollTo().assertIsDisplayed()
 
-        tap(Res.string.disconnect)
+        disconnect()
         text(Res.string.ready_title).assertIsDisplayed()
         assertEquals(1, link.closed)
+    }
+
+    @Test
+    fun cancellingTheDisconnectAlertKeepsTheConnection() = app {
+        showReading()
+        openSettings()
+        tap(Res.string.disconnect)
+        text(Res.string.disconnect_title).assertIsDisplayed()
+        text(Res.string.disconnect_text).assertIsDisplayed()
+        assertEquals(0, link.closed)
+
+        tap(Res.string.cancel)
+        text(Res.string.disconnect_title).assertDoesNotExist()
+        goBack()
+        text(Res.string.settings_name).assertDoesNotExist()
+        text("2544").assertIsDisplayed()
+        assertEquals(0, link.closed)
     }
 
     @Test
@@ -90,10 +121,9 @@ abstract class AppFlows {
             assertEquals(listOf(1234, 4321), link.codes)
             send(LinkEvent.Linked(myBoard.name))
             send(LinkEvent.Reading(reading))
-            text(myBoard.name).performScrollTo().assertIsDisplayed()
             assertEquals(myBoard, boardStore.board)
 
-            tap(Res.string.disconnect)
+            disconnect()
             text(myBoard.name).assertIsDisplayed()
             tap(Res.string.choose_other)
             find(otherBoard)
@@ -106,13 +136,71 @@ abstract class AppFlows {
     }
 
     @Test
+    fun theCodeNeedsFourDigitsAndClosingTheSheetCancels() {
+        boardStore.board = null
+        return app {
+            tap(Res.string.connect)
+            find(myBoard)
+            tap(myBoard.name)
+            send(LinkEvent.CodeNeeded(wrongCode = false))
+            onNode(hasSetTextAction()).performTextReplacement("123")
+            text(Res.string.code_send).assertIsNotEnabled()
+            onNode(hasSetTextAction()).performTextReplacement("1234")
+            text(Res.string.code_send).assertIsEnabled()
+
+            button(Res.string.close).performClick()
+            waitForIdle()
+            text(Res.string.code_title).assertDoesNotExist()
+            text(Res.string.ready_title).assertIsDisplayed()
+            assertEquals(emptyList(), link.codes)
+        }
+    }
+
+    @Test
     fun changesTheNameOfTheBoard() = app {
         showReading()
-        tap(Res.string.rename)
-        onNode(hasSetTextAction()).performScrollTo().performTextReplacement("Mi sensor")
+        openNameSheet()
+        onNode(hasSetTextAction()).performTextReplacement("Mi sensor")
         tap(Res.string.save)
-        text("Mi sensor").performScrollTo().assertIsDisplayed()
+        text("Mi sensor").assertIsDisplayed()
         assertEquals("Mi sensor", boardStore.board?.name)
+    }
+
+    @Test
+    fun theNameSheetNeedsANameAndAConnectionAndClosingItChangesNothing() = app {
+        showReading()
+        openNameSheet()
+        onNode(hasSetTextAction()).performTextReplacement(" ")
+        text(Res.string.save).assertIsNotEnabled()
+        text(Res.string.name_empty).assertIsDisplayed()
+        onNode(hasSetTextAction()).performTextReplacement("Un nombre demasiado largo")
+        text(Res.string.name_full).assertIsDisplayed()
+        onNode(hasSetTextAction()).performTextReplacement("Mi sensor")
+        text(Res.string.save).assertIsEnabled()
+        send(LinkEvent.Reconnecting)
+        text(Res.string.save).assertIsNotEnabled()
+
+        button(Res.string.close).performClick()
+        waitForIdle()
+        text(Res.string.save).assertDoesNotExist()
+        assertEquals(myBoard, boardStore.board)
+        text(Res.string.reconnecting_title).assertIsDisplayed()
+        text(Res.string.settings_name).assertIsNotEnabled()
+    }
+
+    @Test
+    fun saveIsNextToCancelAndBiggerAndBothAreEasyToPress() = app {
+        showReading()
+        openNameSheet()
+        val cancel = text(Res.string.cancel).assertHasClickAction().getUnclippedBoundsInRoot()
+        val save = text(Res.string.save).assertHasClickAction().getUnclippedBoundsInRoot()
+        assertEquals(cancel.top, save.top)
+        assertTrue(cancel.right < save.left && save.width > cancel.width, "Cancel is $cancel and Save is $save")
+        val cross = button(Res.string.close).assertHasClickAction().getUnclippedBoundsInRoot()
+        listOf(cancel, save, cross).forEach { assertTrue(it.height >= 48.dp && it.width >= 48.dp, "Too small: $it") }
+
+        tap(Res.string.cancel)
+        text(Res.string.save).assertDoesNotExist()
     }
 
     @Test
@@ -173,7 +261,7 @@ abstract class AppFlows {
             text(Res.string.advice_urgent).performScrollTo().assertIsDisplayed()
             text(Res.string.disclaimer).assertIsDisplayed()
 
-            button(Res.string.back).performClick()
+            goBack()
             text(Res.string.alert_details).assertDoesNotExist()
         }
     }
@@ -202,34 +290,93 @@ abstract class AppFlows {
     @Test
     fun sevenTapsOnTheVersionShowTheSimulationAndOneMoreHidesIt() = app {
         showReading()
+        openSettings()
         text(Res.string.simulate).assertDoesNotExist()
         repeat(7) { version().performClick() }
-        mainClock.advanceTimeBy(5_000) // the debug message covers the top of the screen for 4 seconds
-        tap(Res.string.simulate)
-        send(LinkEvent.Reading(reading.copy(simulatedCase = 2)))
-        tap(Res.string.simulate_next)
-        tap(Res.string.simulate_previous)
-        tap(Res.string.simulate_end)
-        runOnIdle { assertEquals(listOf(1, 3, 1, 0), link.simulated) }
+        text(Res.string.simulate).performScrollTo().assertIsOff()
 
-        send(LinkEvent.Reading(reading))
-        text(Res.string.simulate).performScrollTo().assertIsDisplayed()
         time += 2.seconds
         version().performClick()
         text(Res.string.simulate).assertDoesNotExist()
     }
 
     @Test
-    fun changesTheThemeAndSavesIt() = app {
-        button(Res.string.theme_dark).performClick()
-        button(Res.string.theme_light).assertIsDisplayed()
+    fun theVersionOfTheConnectionScreenIsOnlyText() = app {
+        version().assertIsDisplayed().assertHasNoClickAction()
+        repeat(7) { version().performClick() }
+        text(Res.string.debug_on).assertDoesNotExist()
+        showReading()
+        openSettings()
+        text(Res.string.simulate).assertDoesNotExist()
+    }
+
+    @Test
+    fun theDebugMessageDoesNotCoverTheBackButtonAndLeavesWithTheScreen() = app {
+        showReading()
+        openSettings()
+        repeat(7) { version().performClick() }
+        val back = button(Res.string.back).getUnclippedBoundsInRoot()
+        assertTrue(text(Res.string.debug_on).assertIsDisplayed().getUnclippedBoundsInRoot().top > back.bottom)
+        goBack()
+        text(Res.string.debug_on).assertDoesNotExist()
+    }
+
+    @Test
+    fun theSwitchStartsAndEndsTheSimulation() = app {
+        showReading()
+        openSettings()
+        repeat(7) { version().performClick() }
+        tap(Res.string.simulate)
+        text(Res.string.simulate).assertIsOn()
+        send(LinkEvent.Reading(reading.copy(simulatedCase = 1)))
+        text(Res.string.simulate).assertIsOn()
+
+        goBack()
+        tap(Res.string.simulate_next)
+        send(LinkEvent.Reading(reading.copy(simulatedCase = 2)))
+        tap(Res.string.simulate_previous)
+        tap(Res.string.simulate_end)
+
+        openSettings()
+        tap(Res.string.simulate)
+        text(Res.string.simulate).assertIsOff()
+        send(LinkEvent.Reading(reading))
+        text(Res.string.simulate).assertIsOff()
+        runOnIdle { assertEquals(listOf(1, 2, 1, 0, 0), link.simulated) }
+    }
+
+    @Test
+    fun theSwitchGoesBackIfTheBoardDoesNotSimulate() = app {
+        showReading()
+        openSettings()
+        repeat(7) { version().performClick() }
+        tap(Res.string.simulate)
+        text(Res.string.simulate).assertIsOn()
+        mainClock.advanceTimeBy(6_000) // no answer
+        text(Res.string.simulate).assertIsOff()
+
+        link.simulationError = LinkException(LinkError.FAILED)
+        tap(Res.string.simulate)
+        text(Res.string.simulate).assertIsOff()
+        text(Res.string.simulation_failed).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun changesTheThemeFromTheSettings() = app {
+        showReading()
+        openSettings()
+        text(Res.string.settings_dark_theme).assertIsOff().performClick().assertIsOn()
         assertEquals(true, themeStore.darkTheme)
     }
 
     @Test
     fun startsWithTheSavedTheme() {
         themeStore.darkTheme = true
-        return app { button(Res.string.theme_light).assertIsDisplayed() }
+        return app {
+            showReading()
+            openSettings()
+            text(Res.string.settings_dark_theme).assertIsOn()
+        }
     }
 
     protected fun app(steps: suspend ComposeUiTest.() -> Unit) = runComposeUiTest {
@@ -251,6 +398,29 @@ abstract class AppFlows {
     private suspend fun ComposeUiTest.typeCode(code: String) {
         onNode(hasSetTextAction()).performScrollToIfNeeded().performTextReplacement(code)
         tap(Res.string.code_send)
+    }
+
+    private suspend fun ComposeUiTest.openSettings() {
+        button(Res.string.settings).performScrollToIfNeeded().performClick()
+        waitForIdle()
+    }
+
+    private suspend fun ComposeUiTest.goBack() {
+        button(Res.string.back).performClick()
+        waitForIdle()
+    }
+
+    private suspend fun ComposeUiTest.disconnect() {
+        openSettings()
+        tap(Res.string.disconnect)
+        onNode(hasText(getString(Res.string.disconnect)) and hasAnyAncestor(isDialog())).performClick()
+        waitForIdle()
+    }
+
+    private suspend fun ComposeUiTest.openNameSheet() {
+        openSettings()
+        tap(Res.string.settings_name)
+        text(Res.string.rename).assertIsDisplayed()
     }
 
     private fun ComposeUiTest.find(board: Board) {

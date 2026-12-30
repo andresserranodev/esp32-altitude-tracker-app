@@ -4,9 +4,9 @@ Kotlin Multiplatform app for Android and iOS. It connects to the [ESP32 altitude
 
 > **Notice:** This tool is for information only and does not replace medical judgment. If you have severe symptoms (intense headache, nausea, confusion or shortness of breath at rest), descend immediately.
 
-| Connect | Live readings | Alert details | Dark theme, reconnecting |
-|:---:|:---:|:---:|:---:|
-| <img src="../docs/app-connect.png" width="200" alt="Screen to connect the ESP32"> | <img src="../docs/app-dashboard.png" width="200" alt="Live altitude of 2544 m with a level 2 alert"> | <img src="../docs/app-alert-details.png" width="200" alt="Details of a level 3 alert with emergency signs"> | <img src="../docs/app-dark.png" width="200" alt="Level 4 alert in the dark theme while the app reconnects"> |
+| Connect | Link the first time | Live readings | Alert details | Dark theme, reconnecting |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="../docs/app-connect.png" width="160" alt="Screen to connect the AT-Buddy device, with Buddy walking from the device to the phone"> | <img src="../docs/app-code.png" width="160" alt="Sheet to type the 4-digit code of the device"> | <img src="../docs/app-dashboard.png" width="160" alt="Live altitude of 2544 m with a level 2 alert"> | <img src="../docs/app-alert-details.png" width="160" alt="Details of a level 3 alert with emergency signs"> | <img src="../docs/app-dark.png" width="160" alt="Level 4 alert in the dark theme while the app reconnects"> |
 
 *Screens rendered with sample data.*
 
@@ -27,11 +27,11 @@ cd esp32-altitude-tracker-app/Altitudtracker
 
 Then turn on the ESP32, press **Connect**, allow Bluetooth and choose your board by the name that its display shows when it turns on. The first time, type the code that the display shows. The app remembers the board; **Choose another sensor** changes it. You do not need to pair it in the phone settings. If the connection drops, the app keeps the last values, says that they are not live and reconnects by itself.
 
-**Theme:** the app follows the light or dark theme of the phone. The sun or moon button changes it, and the app remembers the choice.
+**Theme:** the app follows the light or dark theme of the phone. The **Dark theme** switch in **Settings** (the gear in the screen with the readings) changes it, and the app remembers the choice.
 
 Tap the alert card to see its details, the emergency signs and, on a trip from sea level, the travel advice.
 
-**Debug mode:** tap the version label seven times to turn it on, and once more to turn it off. It is off every time the app starts. With it, **Simulate cases**, at the end of the screen, shows sample days on the phone and on the ESP32 display, to see every alert level without travelling. The cases are in `esp32-T-P/demo_cases.h`. The simulation ends with **Back to real readings**, after the last case, when the app disconnects, or after 2 minutes without changing the case.
+**Debug mode:** tap the version seven times, in **Settings**, to turn it on, and once more to turn it off. It is off every time the app starts. With it, the **Simulate cases** switch, in **Settings**, shows sample days on the phone and on the ESP32 display, to see every alert level without travelling. Change the case with **Previous** and **Next** in the readings. The cases are in `esp32-T-P/demo_cases.h`. The simulation ends with the switch or **Back to real readings**, after the last case, when the app disconnects, or after 2 minutes without changing the case.
 
 On Android 11 and earlier, the system requires the location permission and location turned on to search for Bluetooth devices. The app does not use your location.
 
@@ -42,11 +42,16 @@ On Android 11 and earlier, the system requires the location permission and locat
 | `data/SensorPacket.kt` | Decodes the 20-byte message described in `esp32-T-P/ble_packet.h` |
 | `data/LinkProtocol.kt` | Messages that link the phone and rename the board, described in `esp32-T-P/phone_link.h` |
 | `data/BluetoothAltitudeLink.kt` | Search, connection and reconnection, with [Kable](https://github.com/JuulLabs/kable) |
-| `data/Board.kt`, `ui/BoardStore.kt` | The chosen ESP32 and how the phone remembers it |
-| `ui/MonitorViewModel.kt` | Screen state |
+| `data/Board.kt`, `data/BoardStore.kt` | The chosen ESP32 and how the phone remembers it |
+| `platform/` | What Android and iOS do differently: Bluetooth permission and app version |
 | `ui/MonitorScreen.kt` | Chooses the screen: connection, live values or alert details |
-| `ui/ConnectScreen.kt`, `ui/DashboardScreen.kt`, `ui/AlertDetailsScreen.kt` | The three screens |
-| `ui/AppTheme.kt`, `ui/Glass.kt`, `ui/Components.kt` | Colors, type, spacing, background and shared parts |
+| `ui/viewmodel/` | Screen state and the view model that changes it |
+| `ui/connect/` | Connection screen, sheet for the 4-digit code and the Buddy animation |
+| `ui/dashboard/` | Live values |
+| `ui/settings/` | Settings: name of the board, disconnecting, theme, version and simulation |
+| `ui/alert/` | Alert details and the texts of each level |
+| `ui/components/` | Parts shared by the screens: buttons, cards, glass surfaces, background |
+| `ui/theme/` | Colors, type, spacing, and the light or dark choice |
 | `composeResources/` | Texts in English and Spanish, icons (Material Icons, Apache 2.0) and the Inter font (SIL OFL 1.1) |
 
 The screens were designed with [Stitch](https://stitch.google.com), Google's AI design tool. See the [Stitch project](https://stitch.google.com/projects/17325408147378278136). A copy of the original screens is in [`../design/stitch/screens`](../design/stitch/screens).

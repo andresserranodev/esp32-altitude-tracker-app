@@ -1,6 +1,6 @@
 package com.puzzlebench.ai.altitudtracker
 
-import com.puzzlebench.ai.altitudtracker.ui.nextThemeChoice
+import com.puzzlebench.ai.altitudtracker.ui.theme.nextThemeChoice
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

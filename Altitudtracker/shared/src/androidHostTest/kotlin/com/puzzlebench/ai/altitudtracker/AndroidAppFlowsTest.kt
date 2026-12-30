@@ -6,6 +6,7 @@ import android.content.ComponentName
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.performScrollTo
 import org.junit.Before
 import org.junit.runner.RunWith
@@ -15,6 +16,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.test.Test
+import kotlin.test.assertTrue
 
 /** Runs on the computer with Robolectric, without an emulator. */
 @RunWith(RobolectricTestRunner::class)
@@ -32,11 +34,19 @@ class AndroidAppFlowsTest : AppFlows() {
     }
 
     @Test
-    fun usesTheEnglishTexts() = app { text("Connect your ESP32 sensor").assertIsDisplayed() }
+    fun usesTheEnglishTexts() = app { text("Connect your AT\u2011Buddy device").assertIsDisplayed() }
 
     @Test
     @Config(qualifiers = "es-w390dp-h844dp")
-    fun usesTheSpanishTexts() = app { text("Conecta tu sensor ESP32").assertIsDisplayed() }
+    fun usesTheSpanishTexts() = app { text("Conecta tu dispositivo AT\u2011Buddy").assertIsDisplayed() }
+
+    @Test
+    @Config(qualifiers = "es-w390dp-h844dp", fontScale = 2f)
+    fun theLargestTextNeedsNoScrollToConnect() = app {
+        val message = text("Enciende tu dispositivo").getUnclippedBoundsInRoot()
+        val button = text("Conectar").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(message.bottom <= button.top, "The message ends at ${message.bottom}, under the button at ${button.top}")
+    }
 
     @Test
     @Config(qualifiers = "es-w320dp-h568dp", fontScale = 1.8f)

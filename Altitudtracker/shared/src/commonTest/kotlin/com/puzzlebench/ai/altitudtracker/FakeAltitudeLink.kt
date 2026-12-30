@@ -2,9 +2,9 @@ package com.puzzlebench.ai.altitudtracker
 
 import com.puzzlebench.ai.altitudtracker.data.AltitudeLink
 import com.puzzlebench.ai.altitudtracker.data.Board
+import com.puzzlebench.ai.altitudtracker.data.BoardStore
 import com.puzzlebench.ai.altitudtracker.data.LinkEvent
 import com.puzzlebench.ai.altitudtracker.data.LinkException
-import com.puzzlebench.ai.altitudtracker.ui.BoardStore
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.consumeAsFlow

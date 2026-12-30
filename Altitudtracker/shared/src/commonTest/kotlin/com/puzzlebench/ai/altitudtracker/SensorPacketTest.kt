@@ -4,7 +4,7 @@ import com.puzzlebench.ai.altitudtracker.data.AlertLevel
 import com.puzzlebench.ai.altitudtracker.data.SeaLevelAdvice
 import com.puzzlebench.ai.altitudtracker.data.SensorPacket
 import com.puzzlebench.ai.altitudtracker.data.SensorReading
-import com.puzzlebench.ai.altitudtracker.ui.oneDecimal
+import com.puzzlebench.ai.altitudtracker.ui.components.oneDecimal
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

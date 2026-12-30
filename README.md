@@ -12,9 +12,9 @@ A pocket altitude monitor made with an ESP32, and a mobile app for Android and i
 
 ### Mobile app
 
-| Connect | Live readings | Alert details | Dark theme, reconnecting |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/app-connect.png" width="200" alt="Screen to connect the ESP32"> | <img src="docs/app-dashboard.png" width="200" alt="Live altitude of 2544 m with a level 2 alert"> | <img src="docs/app-alert-details.png" width="200" alt="Details of a level 3 alert with emergency signs"> | <img src="docs/app-dark.png" width="200" alt="Level 4 alert in the dark theme while the app reconnects"> |
+| Connect | Link the first time | Live readings | Alert details | Dark theme, reconnecting |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/app-connect.png" width="160" alt="Screen to connect the AT-Buddy device, with Buddy walking from the device to the phone"> | <img src="docs/app-code.png" width="160" alt="Sheet to type the 4-digit code of the device"> | <img src="docs/app-dashboard.png" width="160" alt="Live altitude of 2544 m with a level 2 alert"> | <img src="docs/app-alert-details.png" width="160" alt="Details of a level 3 alert with emergency signs"> | <img src="docs/app-dark.png" width="160" alt="Level 4 alert in the dark theme while the app reconnects"> |
 
 ### Device display
 
@@ -45,6 +45,30 @@ flowchart LR
 ```
 
 The ESP32 calculates the altitude from the air pressure and decides the risk level. The app only shows the result.
+
+### Linking and readings
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant App
+    participant Device as AT-Buddy device
+
+    User->>App: Connect and choose the board
+    App->>Device: Connects over Bluetooth
+    opt Only the first time
+        Device-->>User: Shows a 4-digit code
+        User->>App: Types the code
+        App->>Device: Sends the code
+        Note over Device: Remembers the phone
+    end
+    loop Every second
+        Device-->>App: Temperature, altitude and alert level
+        App-->>User: Shows the reading
+    end
+```
+
+The messages, the reconnection and the time limits are in [Bluetooth link](docs/bluetooth-protocol.md).
 
 ## Hardware
 
@@ -119,7 +143,7 @@ All the texts are in `texts.h`, except the names of the simulated cases, which a
 
 It shows ten sample days that cover every alert level. The altitude label changes to "Simulated" and nothing is recorded.
 
-- In the mobile app, tap the version label seven times to turn on the debug mode. Then press **Simulate cases** and change the case there.
+- In the mobile app, open **Settings** and tap the version seven times to turn on the debug mode. Then turn on **Simulate cases** there, go back to the readings and change the case.
 - Press BOOT once to see the alert details of the case.
 - It ends from the app, by holding BOOT for 1 second, after the last case, when the app disconnects, or after 2 minutes without changing the case.
 
@@ -131,9 +155,9 @@ The [AT-Buddy app](Altitudtracker/README.md) (Android and iOS) connects over Blu
 
 ### Several boards
 
-Each board has its own name, such as `AT-Buddy-F2A`. It shows it on the display for a moment when it turns on, and **Change name** in the app changes it (up to 19 characters, fewer with accents).
+Each board has its own name, such as `AT-Buddy-F2A`. It shows it on the display for a moment when it turns on, and **Settings** (the gear) in the app changes it (up to 19 characters, fewer with accents).
 
-The first time, the app lists the boards nearby. After you choose one, its display shows a random 4-digit code: type it in the app within 90 seconds. The phone needs it only once per board. After that the app connects only to that board, even if others are on. To change it, press **Disconnect** and then **Choose another sensor**.
+The first time, the app lists the boards nearby. After you choose one, its display shows a random 4-digit code: type it in the app within 90 seconds. The phone needs it only once per board. After that the app connects only to that board, even if others are on. To change it, open **Settings**, press **Disconnect** and then **Choose another sensor**.
 
 The ESP32 accepts one phone at a time. A phone that is not linked gets no readings and cannot simulate cases or change the name. Each board remembers the last four linked phones. The code avoids mix-ups, but the data travels without encryption.
 
@@ -202,5 +226,6 @@ c++ -std=c++17 tests/altitude_alert_test.cpp -o /tmp/alert_test && /tmp/alert_te
 | `tests/altitude_alert_test.cpp` | Tests of the rules, run on a computer |
 | `tests/check_texts.py` | Checks that no app text is missing in a language |
 | `check.sh` | Runs all the tests |
+| `docs/bluetooth-protocol.md` | Technical details of the link between the app and the device |
 | `docs/` | Images of this document |
 | `design/` | Original design of the app, made with [Stitch](https://stitch.google.com/projects/17325408147378278136) |
