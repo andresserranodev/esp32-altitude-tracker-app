@@ -204,4 +204,3 @@ c++ -std=c++17 tests/altitude_alert_test.cpp -o /tmp/alert_test && /tmp/alert_te
 | `check.sh` | Runs all the tests |
 | `docs/` | Images of this document |
 | `design/` | Original design of the app, made with [Stitch](https://stitch.google.com/projects/17325408147378278136) |
-| `backup/` | Earlier versions of the program and the app |
