@@ -68,4 +68,11 @@ The risk level is calculated only on the ESP32. The app shows the result.
 
 `AppFlows` uses the whole app like a person: it taps the buttons and checks the screens, with a simulated ESP32. The iOS tests need a Mac with Xcode. `../check.sh` runs everything with short output. The real Bluetooth connection still needs a test with the board.
 
+The Kotlin code follows the style of [ktlint](https://ktlint.github.io/ktlint/), with the rules in `.editorconfig`:
+
+```bash
+./gradlew ktlintCheck    # finds the problems
+./gradlew ktlintFormat   # fixes most of them
+```
+
 The app and the ESP32 tests check the same sample message, so a change in the format of only one side makes a test fail.

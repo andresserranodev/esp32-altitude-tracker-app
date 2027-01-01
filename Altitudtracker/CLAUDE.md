@@ -10,6 +10,7 @@ Kotlin Multiplatform (Compose Multiplatform) app for Android and iOS. It connect
 
 ```bash
 ../check.sh                                                           # everything, short output: run this first after a change
+./gradlew ktlintFormat                                                # fix the Kotlin style; check.sh fails if it is wrong
 ./gradlew :androidApp:installDebug                                    # install on a connected Android phone
 ./gradlew :shared:testAndroidHostTest :shared:iosSimulatorArm64Test   # all tests (Android host + iOS simulator)
 ./gradlew :shared:testAndroidHostTest --tests "*SensorPacketTest"     # single test class (Android host)
@@ -44,5 +45,6 @@ The 20-byte packet format is defined by the ESP32 side in `esp32-T-P/ble_packet.
 ## Build notes
 
 - Dependencies and versions are in `gradle/libs.versions.toml`. The shared module uses the `com.android.kotlin.multiplatform.library` plugin (`android { }` block inside `kotlin { }`), not `com.android.library`.
+- ktlint is applied to every module in the root `build.gradle.kts`, and its rules are in `.editorconfig`. Wildcard imports are allowed only for the generated resources.
 - Configuration cache and build cache are enabled in `gradle.properties`.
 - The git repository `andresserranodev/esp32-altitude-tracker-app` (public) has its root in the parent folder, `..`, and includes the ESP32 program, the tests and the design. `.kotlin/`, `.gradle/`, `build/`, `.idea/` are generated.

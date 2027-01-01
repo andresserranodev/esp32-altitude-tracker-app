@@ -203,7 +203,7 @@ Tonight's altitude is unknown during the day, so the current one is used. The al
 
 ## Tests
 
-One command checks the rules of the ESP32, the texts and the app on Android and iPhone. It needs no board, phone or emulator, and prints only results and failures:
+One command checks the rules of the ESP32, the texts, the Kotlin style and the app on Android and iPhone. It needs no board, phone or emulator, and prints only results and failures:
 
 ```bash
 ./check.sh
