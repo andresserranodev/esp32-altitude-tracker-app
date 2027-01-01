@@ -28,6 +28,14 @@ jobs:
           cache: gradle
       - name: Run the checks
         run: ./check.sh --android
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          report_type: test_results
+          directory: Altitudtracker/shared/build/test-results
+          flags: android
       - name: Build the Android app
         working-directory: Altitudtracker
         run: ./gradlew :androidApp:assembleDebug

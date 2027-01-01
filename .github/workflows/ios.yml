@@ -34,3 +34,11 @@ jobs:
       - name: Run the tests
         working-directory: Altitudtracker
         run: ./gradlew :shared:iosSimulatorArm64Test
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          report_type: test_results
+          directory: Altitudtracker/shared/build/test-results
+          flags: ios
