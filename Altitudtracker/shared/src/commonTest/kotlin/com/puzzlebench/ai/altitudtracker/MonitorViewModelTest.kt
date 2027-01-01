@@ -1,10 +1,10 @@
 package com.puzzlebench.ai.altitudtracker
 
+import com.puzzlebench.ai.altitudtracker.data.AlertLevel
 import com.puzzlebench.ai.altitudtracker.data.Board
 import com.puzzlebench.ai.altitudtracker.data.LinkError
 import com.puzzlebench.ai.altitudtracker.data.LinkEvent
 import com.puzzlebench.ai.altitudtracker.data.LinkException
-import com.puzzlebench.ai.altitudtracker.data.AlertLevel
 import com.puzzlebench.ai.altitudtracker.data.Night
 import com.puzzlebench.ai.altitudtracker.data.SensorPacket
 import com.puzzlebench.ai.altitudtracker.ui.viewmodel.CodeStep

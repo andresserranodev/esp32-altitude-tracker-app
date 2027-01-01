@@ -73,7 +73,11 @@ fun RouteProfile(days: List<Day>, reading: SensorReading, selected: Int, onSelec
                     // The count of the board, because it is the one that changes the alerts.
                     if (reading.simulatedCase == null) {
                         Text(
-                            pluralStringResource(Res.plurals.nights_above, reading.nightsAbove2500, reading.nightsAbove2500),
+                            pluralStringResource(
+                                Res.plurals.nights_above,
+                                reading.nightsAbove2500,
+                                reading.nightsAbove2500,
+                            ),
                             style = MaterialTheme.typography.titleMedium,
                         )
                     }
@@ -92,10 +96,8 @@ fun RouteProfile(days: List<Day>, reading: SensorReading, selected: Int, onSelec
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
                 LegendItem(stringResource(Res.string.day_peak)) {
-                    Box(
-                        Modifier.size(SleepMark)
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.75f), RoundedCornerShape(4.dp)),
-                    )
+                    val color = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f)
+                    Box(Modifier.size(SleepMark).background(color, RoundedCornerShape(4.dp)))
                 }
                 LegendItem(stringResource(Res.string.sleep_altitude)) { Box(Modifier.sleepMark(limit.strong)) }
             }
@@ -122,7 +124,10 @@ private fun Bars(days: List<Day>, selected: Int, limitColor: Color, onSelect: (I
         Modifier.fillMaxWidth().drawBehind {
             val y = (Spacing.xs + ChartHeight * (1 - NIGHT_LIMIT.toFloat() / top)).toPx()
             drawLine(
-                limitColor.copy(alpha = 0.7f), Offset(0f, y), Offset(size.width, y), 1.dp.toPx(),
+                limitColor.copy(alpha = 0.7f),
+                Offset(0f, y),
+                Offset(size.width, y),
+                1.dp.toPx(),
                 pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx())),
             )
         },
@@ -152,8 +157,12 @@ private fun Bar(day: Day, top: Int, selected: Boolean, sleepColor: Color, modifi
     Column(
         modifier.clip(shape)
             .then(
-                if (selected) Modifier.background(scheme.surfaceContainer.copy(alpha = 0.6f))
-                    .border(2.dp, scheme.primary.copy(alpha = 0.4f), shape) else Modifier,
+                if (selected) {
+                    Modifier.background(scheme.surfaceContainer.copy(alpha = 0.6f))
+                        .border(2.dp, scheme.primary.copy(alpha = 0.4f), shape)
+                } else {
+                    Modifier
+                },
             )
             .selectable(selected, onClick = onClick)
             .semantics { contentDescription = description }

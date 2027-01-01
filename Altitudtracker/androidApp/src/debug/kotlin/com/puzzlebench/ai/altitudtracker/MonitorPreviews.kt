@@ -7,9 +7,9 @@ import com.puzzlebench.ai.altitudtracker.data.LinkError
 import com.puzzlebench.ai.altitudtracker.data.Night
 import com.puzzlebench.ai.altitudtracker.data.SeaLevelAdvice
 import com.puzzlebench.ai.altitudtracker.data.SensorReading
+import com.puzzlebench.ai.altitudtracker.platform.utcOffset
 import com.puzzlebench.ai.altitudtracker.ui.MonitorScreen
 import com.puzzlebench.ai.altitudtracker.ui.Page
-import com.puzzlebench.ai.altitudtracker.platform.utcOffset
 import com.puzzlebench.ai.altitudtracker.ui.connect.BuddyScene
 import com.puzzlebench.ai.altitudtracker.ui.history.DeleteNightAlert
 import com.puzzlebench.ai.altitudtracker.ui.history.LevelSheet
@@ -44,7 +44,20 @@ private val board = Board("1", "AT-Buddy-F2A")
 @Composable
 private fun Screen(state: MonitorState, debugEnabled: Boolean = false, page: Page = Page.READINGS) = AppTheme {
     MonitorScreen(
-        state, debugEnabled, onConnect = {}, onSearch = {}, onChoose = {}, onSendCode = {}, onRename = {}, onDisconnect = {}, onSimulate = {}, onRecordNight = {}, onDeleteNight = {}, onChangeNightDate = { _, _ -> }, onVersionTap = {}, onToggleTheme = {},
+        state,
+        debugEnabled,
+        onConnect = {},
+        onSearch = {},
+        onChoose = {},
+        onSendCode = {},
+        onRename = {},
+        onDisconnect = {},
+        onSimulate = {},
+        onRecordNight = {},
+        onDeleteNight = {},
+        onChangeNightDate = { _, _ -> },
+        onVersionTap = {},
+        onToggleTheme = {},
         startPage = page,
     )
 }
@@ -100,8 +113,7 @@ fun HomePreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, home, board 
 
 @ThemePreviews
 @Composable
-fun CautionPreview() =
-    Screen(MonitorState(ConnectionStatus.CONNECTED, vetas.copy(simulatedCase = null), board = board))
+fun CautionPreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, vetas.copy(simulatedCase = null), board = board))
 
 @WholeContentPreviews
 @Composable
@@ -120,7 +132,8 @@ fun CampDetailsPreview() = Screen(MonitorState(ConnectionStatus.CONNECTED, camp,
 @WholeContentPreviews
 @Composable
 fun SeaLevelTripDetailsPreview() = Screen(
-    MonitorState(ConnectionStatus.CONNECTED, vetas.copy(simulatedCase = null), board = board), page = Page.ALERT,
+    MonitorState(ConnectionStatus.CONNECTED, vetas.copy(simulatedCase = null), board = board),
+    page = Page.ALERT,
 )
 
 // History
@@ -147,7 +160,9 @@ fun HistoryPreview() =
 @Composable
 fun HistoryRecordedPreview() = Screen(
     MonitorState(
-        ConnectionStatus.CONNECTED, home, board = board,
+        ConnectionStatus.CONNECTED,
+        home,
+        board = board,
         nights = listOf(nightsAgo(0, 2612, 2541, 2541, AlertLevel.INFO, fromApp = true)) + trip,
     ),
     page = Page.HISTORY,
@@ -157,7 +172,10 @@ fun HistoryRecordedPreview() = Screen(
 @Composable
 fun HistoryCampFailedPreview() = Screen(
     MonitorState(
-        ConnectionStatus.CONNECTED, camp, board = board, nightRequest = NightRequest.FAILED,
+        ConnectionStatus.CONNECTED,
+        camp,
+        board = board,
+        nightRequest = NightRequest.FAILED,
         nights = listOf(nightsAgo(1, 3650, 2800, 2541, AlertLevel.CAUTION)) + trip,
     ),
     page = Page.HISTORY,
@@ -166,7 +184,8 @@ fun HistoryCampFailedPreview() = Screen(
 @WholeContentPreviews
 @Composable
 fun HistoryMissingDatePreview() = Screen(
-    MonitorState(ConnectionStatus.CONNECTED, home, board = board, nights = trip.takeLast(1)), page = Page.HISTORY,
+    MonitorState(ConnectionStatus.CONNECTED, home, board = board, nights = trip.takeLast(1)),
+    page = Page.HISTORY,
 )
 
 @ThemePreviews

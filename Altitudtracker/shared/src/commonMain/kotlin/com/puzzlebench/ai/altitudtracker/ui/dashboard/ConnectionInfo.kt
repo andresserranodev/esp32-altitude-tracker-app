@@ -35,7 +35,12 @@ fun ConnectionInfo(boardName: String?, connected: Boolean, modifier: Modifier) {
         )
         Column {
             if (boardName != null) {
-                Text(boardName, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    boardName,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             Text(
                 stringResource(if (connected) Res.string.status_connected else Res.string.status_reconnecting),

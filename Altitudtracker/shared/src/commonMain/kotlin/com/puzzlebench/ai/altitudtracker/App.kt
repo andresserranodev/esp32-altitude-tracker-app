@@ -25,7 +25,10 @@ fun App(
     themeStore: ThemeStore = rememberThemeStore(),
     showsNoticeAgain: () -> Boolean = ::randomNotice,
     // The iOS tests replace it: they have no application window.
-    systemBars: @Composable (choice: Boolean?, darkTheme: Boolean) -> Unit = { choice, dark -> SystemBarsTheme(choice, dark) },
+    systemBars: @Composable (
+        choice: Boolean?,
+        darkTheme: Boolean,
+    ) -> Unit = { choice, dark -> SystemBarsTheme(choice, dark) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val debugEnabled by viewModel.debugEnabled.collectAsStateWithLifecycle()

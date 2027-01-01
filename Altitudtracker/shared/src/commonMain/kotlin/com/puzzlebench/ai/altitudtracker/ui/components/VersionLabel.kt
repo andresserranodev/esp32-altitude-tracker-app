@@ -19,7 +19,13 @@ fun VersionLabel(onTap: (() -> Unit)? = null) {
     Text(
         stringResource(Res.string.version, appVersion()),
         Modifier.fillMaxWidth()
-            .then(if (onTap == null) Modifier else Modifier.clickable(interactionSource = null, indication = null, onClick = onTap))
+            .then(
+                if (onTap == null) {
+                    Modifier
+                } else {
+                    Modifier.clickable(interactionSource = null, indication = null, onClick = onTap)
+                },
+            )
             .padding(Spacing.md),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,

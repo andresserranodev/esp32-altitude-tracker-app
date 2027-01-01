@@ -56,8 +56,11 @@ class MonitorViewModel(
                 _state.update { state ->
                     val known = state.foundBoards.any { it.id == board.id }
                     state.copy(
-                        foundBoards = if (known) state.foundBoards.map { if (it.id == board.id) board else it }
-                        else state.foundBoards + board,
+                        foundBoards = if (known) {
+                            state.foundBoards.map { if (it.id == board.id) board else it }
+                        } else {
+                            state.foundBoards + board
+                        },
                     )
                 }
             }
@@ -69,13 +72,12 @@ class MonitorViewModel(
         connectTo(board)
     }
 
-    private fun connectTo(board: Board) =
-        start(MonitorState(status = ConnectionStatus.SEARCHING, board = board)) {
-            link.connect(board).collect { event ->
-                if (event is LinkEvent.Linked) boardStore.board = board.copy(name = event.boardName)
-                onEvent(event)
-            }
+    private fun connectTo(board: Board) = start(MonitorState(status = ConnectionStatus.SEARCHING, board = board)) {
+        link.connect(board).collect { event ->
+            if (event is LinkEvent.Linked) boardStore.board = board.copy(name = event.boardName)
+            onEvent(event)
         }
+    }
 
     private fun start(initial: MonitorState, work: suspend () -> Unit) {
         _state.value = initial
@@ -189,8 +191,11 @@ class MonitorViewModel(
     private fun onEvent(event: LinkEvent) = _state.update { state ->
         when (event) {
             LinkEvent.Searching -> state.copy(status = ConnectionStatus.SEARCHING)
+
             LinkEvent.Connecting -> state.copy(status = ConnectionStatus.CONNECTING)
+
             LinkEvent.Connected -> state.copy(status = ConnectionStatus.CONNECTED)
+
             // Without the permission of the board, the old values must not look like its own.
             is LinkEvent.CodeNeeded -> state.copy(
                 status = ConnectionStatus.CONNECTED,
@@ -199,18 +204,23 @@ class MonitorViewModel(
                 nightRequest = null,
                 codeStep = if (event.wrongCode) CodeStep.WRONG else CodeStep.NEEDED,
             )
+
             is LinkEvent.Linked -> state.copy(
                 status = ConnectionStatus.CONNECTED,
                 board = state.board?.copy(name = event.boardName),
                 codeStep = null,
             )
+
             LinkEvent.Reconnecting -> state.copy(status = ConnectionStatus.RECONNECTING)
+
             is LinkEvent.Reading -> state.copy(status = ConnectionStatus.CONNECTED, reading = event.reading)
+
             is LinkEvent.History -> state.copy(
                 nights = event.nights,
                 // After a rejection the same history comes again, and the explanation must stay.
                 nightRequest = state.nightRequest.takeIf { it != NightRequest.SENDING && event.nights == state.nights },
             )
+
             LinkEvent.NightRejected -> state.copy(nightRequest = nightFailure)
         }
     }

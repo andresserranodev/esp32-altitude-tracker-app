@@ -43,24 +43,23 @@ import org.jetbrains.compose.resources.stringResource
  * than the smallest ones. [choices] has the newest date first and is never empty.
  */
 @Composable
-fun NightCalendar(
-    choices: List<Long>,
-    chosen: Long?,
-    dates: NightDates,
-    onChoose: (Long) -> Unit,
-) {
+fun NightCalendar(choices: List<Long>, chosen: Long?, dates: NightDates, onChoose: (Long) -> Unit) {
     var month by rememberSaveable { mutableIntStateOf(monthOf(chosen ?: choices.first())) }
     val firstDay = firstDayOfWeek()
     Column(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            MonthButton(Res.drawable.ic_chevron_left, Res.string.month_previous, month > monthOf(choices.last())) { month-- }
+            MonthButton(Res.drawable.ic_chevron_left, Res.string.month_previous, month > monthOf(choices.last())) {
+                month--
+            }
             Text(
                 localDate(dates.noonOf(firstDateOf(month)), "yMMMM").replaceFirstChar(Char::uppercaseChar),
                 Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
             )
-            MonthButton(Res.drawable.ic_chevron_right, Res.string.month_next, month < monthOf(choices.first())) { month++ }
+            MonthButton(Res.drawable.ic_chevron_right, Res.string.month_next, month < monthOf(choices.first())) {
+                month++
+            }
         }
         // Every date says its weekday to screen readers.
         Row(Modifier.clearAndSetSemantics {}) {

@@ -37,11 +37,7 @@ import com.puzzlebench.ai.altitudtracker.ui.viewmodel.MonitorState
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun ConnectionCard(
-    state: MonitorState,
-    onSearch: () -> Unit,
-    onChoose: (Board) -> Unit,
-) {
+fun ConnectionCard(state: MonitorState, onSearch: () -> Unit, onChoose: (Board) -> Unit) {
     val message = messageFor(state)
     val colors = levelColors(message.tone)
     val busy = state.status != ConnectionStatus.DISCONNECTED
@@ -54,8 +50,15 @@ fun ConnectionCard(
             ) {
                 if (LocalDensity.current.fontScale < LARGE_TEXT) {
                     IconTile(
-                        message.icon, colors.container, colors.onContainer, 56.dp,
-                        if (busy && state.foundBoards.isEmpty() && state.codeStep == null) Modifier.spinning() else Modifier,
+                        message.icon,
+                        colors.container,
+                        colors.onContainer,
+                        56.dp,
+                        if (busy && state.foundBoards.isEmpty() && state.codeStep == null) {
+                            Modifier.spinning()
+                        } else {
+                            Modifier
+                        },
                     )
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.micro)) {
@@ -80,6 +83,10 @@ fun ConnectionCard(
 
 @Composable
 private fun Modifier.spinning(): Modifier {
-    val angle by rememberInfiniteTransition().animateFloat(0f, -360f, infiniteRepeatable(tween(1500, easing = LinearEasing)))
+    val angle by rememberInfiniteTransition().animateFloat(
+        0f,
+        -360f,
+        infiniteRepeatable(tween(1500, easing = LinearEasing)),
+    )
     return graphicsLayer { rotationZ = angle }
 }

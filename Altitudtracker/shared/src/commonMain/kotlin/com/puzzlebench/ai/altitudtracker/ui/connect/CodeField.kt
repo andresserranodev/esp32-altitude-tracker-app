@@ -66,7 +66,13 @@ private fun DigitBox(digit: Char?, next: Boolean, wrong: Boolean, modifier: Modi
         contentColor = scheme.onSurface,
         border = BorderStroke(
             if (next || wrong) 2.dp else 1.dp,
-            if (wrong) scheme.error else if (next) scheme.primary else scheme.outline,
+            if (wrong) {
+                scheme.error
+            } else if (next) {
+                scheme.primary
+            } else {
+                scheme.outline
+            },
         ),
     ) {
         Box(contentAlignment = Alignment.Center) {

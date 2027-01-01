@@ -2,7 +2,11 @@ package com.puzzlebench.ai.altitudtracker.data
 
 /** Risk level calculated by the ESP32. */
 enum class AlertLevel(val code: Int) {
-    OK(1), INFO(2), CAUTION(3), HIGH_RISK(4), CRITICAL(5),
+    OK(1),
+    INFO(2),
+    CAUTION(3),
+    HIGH_RISK(4),
+    CRITICAL(5),
 }
 
 /** Extra advice for a trip from sea level in one day. */

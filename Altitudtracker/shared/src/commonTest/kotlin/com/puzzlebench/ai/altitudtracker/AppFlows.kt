@@ -3,11 +3,10 @@ package com.puzzlebench.ai.altitudtracker
 import altitudtracker.shared.generated.resources.*
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
@@ -23,6 +22,7 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -567,8 +567,12 @@ abstract class AppFlows {
     }
 
     private fun night(hoursAgo: Int, sleep: Int) = Night(
-        recordedAt = Clock.System.now().epochSeconds - hoursAgo * 3600L, sleepAltitude = sleep, maxAltitude = 2612,
-        originAltitude = 2180, level = AlertLevel.INFO, fromApp = true,
+        recordedAt = Clock.System.now().epochSeconds - hoursAgo * 3600L,
+        sleepAltitude = sleep,
+        maxAltitude = 2612,
+        originAltitude = 2180,
+        level = AlertLevel.INFO,
+        fromApp = true,
     )
 
     @Test
@@ -590,7 +594,9 @@ abstract class AppFlows {
     }
 
     protected fun app(steps: suspend ComposeUiTest.() -> Unit) = runComposeUiTest {
-        setContent { App(MonitorViewModel(boardStore, link, time), themeStore, { noticeComesBack }, systemBars = { _, _ -> }) }
+        setContent {
+            App(MonitorViewModel(boardStore, link, time), themeStore, { noticeComesBack }, systemBars = { _, _ -> })
+        }
         steps()
     }
 

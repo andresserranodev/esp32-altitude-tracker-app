@@ -48,10 +48,13 @@ class HistoryReceiver {
         /** More nights are on their way. */
         data object Waiting : Result
         data class Complete(val nights: List<Night>) : Result
+
         /** A night did not arrive. */
         data object Incomplete : Result
+
         /** The board did not record, delete or date the night. */
         data object Rejected : Result
+
         /** The message comes from an incompatible version. */
         data object Unknown : Result
     }

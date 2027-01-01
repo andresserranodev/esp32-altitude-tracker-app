@@ -59,6 +59,9 @@ private fun CodeForm(step: CodeStep, onSendCode: (Int) -> Unit, onCancel: () -> 
         )
     }
     SheetButtons(
-        stringResource(if (checking) Res.string.code_checking else Res.string.code_send), send, enabled = ready, onCancel,
+        stringResource(if (checking) Res.string.code_checking else Res.string.code_send),
+        send,
+        enabled = ready,
+        onCancel,
     )
 }

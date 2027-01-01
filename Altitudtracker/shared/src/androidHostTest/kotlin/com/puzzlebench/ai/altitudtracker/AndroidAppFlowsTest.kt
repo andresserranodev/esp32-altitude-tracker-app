@@ -27,7 +27,10 @@ class AndroidAppFlowsTest : AppFlows() {
     @Before
     fun prepareThePhone() {
         val application: Application = RuntimeEnvironment.getApplication()
-        shadowOf(application).grantPermissions(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+        shadowOf(application).grantPermissions(
+            Manifest.permission.BLUETOOTH_SCAN,
+            Manifest.permission.BLUETOOTH_CONNECT,
+        )
         // The empty activity where Compose shows the app during a test.
         shadowOf(application.packageManager)
             .addActivityIfNotPresent(ComponentName(application, ComponentActivity::class.java))
@@ -45,7 +48,10 @@ class AndroidAppFlowsTest : AppFlows() {
     fun theLargestTextNeedsNoScrollToConnect() = app {
         val message = text("Enciende tu dispositivo").getUnclippedBoundsInRoot()
         val button = text("Conectar").assertIsDisplayed().getUnclippedBoundsInRoot()
-        assertTrue(message.bottom <= button.top, "The message ends at ${message.bottom}, under the button at ${button.top}")
+        assertTrue(
+            message.bottom <= button.top,
+            "The message ends at ${message.bottom}, under the button at ${button.top}",
+        )
     }
 
     @Test

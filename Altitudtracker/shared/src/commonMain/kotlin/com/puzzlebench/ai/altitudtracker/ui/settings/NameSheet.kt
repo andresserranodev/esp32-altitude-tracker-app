@@ -73,10 +73,15 @@ private fun NameForm(current: String, connected: Boolean, onRename: (String) -> 
         },
         modifier = Modifier.fillMaxWidth().focusRequester(focus),
         label = { Text(stringResource(Res.string.name_label)) },
-        supportingText = problem?.let { { Text(stringResource(it), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) } },
+        supportingText = problem?.let {
+            { Text(stringResource(it), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        },
         singleLine = true,
         shape = MaterialTheme.shapes.medium,
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+        keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.Sentences,
+            imeAction = ImeAction.Done,
+        ),
         keyboardActions = KeyboardActions(onDone = { save() }),
     )
     SheetButtons(stringResource(Res.string.save), save, enabled = ready, onClose)

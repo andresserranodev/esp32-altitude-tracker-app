@@ -17,7 +17,11 @@ private const val NOW = 1_767_092_400L
 class HistoryProtocolTest {
     private val receiver = HistoryReceiver()
     private val night = Night(
-        recordedAt = NOW, sleepAltitude = 2560, maxAltitude = 2612, originAltitude = 2541, level = AlertLevel.INFO,
+        recordedAt = NOW,
+        sleepAltitude = 2560,
+        maxAltitude = 2612,
+        originAltitude = 2541,
+        level = AlertLevel.INFO,
         fromApp = false,
     )
 
@@ -32,7 +36,8 @@ class HistoryProtocolTest {
         assertContentEquals(byteArrayOf(1) + time, HistoryProtocol.sync(NOW))
         assertContentEquals(byteArrayOf(2) + time, HistoryProtocol.record(NOW))
         assertContentEquals(
-            byteArrayOf(3) + time + byteArrayOf(1, 0x00, 0x0A) + time, HistoryProtocol.delete(NOW, position = 1, night),
+            byteArrayOf(3) + time + byteArrayOf(1, 0x00, 0x0A) + time,
+            HistoryProtocol.delete(NOW, position = 1, night),
         )
     }
 
@@ -40,7 +45,8 @@ class HistoryProtocolTest {
     fun encodesTheNewDateOfANight() {
         assertContentEquals(
             byteArrayOf(
-                0x04, 0xB0.toByte(), 0xB0.toByte(), 0x53, 0x69, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x5F, 0x52, 0x69,
+                0x04, 0xB0.toByte(), 0xB0.toByte(), 0x53, 0x69, 0x00, 0x00,
+                0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x5F, 0x52, 0x69,
             ),
             HistoryProtocol.changeDate(NOW, 0, night.copy(recordedAt = null), 1_767_005_952, anyOrder = false),
         )

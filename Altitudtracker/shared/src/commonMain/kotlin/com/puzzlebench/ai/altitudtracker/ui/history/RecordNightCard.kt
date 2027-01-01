@@ -51,7 +51,10 @@ fun RecordNightCard(
 
     GlassSurface(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 if (LocalDensity.current.fontScale < LARGE_TEXT) {
                     val scheme = MaterialTheme.colorScheme
                     IconTile(Res.drawable.ic_bedtime, scheme.secondaryContainer, scheme.onSecondaryContainer, 48.dp)
@@ -109,7 +112,10 @@ private fun RecordedBanner(night: Night) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppIcon(Res.drawable.ic_check_circle, size = 18.dp)
-            Text(stringResource(Res.string.recorded_at, night.sleepAltitude), style = MaterialTheme.typography.labelMedium)
+            Text(
+                stringResource(Res.string.recorded_at, night.sleepAltitude),
+                style = MaterialTheme.typography.labelMedium,
+            )
         }
     }
 }

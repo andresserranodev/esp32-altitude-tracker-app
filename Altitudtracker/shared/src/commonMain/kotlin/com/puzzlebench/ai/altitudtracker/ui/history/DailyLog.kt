@@ -28,8 +28,8 @@ import com.puzzlebench.ai.altitudtracker.data.Night
 import com.puzzlebench.ai.altitudtracker.ui.alert.levelTexts
 import com.puzzlebench.ai.altitudtracker.ui.components.AppIcon
 import com.puzzlebench.ai.altitudtracker.ui.components.BodyText
-import com.puzzlebench.ai.altitudtracker.ui.components.PrimaryButton
 import com.puzzlebench.ai.altitudtracker.ui.components.GlassSurface
+import com.puzzlebench.ai.altitudtracker.ui.components.PrimaryButton
 import com.puzzlebench.ai.altitudtracker.ui.components.signedMetres
 import com.puzzlebench.ai.altitudtracker.ui.theme.LARGE_TEXT
 import com.puzzlebench.ai.altitudtracker.ui.theme.Spacing
@@ -74,8 +74,11 @@ fun DailyLog(
         days.forEachIndexed { index, day ->
             if (!day.isToday) DayCard(day, index == selected, { onSelect(index) }, { onExplain(day) }, onEdit)
         }
-        if (nights == null) BodyText(stringResource(Res.string.history_loading))
-        else if (nights.isEmpty()) BodyText(stringResource(Res.string.history_empty))
+        if (nights == null) {
+            BodyText(stringResource(Res.string.history_loading))
+        } else if (nights.isEmpty()) {
+            BodyText(stringResource(Res.string.history_empty))
+        }
     }
 }
 
@@ -90,7 +93,10 @@ private fun DayCard(
     val scheme = MaterialTheme.colorScheme
     val content: @Composable () -> Unit = {
         Column(Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(dayName(day), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 LevelBadge(day.level, onExplain)
             }
@@ -106,7 +112,11 @@ private fun DayCard(
     val modifier = Modifier.fillMaxWidth().semantics { selected = isSelected }
     if (isSelected) {
         GlassSurface(
-            modifier, borderColor = scheme.primary.copy(alpha = 0.6f), raised = true, onClick = onClick, content = content,
+            modifier,
+            borderColor = scheme.primary.copy(alpha = 0.6f),
+            raised = true,
+            onClick = onClick,
+            content = content,
         )
     } else {
         GlassSurface(modifier, onClick = onClick, content = content)
@@ -143,7 +153,10 @@ private fun EditButton(day: String, onClick: () -> Unit) {
 private fun MissingDate(onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Surface(
-        Modifier.fillMaxWidth(), MaterialTheme.shapes.medium, scheme.secondaryContainer, scheme.onSecondaryContainer,
+        Modifier.fillMaxWidth(),
+        MaterialTheme.shapes.medium,
+        scheme.secondaryContainer,
+        scheme.onSecondaryContainer,
     ) {
         Column(Modifier.padding(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             Text(stringResource(Res.string.date_missing), style = MaterialTheme.typography.bodyMedium)
@@ -172,7 +185,10 @@ private fun DayValues(day: Day) {
     } else {
         Column {
             values.forEach { (label, value) ->
-                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     ValueLabel(label, Modifier.weight(1f))
                     Text(value, style = MaterialTheme.typography.bodyLarge)
                 }
@@ -194,10 +210,17 @@ private fun ValueLabel(label: StringResource, modifier: Modifier = Modifier) {
 @Composable
 private fun RecordedFrom(day: Day, modifier: Modifier) {
     val (icon, text) =
-        if (day.fromApp) Res.drawable.ic_smartphone to Res.string.recorded_from_app
-        else Res.drawable.ic_bluetooth_connected to Res.string.recorded_from_board
+        if (day.fromApp) {
+            Res.drawable.ic_smartphone to Res.string.recorded_from_app
+        } else {
+            Res.drawable.ic_bluetooth_connected to Res.string.recorded_from_board
+        }
     val color = MaterialTheme.colorScheme.onSurfaceVariant
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        modifier,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         AppIcon(icon, tint = color, size = 14.dp)
         Text(stringResource(text), style = MaterialTheme.typography.labelMedium, color = color)
     }

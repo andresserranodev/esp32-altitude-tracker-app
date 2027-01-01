@@ -16,17 +16,50 @@ class LevelTexts(
 
 fun levelTexts(level: AlertLevel?): LevelTexts = when (level) {
     AlertLevel.OK ->
-        LevelTexts(Res.drawable.ic_check_circle, Res.string.level_1_title, Res.string.level_1_headline, Res.string.level_1_message)
+        LevelTexts(
+            Res.drawable.ic_check_circle,
+            Res.string.level_1_title,
+            Res.string.level_1_headline,
+            Res.string.level_1_message,
+        )
+
     AlertLevel.INFO ->
-        LevelTexts(Res.drawable.ic_info, Res.string.level_2_title, Res.string.level_2_headline, Res.string.level_2_message)
+        LevelTexts(
+            Res.drawable.ic_info,
+            Res.string.level_2_title,
+            Res.string.level_2_headline,
+            Res.string.level_2_message,
+        )
+
     AlertLevel.CAUTION ->
-        LevelTexts(Res.drawable.ic_warning, Res.string.level_3_title, Res.string.level_3_headline, Res.string.level_3_message)
+        LevelTexts(
+            Res.drawable.ic_warning,
+            Res.string.level_3_title,
+            Res.string.level_3_headline,
+            Res.string.level_3_message,
+        )
+
     AlertLevel.HIGH_RISK ->
-        LevelTexts(Res.drawable.ic_error, Res.string.level_4_title, Res.string.level_4_headline, Res.string.level_4_message)
+        LevelTexts(
+            Res.drawable.ic_error,
+            Res.string.level_4_title,
+            Res.string.level_4_headline,
+            Res.string.level_4_message,
+        )
+
     AlertLevel.CRITICAL ->
-        LevelTexts(Res.drawable.ic_report, Res.string.level_5_title, Res.string.level_5_headline, Res.string.level_5_message)
+        LevelTexts(
+            Res.drawable.ic_report,
+            Res.string.level_5_title,
+            Res.string.level_5_headline,
+            Res.string.level_5_message,
+        )
+
     null -> LevelTexts(
-        Res.drawable.ic_help, Res.string.level_unknown_title, Res.string.level_unknown_headline, Res.string.level_unknown_message,
+        Res.drawable.ic_help,
+        Res.string.level_unknown_title,
+        Res.string.level_unknown_headline,
+        Res.string.level_unknown_message,
     )
 }
 

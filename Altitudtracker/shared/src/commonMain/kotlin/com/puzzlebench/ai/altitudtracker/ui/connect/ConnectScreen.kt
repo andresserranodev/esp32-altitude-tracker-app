@@ -62,7 +62,11 @@ fun ConnectScreen(
         ) {
             val scheme = MaterialTheme.colorScheme
             IconTile(Res.drawable.ic_terrain, scheme.surface.copy(alpha = 0.8f), scheme.primary, 40.dp)
-            Text(stringResource(Res.string.app_title), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(Res.string.app_title),
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium,
+            )
         }
         // The most useful comes first, because with large text only the start fits: what to do now, and
         // then what the app is for. The main button stays in view below, without scrolling.

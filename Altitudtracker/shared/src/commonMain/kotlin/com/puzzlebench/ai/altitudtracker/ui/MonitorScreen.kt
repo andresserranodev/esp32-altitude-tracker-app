@@ -101,22 +101,48 @@ fun MonitorScreen(
             val reading = shown.state.reading
             when {
                 shown.page == null || reading == null -> ConnectScreen(
-                    shown.state, onConnect, onSearch, onChoose, onSendCode, onDisconnect,
+                    shown.state,
+                    onConnect,
+                    onSearch,
+                    onChoose,
+                    onSendCode,
+                    onDisconnect,
                 )
+
                 shown.page == Page.ALERT -> AlertDetailsScreen(
                     reading,
                     connected = shown.state.status == ConnectionStatus.CONNECTED,
                     onCloseNotice = closeNotice,
                     onBack = goBack,
                 )
+
                 shown.page == Page.HISTORY -> HistoryScreen(
-                    reading, shown.state, debugEnabled, closeNotice, goBack, onRecordNight, onDeleteNight, onChangeNightDate,
+                    reading,
+                    shown.state,
+                    debugEnabled,
+                    closeNotice,
+                    goBack,
+                    onRecordNight,
+                    onDeleteNight,
+                    onChangeNightDate,
                 )
+
                 shown.page == Page.SETTINGS -> SettingsScreen(
-                    shown.state, debugEnabled, goBack, onRename, onDisconnect, onSimulate, onToggleTheme, onVersionTap,
+                    shown.state,
+                    debugEnabled,
+                    goBack,
+                    onRename,
+                    onDisconnect,
+                    onSimulate,
+                    onToggleTheme,
+                    onVersionTap,
                 )
+
                 else -> DashboardScreen(
-                    reading, shown.state, dashboardScroll, closeNotice,
+                    reading,
+                    shown.state,
+                    dashboardScroll,
+                    closeNotice,
                     onOpenAlert = { page = Page.ALERT },
                     onOpenHistory = { page = Page.HISTORY },
                     onOpenSettings = { page = Page.SETTINGS },

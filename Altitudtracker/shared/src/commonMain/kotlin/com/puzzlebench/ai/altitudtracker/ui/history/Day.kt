@@ -35,15 +35,19 @@ fun byDate(nights: List<Night>): List<Night> {
 
 /** The newest first. A simulated reading or one without altitude says nothing about today. */
 fun daysOf(reading: SensorReading, nights: List<Night>, now: Long): List<Day> {
-    val today = if (reading.altitude == null || reading.simulatedCase != null) null else Day(
-        time = now,
-        isToday = true,
-        peak = reading.maxAltitude,
-        sleep = null,
-        ascent = reading.originAltitude?.let { reading.maxAltitude - it },
-        level = reading.level,
-        fromApp = false,
-    )
+    val today = if (reading.altitude == null || reading.simulatedCase != null) {
+        null
+    } else {
+        Day(
+            time = now,
+            isToday = true,
+            peak = reading.maxAltitude,
+            sleep = null,
+            ascent = reading.originAltitude?.let { reading.maxAltitude - it },
+            level = reading.level,
+            fromApp = false,
+        )
+    }
     return listOfNotNull(today) + byDate(nights).map { night ->
         Day(
             time = night.beganAt,
@@ -59,14 +63,19 @@ fun daysOf(reading: SensorReading, nights: List<Night>, now: Long): List<Day> {
 }
 
 @Composable
-fun dayName(day: Day): String =
-    if (day.isToday && day.time != null) stringResource(Res.string.today, localDate(day.time, "dMMM")) else dateName(day.time)
+fun dayName(day: Day): String = if (day.isToday && day.time != null) {
+    stringResource(Res.string.today, localDate(day.time, "dMMM"))
+} else {
+    dateName(day.time)
+}
 
 @Composable
 fun nightName(night: Night): String = dateName(night.beganAt)
 
 @Composable
-private fun dateName(time: Long?): String =
-    if (time == null) stringResource(Res.string.date_unknown)
+private fun dateName(time: Long?): String = if (time == null) {
+    stringResource(Res.string.date_unknown)
+} else {
     // Spanish writes the days in lower case, but here the name is a title.
-    else localDate(time, "EEEdMMM").replaceFirstChar(Char::uppercaseChar)
+    localDate(time, "EEEdMMM").replaceFirstChar(Char::uppercaseChar)
+}
