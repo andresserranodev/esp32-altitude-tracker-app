@@ -1,4 +1,4 @@
-name: CI
+name: Android
 
 on:
   push:
@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  checks:
-    name: ESP32 rules, texts, Kotlin style and Android
+  android:
+    name: Android, Kotlin style, texts and ESP32 rules
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -31,23 +31,3 @@ jobs:
       - name: Build the Android app
         working-directory: Altitudtracker
         run: ./gradlew :androidApp:assembleDebug
-
-  ios:
-    name: iPhone tests
-    runs-on: macos-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
-        with:
-          distribution: zulu
-          java-version: 21
-          cache: gradle
-      - name: Keep the Kotlin/Native compiler
-        uses: actions/cache@v6
-        with:
-          path: ~/.konan
-          key: konan-${{ runner.os }}-${{ hashFiles('Altitudtracker/gradle/libs.versions.toml') }}
-      - name: Run the tests
-        working-directory: Altitudtracker
-        run: ./gradlew :shared:iosSimulatorArm64Test
