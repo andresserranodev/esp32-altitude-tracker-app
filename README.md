@@ -1,5 +1,7 @@
 # Altitude and Temperature Monitor
 
+[![CodeFactor](https://www.codefactor.io/repository/github/andresserranodev/esp32-altitude-tracker-app/badge)](https://www.codefactor.io/repository/github/andresserranodev/esp32-altitude-tracker-app)
+
 A pocket altitude monitor made with an ESP32, and a mobile app for Android and iOS. It measures the temperature and the altitude, and warns about abrupt ascents that can cause acute mountain sickness, based on where you slept and how high you went.
 
 - **The device** shows the readings and a risk icon on a 0.96" OLED. It works on its own, without a phone or internet.

@@ -39,7 +39,7 @@ object HistoryProtocol {
 
     private fun request(type: Byte, time: Long) = byteArrayOf(type) + littleEndian(time, 4)
 
-    private fun littleEndian(value: Long, size: Int) = ByteArray(size) { (value shr (8 * it)).toByte() }
+    private fun littleEndian(value: Long, size: Int) = ByteArray(size) { (value shr 8 * it).toByte() }
 }
 
 /** Joins the nights, which arrive one by one, the newest first. */
