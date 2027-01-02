@@ -377,26 +377,36 @@ bool canRecordFromApp() {
          !nightHistory.hasRecentNight(uptimeSeconds());
 }
 
+bool recordFromApp() {
+  if (!canRecordFromApp()) return false;
+  if (storeNight(true)) return true;
+  deleteNight(nightHistory.saved.count - 1);  // it would be lost with the next power cut
+  return false;
+}
+
+bool deleteFromApp(const uint8_t *request) {
+  const int index = nightHistory.find(request);
+  return demoIndex < 0 && index >= 0 && deleteNight(index);
+}
+
+// Returns false if the night could not be recorded, deleted or dated.
+bool applyHistoryRequest(const uint8_t *request) {
+  switch (request[0]) {
+    case REQUEST_RECORD: return recordFromApp();
+    case REQUEST_DELETE: return deleteFromApp(request);
+    case REQUEST_DATE:
+    case REQUEST_ANY_DATE: return nightHistory.changeDate(request, uptimeSeconds()) && saveNights();
+    default: return true;  // it only asks for the history
+  }
+}
+
 // Records, deletes or dates a night for the app, and sends it the history.
 void handleHistoryRequest() {
   uint8_t request[DATE_REQUEST_SIZE];
   if (!bleLink.takeHistoryRequest(request)) return;
   if (nightHistory.setClock(requestTime(request), uptimeSeconds())) saveNights();
 
-  bool done = true;
-  if (request[0] == REQUEST_RECORD) {
-    done = canRecordFromApp();
-    if (done && !storeNight(true)) {
-      deleteNight(nightHistory.saved.count - 1);  // it would be lost with the next power cut
-      done = false;
-    }
-  } else if (request[0] == REQUEST_DELETE) {
-    const int index = nightHistory.find(request);
-    done = demoIndex < 0 && index >= 0 && deleteNight(index);
-  } else if (request[0] == REQUEST_DATE || request[0] == REQUEST_ANY_DATE) {
-    done = nightHistory.changeDate(request, uptimeSeconds()) && saveNights();
-  }
-  if (!done) {
+  if (!applyHistoryRequest(request)) {
     const uint8_t answer[] = {HISTORY_REJECTED};
     bleLink.sendHistory(answer, sizeof(answer));
   } else if (request[0] == REQUEST_RECORD || request[0] == REQUEST_DELETE) {

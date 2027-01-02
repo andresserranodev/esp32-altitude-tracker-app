@@ -45,7 +45,10 @@ fun Conditions(reading: SensorReading) {
 private fun ConditionCard(label: StringResource, value: String, icon: DrawableResource, modifier: Modifier) {
     GlassSurface(modifier.semantics(mergeDescendants = true) {}) {
         Column(Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     stringResource(label),
                     Modifier.weight(1f),

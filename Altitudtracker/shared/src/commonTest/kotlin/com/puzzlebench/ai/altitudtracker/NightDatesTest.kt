@@ -62,7 +62,8 @@ class NightDatesTest {
     fun ordersTheNightsByDateAndKeepsThePlaceOfTheOthers() {
         val nights = listOf(night(at(7, TODAY - 9)), night(null), night(at(7, TODAY)), night(at(7, TODAY - 3)))
         assertEquals(
-            listOf(at(7, TODAY), null, at(7, TODAY - 3), at(7, TODAY - 9)), byDate(nights).map { it.recordedAt },
+            listOf(at(7, TODAY), null, at(7, TODAY - 3), at(7, TODAY - 9)),
+            byDate(nights).map { it.recordedAt },
         )
     }
 

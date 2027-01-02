@@ -113,8 +113,20 @@ private fun DrawScope.drawLinking(time: Float) {
         else -> mix(WALK_TO, PhoneCenter.x, jumpIn)
     }
     for (x in 54..142 step 11) { // the road lights up behind Buddy
-        val lit = if (time < JUMP_OUT) linked else if (x < buddyX) 1f else 0f
-        drawLine(Amber.copy(alpha = 0.3f + 0.7f * lit), Offset(x.toFloat(), 94f), Offset(x + 5f, 94f), 1.6f, StrokeCap.Round)
+        val lit = if (time < JUMP_OUT) {
+            linked
+        } else if (x < buddyX) {
+            1f
+        } else {
+            0f
+        }
+        drawLine(
+            Amber.copy(alpha = 0.3f + 0.7f * lit),
+            Offset(x.toFloat(), 94f),
+            Offset(x + 5f, 94f),
+            1.6f,
+            StrokeCap.Round,
+        )
     }
 
     drawDevice(signal = time.part(0f, WALK))
@@ -183,14 +195,20 @@ private fun DrawScope.drawDevice(signal: Float) {
         for (wave in 0..1) { // Bluetooth waves
             val radius = 6 + 7 * wave + 5 * signal
             drawArc(
-                Color.White.copy(alpha = 1 - signal), -130f, 80f, false,
-                Offset(DeviceCenter.x - radius, corner.y - radius), Size(2 * radius, 2 * radius), style = line(1.8f),
+                Color.White.copy(alpha = 1 - signal),
+                -130f,
+                80f,
+                false,
+                Offset(DeviceCenter.x - radius, corner.y - radius),
+                Size(2 * radius, 2 * radius),
+                style = line(1.8f),
             )
         }
     }
     drawRoundRect(Case, corner, Size(36f, 28f), CornerRadius(5f))
     drawRoundRect(Color(0xFF0B1114), corner + Offset(4f, 4f), Size(28f, 15f), CornerRadius(2f))
-    withTransform({ // the display shows Buddy at home
+    withTransform({
+        // the display shows Buddy at home
         translate(DeviceCenter.x, corner.y + 17)
         scale(0.27f, 0.27f, Offset.Zero)
     }) {
@@ -207,7 +225,13 @@ private fun DrawScope.drawPhone(linked: Float, buddy: Float) {
     val screen = corner + Offset(2.5f, 2.5f)
     drawRoundRect(Night, screen, Size(27f, 55f), CornerRadius(4f))
     drawRoundRect(Leg.copy(alpha = linked), screen, Size(27f, 55f), CornerRadius(4f))
-    drawLine(Case, Offset(PhoneCenter.x - 4, screen.y + 3.5f), Offset(PhoneCenter.x + 4, screen.y + 3.5f), 2f, StrokeCap.Round)
+    drawLine(
+        Case,
+        Offset(PhoneCenter.x - 4, screen.y + 3.5f),
+        Offset(PhoneCenter.x + 4, screen.y + 3.5f),
+        2f,
+        StrokeCap.Round,
+    )
     if (buddy == 0f) return
     drawBuddy(PhoneCenter.x, PhoneCenter.y + 8, SCALE_IN_PHONE * buddy, 0f, legs = false)
     withTransform({

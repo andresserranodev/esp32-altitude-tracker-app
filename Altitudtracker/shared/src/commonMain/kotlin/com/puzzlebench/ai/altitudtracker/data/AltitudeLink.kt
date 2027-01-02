@@ -6,6 +6,7 @@ sealed interface LinkEvent {
     data object Searching : LinkEvent
     data object Connecting : LinkEvent
     data object Connected : LinkEvent
+
     /** The board does not know this phone: it shows a code that the person must type. */
     data class CodeNeeded(val wrongCode: Boolean) : LinkEvent
 

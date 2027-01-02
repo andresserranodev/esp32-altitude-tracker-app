@@ -16,11 +16,23 @@ fun SimulationControls(case: Int, enabled: Boolean, onSimulate: (case: Int) -> U
     SectionCard(stringResource(Res.string.simulated, case)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             GlassButton(
-                stringResource(Res.string.simulate_previous), { onSimulate(case - 1) }, Modifier.weight(1f),
+                stringResource(Res.string.simulate_previous),
+                { onSimulate(case - 1) },
+                Modifier.weight(1f),
                 enabled = enabled && case > 1,
             )
-            GlassButton(stringResource(Res.string.simulate_next), { onSimulate(case + 1) }, Modifier.weight(1f), enabled = enabled)
+            GlassButton(
+                stringResource(Res.string.simulate_next),
+                { onSimulate(case + 1) },
+                Modifier.weight(1f),
+                enabled = enabled,
+            )
         }
-        GlassButton(stringResource(Res.string.simulate_end), { onSimulate(0) }, Modifier.fillMaxWidth(), enabled = enabled)
+        GlassButton(
+            stringResource(Res.string.simulate_end),
+            { onSimulate(0) },
+            Modifier.fillMaxWidth(),
+            enabled = enabled,
+        )
     }
 }

@@ -30,8 +30,11 @@ fun History(reading: SensorReading) {
         )
         HistoryCard(
             Res.string.max_today,
-            if (reading.altitude == null) stringResource(Res.string.value_unknown)
-            else stringResource(Res.string.value_metres, reading.maxAltitude),
+            if (reading.altitude == null) {
+                stringResource(Res.string.value_unknown)
+            } else {
+                stringResource(Res.string.value_metres, reading.maxAltitude)
+            },
             it,
         )
     }

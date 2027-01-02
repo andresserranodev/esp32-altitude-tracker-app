@@ -124,8 +124,11 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
                 codePending = answer.status != LinkAnswer.Status.READY
                 accepted.value = !codePending
                 send(
-                    if (codePending) LinkEvent.CodeNeeded(answer.status == LinkAnswer.Status.WRONG_CODE)
-                    else LinkEvent.Linked(answer.boardName),
+                    if (codePending) {
+                        LinkEvent.CodeNeeded(answer.status == LinkAnswer.Status.WRONG_CODE)
+                    } else {
+                        LinkEvent.Linked(answer.boardName)
+                    },
                 )
             }
         }
@@ -141,12 +144,16 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
             peripheral.observe(characteristicOf(SERVICE, HISTORY)) { listening.value = true }.collect { bytes ->
                 when (val result = receiver.receive(bytes)) {
                     HistoryReceiver.Result.Waiting -> Unit
+
                     is HistoryReceiver.Result.Complete -> {
                         retries = 0
                         send(LinkEvent.History(result.nights))
                     }
+
                     HistoryReceiver.Result.Incomplete -> if (retries++ < HISTORY_RETRIES) requestHistory()
+
                     HistoryReceiver.Result.Rejected -> send(LinkEvent.NightRejected)
+
                     HistoryReceiver.Result.Unknown -> throw LinkException(LinkError.INCOMPATIBLE)
                 }
             }
@@ -187,6 +194,7 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
 
     private fun Throwable.toLinkException(): Throwable = when (this) {
         is CancellationException, is LinkException -> this
+
         is UnmetRequirementException -> LinkException(
             when (reason) {
                 UnmetRequirementReason.BluetoothDisabled -> LinkError.BLUETOOTH_OFF
@@ -194,6 +202,7 @@ class BluetoothAltitudeLink(private val phoneKey: ByteArray) : AltitudeLink {
             },
             this,
         )
+
         else -> {
             // A board with an old program does not have every characteristic.
             val oldProgram = generateSequence(this) { it.cause }.any { it is NoSuchElementException }

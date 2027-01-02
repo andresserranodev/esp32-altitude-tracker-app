@@ -38,7 +38,11 @@ fun DisconnectAlert(onDisconnect: () -> Unit, onCancel: () -> Unit) {
             )
         },
         confirmButton = {
-            Button(onDisconnect, Modifier.defaultMinSize(minHeight = Spacing.touch), shape = MaterialTheme.shapes.medium) {
+            Button(
+                onDisconnect,
+                Modifier.defaultMinSize(minHeight = Spacing.touch),
+                shape = MaterialTheme.shapes.medium,
+            ) {
                 Text(stringResource(Res.string.disconnect), style = MaterialTheme.typography.labelLarge)
             }
         },

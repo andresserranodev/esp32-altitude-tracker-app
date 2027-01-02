@@ -76,7 +76,9 @@ fun HistoryScreen(
         RecordNightCard(reading, state, connected, now, onRecordNight) { toDelete = it }
         if (state.nightRequest == NightRequest.EDIT_FAILED) ErrorCard(stringResource(Res.string.edit_failed))
         DailyLog(
-            days, state.nights, selected,
+            days,
+            state.nights,
+            selected,
             onSelect = { selected = it },
             onExplain = {
                 explained = it
@@ -109,7 +111,8 @@ fun HistoryScreen(
     }
     toDelete?.let { night ->
         DeleteNightAlert(
-            night, canDelete,
+            night,
+            canDelete,
             onDelete = {
                 toDelete = null
                 onDeleteNight(night)

@@ -30,7 +30,9 @@ fun GlassIconButton(icon: DrawableResource, description: String, onClick: () -> 
         shape = MaterialTheme.shapes.medium,
         onClick = onClick,
     ) {
-        Box(Modifier.semantics { contentDescription = description }, contentAlignment = Alignment.Center) { AppIcon(icon) }
+        Box(Modifier.semantics { contentDescription = description }, contentAlignment = Alignment.Center) {
+            AppIcon(icon)
+        }
     }
 }
 

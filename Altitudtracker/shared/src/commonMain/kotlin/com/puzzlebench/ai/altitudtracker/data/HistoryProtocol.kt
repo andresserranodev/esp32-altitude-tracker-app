@@ -39,7 +39,7 @@ object HistoryProtocol {
 
     private fun request(type: Byte, time: Long) = byteArrayOf(type) + littleEndian(time, 4)
 
-    private fun littleEndian(value: Long, size: Int) = ByteArray(size) { (value shr (8 * it)).toByte() }
+    private fun littleEndian(value: Long, size: Int) = ByteArray(size) { (value shr 8 * it).toByte() }
 }
 
 /** Joins the nights, which arrive one by one, the newest first. */
@@ -48,10 +48,13 @@ class HistoryReceiver {
         /** More nights are on their way. */
         data object Waiting : Result
         data class Complete(val nights: List<Night>) : Result
+
         /** A night did not arrive. */
         data object Incomplete : Result
+
         /** The board did not record, delete or date the night. */
         data object Rejected : Result
+
         /** The message comes from an incompatible version. */
         data object Unknown : Result
     }

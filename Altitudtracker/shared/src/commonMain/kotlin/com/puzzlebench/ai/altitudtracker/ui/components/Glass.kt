@@ -55,7 +55,12 @@ fun GlassSurface(
                 onClick,
                 // Here and not in [modifier], so that screen readers find one button and not two.
                 Modifier.semantics { role = Role.Button },
-                enabled, shape, color, contentColor, border = border, content = content,
+                enabled,
+                shape,
+                color,
+                contentColor,
+                border = border,
+                content = content,
             )
         }
     }
@@ -84,6 +89,11 @@ fun IconTile(icon: DrawableResource, container: Color, content: Color, size: Dp,
 
 /** Decorative icon: the text next to it already says the same. */
 @Composable
-fun AppIcon(icon: DrawableResource, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current, size: Dp = 24.dp) {
+fun AppIcon(
+    icon: DrawableResource,
+    modifier: Modifier = Modifier,
+    tint: Color = LocalContentColor.current,
+    size: Dp = 24.dp,
+) {
     Icon(painterResource(icon), contentDescription = null, modifier = modifier.size(size), tint = tint)
 }

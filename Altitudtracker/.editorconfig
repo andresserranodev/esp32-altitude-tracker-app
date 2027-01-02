@@ -1,0 +1,14 @@
+root = true
+
+[*.{kt,kts}]
+charset = utf-8
+end_of_line = lf
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+max_line_length = 120
+ktlint_code_style = intellij_idea
+# Composables are named like types.
+ktlint_function_naming_ignore_when_annotated_with = Composable
+# The generated texts and images are imported together.
+ij_kotlin_packages_to_use_import_on_demand = altitudtracker.shared.generated.resources.*

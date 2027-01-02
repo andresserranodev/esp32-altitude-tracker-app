@@ -53,7 +53,11 @@ private val contours = listOf(
 fun AmbientBackground(glow: Color, content: @Composable BoxScope.() -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val dark = isDarkTheme
-    val bottom = if (dark) scheme.surfaceContainer else scheme.secondaryContainer.copy(alpha = 0.4f).compositeOver(scheme.background)
+    val bottom = if (dark) {
+        scheme.surfaceContainer
+    } else {
+        scheme.secondaryContainer.copy(alpha = 0.4f).compositeOver(scheme.background)
+    }
     val light by animateColorAsState(glow.copy(alpha = 0.2f), tween(500))
     val line = scheme.primary.copy(alpha = if (dark) 0.15f else 0.09f)
     val hill = line.copy(alpha = line.alpha * 0.35f)
@@ -81,7 +85,11 @@ private fun DrawScope.stretched(path: Path) = Path().apply {
 
 private fun DrawScope.drawContour(contour: Contour, color: Color) {
     val dash = if (contour.dashed) PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 8.dp.toPx())) else null
-    drawPath(stretched(contour.path), color, style = Stroke(contour.width.toPx(), cap = StrokeCap.Round, pathEffect = dash))
+    drawPath(
+        stretched(contour.path),
+        color,
+        style = Stroke(contour.width.toPx(), cap = StrokeCap.Round, pathEffect = dash),
+    )
 }
 
 /** It fades little by little, like a blurred circle, so that no edge is seen. */

@@ -46,7 +46,9 @@ fun AlertScaffold(
     Column(modifier.fillMaxSize()) {
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll)
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                ),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(
@@ -62,7 +64,11 @@ fun AlertScaffold(
                 content()
             }
         }
-        if (onCloseNotice != null) Disclaimer(onCloseNotice) else Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.systemBars))
+        if (onCloseNotice != null) {
+            Disclaimer(onCloseNotice)
+        } else {
+            Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.systemBars))
+        }
     }
 }
 

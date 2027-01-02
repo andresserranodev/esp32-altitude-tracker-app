@@ -34,7 +34,9 @@ class NightDates(private val now: Long, private val utcOffset: (Long) -> Long) {
         val first = older?.let { dateOf(it - Night.GAP_SECONDS) } ?: Long.MIN_VALUE
         return generateSequence(last) { it - 1 }.take(SHOWN_DATES).takeWhile { it >= first }
             // On the same date as another night, the order depends on the hour.
-            .filter { date -> recordedAt(date).let { (newer == null || it <= newer) && (older == null || it >= older) } }
+            .filter { date ->
+                recordedAt(date).let { (newer == null || it <= newer) && (older == null || it >= older) }
+            }
             .toList()
     }
 }

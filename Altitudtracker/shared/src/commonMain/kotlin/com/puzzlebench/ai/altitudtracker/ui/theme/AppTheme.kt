@@ -172,30 +172,40 @@ fun levelColors(level: AlertLevel?): LevelColors {
     val dark = isDarkTheme
     return when (level) {
         AlertLevel.OK -> LevelColors(
-            Color(0xFF15803D), Color.White,
+            Color(0xFF15803D),
+            Color.White,
             if (dark) Color(0xFF0F3822) else Color(0xFFDCFCE7),
             if (dark) Color(0xFFBBF7D0) else Color(0xFF14532D),
         )
+
         AlertLevel.INFO -> LevelColors(
-            Color(0xFF0369A1), Color.White,
+            Color(0xFF0369A1),
+            Color.White,
             if (dark) Color(0xFF0C354F) else Color(0xFFE0F2FE),
             if (dark) Color(0xFFBAE6FD) else Color(0xFF0C4A6E),
         )
+
         AlertLevel.CAUTION -> LevelColors(
-            Color(0xFFEAB308), Color(0xFF1C1917),
+            Color(0xFFEAB308),
+            Color(0xFF1C1917),
             if (dark) Color(0xFF3F2E07) else Color(0xFFFEF9C3),
             if (dark) Color(0xFFFEF08A) else Color(0xFF713F12),
         )
+
         AlertLevel.HIGH_RISK -> LevelColors(
-            Color(0xFFC2410C), Color.White,
+            Color(0xFFC2410C),
+            Color.White,
             if (dark) Color(0xFF4A1E08) else Color(0xFFFFEDD5),
             if (dark) Color(0xFFFED7AA) else Color(0xFF7C2D12),
         )
+
         AlertLevel.CRITICAL -> LevelColors(
-            Color(0xFFB91C1C), Color.White,
+            Color(0xFFB91C1C),
+            Color.White,
             if (dark) Color(0xFF4C1014) else Color(0xFFFEE2E2),
             if (dark) Color(0xFFFECACA) else Color(0xFF7F1D1D),
         )
+
         null -> with(MaterialTheme.colorScheme) {
             LevelColors(secondary, onSecondary, secondaryContainer, onSecondaryContainer)
         }

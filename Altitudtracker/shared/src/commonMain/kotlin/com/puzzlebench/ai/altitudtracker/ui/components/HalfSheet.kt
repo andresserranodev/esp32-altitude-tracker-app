@@ -98,16 +98,22 @@ fun HalfSheet(
                 .background(Color.Black.copy(alpha = 0.5f))
                 // Always here, to keep the taps away from the screen below.
                 .pointerInput(closesOnTapOutside, onClose) { detectTapGestures { if (closesOnTapOutside) onClose() } }
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                ),
             contentAlignment = Alignment.BottomCenter,
         ) {
             var dragged by remember { mutableFloatStateOf(0f) }
             val dragToClose = with(LocalDensity.current) { DragToClose.toPx() }
             Surface(
                 Modifier.widthIn(max = MaxContentWidth).fillMaxWidth()
-                    .semantics { // screen readers announce the sheet and can close it with their own gesture
+                    .semantics {
+                        // screen readers announce the sheet and can close it with their own gesture
                         paneTitle = title
-                        dismiss { onClose(); true }
+                        dismiss {
+                            onClose()
+                            true
+                        }
                     }
                     .animateEnterExit(slideInVertically { it }, slideOutVertically { it })
                     .offset { IntOffset(0, dragged.roundToInt()) }
@@ -116,13 +122,19 @@ fun HalfSheet(
                         rememberDraggableState { dragged = (dragged + it).coerceAtLeast(0f) },
                         Orientation.Vertical,
                         onDragStopped = {
-                            if (dragged > dragToClose) onClose() else animate(dragged, 0f) { value, _ -> dragged = value }
+                            if (dragged > dragToClose) {
+                                onClose()
+                            } else {
+                                animate(dragged, 0f) { value, _ -> dragged = value }
+                            }
                         },
                     ),
                 shape = MaterialTheme.shapes.large.copy(bottomStart = CornerSize(0.dp), bottomEnd = CornerSize(0.dp)),
                 color = MaterialTheme.colorScheme.surface,
             ) {
-                BoxWithConstraints(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) {
+                BoxWithConstraints(
+                    Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
+                ) {
                     SheetLayout(short = maxHeight < ShortSheet, icon, title, subtitle, text, onClose, content)
                 }
             }
@@ -153,10 +165,19 @@ private fun SheetLayout(
         Box(Modifier.size(40.dp, 4.dp).background(MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small))
         // With large text and the keyboard open, only this part scrolls: the field and the button stay.
         Column(
-            if (short || text == null) Modifier else Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+            if (short ||
+                text == null
+            ) {
+                Modifier
+            } else {
+                Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())
+            },
             verticalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 if (!largeText) {
                     val scheme = MaterialTheme.colorScheme
                     IconTile(icon, scheme.secondaryContainer, scheme.onSecondaryContainer, 48.dp)
